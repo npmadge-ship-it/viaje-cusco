@@ -34,17 +34,24 @@
     background-color: #EFEAE1;
     color: var(--ink-obsidian);
   }
+
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [role='button'] {
+    touch-action: manipulation;
+  }
 }
 
 .font-serif-editorial {
   font-family: var(--font-serif);
 }
 
-/* Subtle luxury linen grain on main paper shell */
+/* Clean alabaster paper canvas */
 .paper-canvas {
-  background-color: var(--canvas-alabaster);
-  background-image: radial-gradient(rgba(158, 71, 42, 0.028) 1px, transparent 0);
-  background-size: 26px 26px;
+  background-color: #FAF7F2;
 }
 
 .no-scrollbar {
@@ -82,6 +89,20 @@
   animation: backdropFadeIn 0.22s ease-out forwards;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .animate-sheet-up,
+  .animate-fade-in {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* Boarding-pass perforation divider */
 .ticket-divider {
   background-image: linear-gradient(to right, #DED6C9 50%, transparent 50%);
@@ -94,6 +115,11 @@
 .leaflet-container {
   font-family: var(--font-sans) !important;
   background: #EDE8DF !important;
+}
+
+.leaflet-top.leaflet-right {
+  top: 60px;
+  right: 2px;
 }
 
 .custom-map-pin {
@@ -110,7 +136,7 @@
   justify-content: center;
   color: #ffffff;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 0.8125rem;
   border: 2.5px solid #FAF7F2;
   box-shadow: 0 5px 14px rgba(23, 26, 24, 0.26);
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
@@ -123,8 +149,11 @@
 }
 
 .leaflet-control-attribution {
-  font-size: 9px !important;
-  background: rgba(250, 247, 242, 0.85) !important;
+  font-size: 0.625rem !important;
+  background: rgba(250, 247, 242, 0.92) !important;
+  color: #525854 !important;
   backdrop-filter: blur(4px);
   border-radius: 6px 0 0 0;
+  padding: 2px 6px !important;
+  max-width: calc(100% - 8px);
 }

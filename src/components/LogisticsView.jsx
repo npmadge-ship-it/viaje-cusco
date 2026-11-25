@@ -6,11 +6,10 @@ import {
   ArrowRight,
   Phone,
   MessageCircle,
-  Trash2,
   RotateCcw,
   Plus,
-  CreditCard,
-  Banknote
+  ChevronDown,
+  KeyRound
 } from 'lucide-react';
 import {
   PLACES,
@@ -27,21 +26,18 @@ export default function LogisticsView({
   bookingChecks,
   packingChecks,
   customPacking,
-  expenses,
+  tripCodes,
   onOpenPlace,
   onToggleVisited,
   onToggleBooking,
   onTogglePacking,
   onAddPacking,
-  onAddExpense,
-  onDeleteExpense,
+  onChangeTripCode,
   onRequestReset
 }) {
   const [subTab, setSubTab] = useState('viaje');
+  const [codesOpen, setCodesOpen] = useState(false);
   const [packInput, setPackInput] = useState('');
-  const [expDesc, setExpDesc] = useState('');
-  const [expAmount, setExpAmount] = useState('');
-  const [expMethod, setExpMethod] = useState('Efectivo');
 
   const bookingDoneCount = PRE_BOOKING_CHECKLIST.filter((b) =>
     b.linkedPlace ? !!reserved[b.linkedPlace] : !!bookingChecks[b.id]
@@ -50,11 +46,17 @@ export default function LogisticsView({
   const allPacking = [...PACKING_DEFAULTS, ...customPacking];
   const packingDoneCount = allPacking.filter((item) => !!packingChecks[item.id]).length;
 
-  const totalPEN = expenses.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
-  const cashPEN = expenses
-    .filter((e) => e.method === 'Efectivo')
-    .reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
-  const cardPEN = totalPEN - cashPEN;
+  const filledCodesCount = [
+    tripCodes?.flights,
+    tripCodes?.hotelValle,
+    tripCodes?.hotelCusco,
+    tripCodes?.driverName || tripCodes?.driverPhone
+  ].filter((v) => Boolean(v && v.trim())).length;
+
+  const rawDriverPhone = (tripCodes?.driverPhone || '').trim();
+  const cleanDriverDigits = rawDriverPhone.replace(/\D/g, '');
+  const driverWaNumber =
+    cleanDriverDigits.length === 9 ? `51${cleanDriverDigits}` : cleanDriverDigits;
 
   const handlePackSubmit = (e) => {
     e.preventDefault();
@@ -64,33 +66,22 @@ export default function LogisticsView({
     setPackInput('');
   };
 
-  const handleExpSubmit = (e) => {
-    e.preventDefault();
-    const desc = expDesc.trim();
-    const amount = parseFloat(expAmount);
-    if (!desc || isNaN(amount) || amount <= 0) return;
-    onAddExpense({ desc, amount: Math.round(amount * 100) / 100, method: expMethod });
-    setExpDesc('');
-    setExpAmount('');
-  };
-
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#2E4F3A]">
-          Conserjería &amp; Billetera
+        <p className="text-[0.7rem] font-bold uppercase tracking-[0.16em] text-[#2E4F3A]">
+          Conserjería &amp; Reservas
         </p>
         <h2 className="font-serif-editorial text-[1.85rem] font-semibold leading-tight text-[#171A18]">
           Logística del Viaje
         </h2>
       </div>
 
-      {/* Editorial Underlined Sub-Tabs */}
-      <div className="flex gap-6 border-b border-[#E8E1D5] overflow-x-auto no-scrollbar">
+      {/* Editorial Underlined Sub-Tabs (2 clean tabs: Hoteles & Rutas, Checklists) */}
+      <div className="flex gap-6 border-b border-[#E8E1D5]">
         {[
           { key: 'viaje', label: 'Hoteles & Rutas' },
-          { key: 'checklists', label: 'Checklists' },
-          { key: 'gastos', label: 'Billetera S/' }
+          { key: 'checklists', label: 'Checklists' }
         ].map((t) => {
           const active = subTab === t.key;
           return (
@@ -98,8 +89,8 @@ export default function LogisticsView({
               key={t.key}
               type="button"
               onClick={() => setSubTab(t.key)}
-              className={`flex-none pb-2.5 text-[14.5px] font-semibold transition-colors relative cursor-pointer ${
-                active ? 'text-[#171A18]' : 'text-[#8B8F8C] hover:text-[#444A46]'
+              className={`min-h-[44px] inline-flex items-center pb-1 text-[0.92rem] font-semibold transition-colors relative cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A] ${
+                active ? 'text-[#171A18]' : 'text-[#525854] hover:text-[#171A18]'
               }`}
             >
               {t.label}
@@ -114,8 +105,174 @@ export default function LogisticsView({
       {/* SUB-TAB 1: HOTELES, TRASLADOS & ENTRADAS */}
       {subTab === 'viaje' && (
         <div className="space-y-7">
+          {/* Discreet Editable Accordion: Códigos de reserva y chofer */}
+          <div className="rounded-[22px] bg-white border border-[#E8E1D5] overflow-hidden shadow-[0_2px_12px_rgba(23,26,24,0.03)]">
+            <button
+              type="button"
+              onClick={() => setCodesOpen((v) => !v)}
+              aria-expanded={codesOpen}
+              aria-controls="trip-codes-panel"
+              className="w-full min-h-[54px] flex items-center justify-between gap-3 px-4 py-3 text-left cursor-pointer hover:bg-[#FAF7F2]/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
+            >
+              <span className="flex items-center gap-2.5 min-w-0">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F3EDE3] text-[#9E472A]">
+                  <KeyRound className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[0.92rem] font-semibold text-[#171A18]">
+                    Códigos de reserva y chofer
+                  </span>
+                  <span className="block text-xs text-[#525854]">
+                    {filledCodesCount > 0
+                      ? `${filledCodesCount}/4 datos guardados en el celular`
+                      : 'Vuelos, hoteles y contacto del chofer privado'}
+                  </span>
+                </span>
+              </span>
+              <ChevronDown
+                className={`h-5 w-5 shrink-0 text-[#525854] transition-transform duration-200 ${
+                  codesOpen ? 'rotate-180' : ''
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+
+            {codesOpen && (
+              <div
+                id="trip-codes-panel"
+                className="border-t border-[#EFE8DC] bg-[#FAF7F2]/60 px-4 py-4 space-y-3.5"
+              >
+                <div>
+                  <label
+                    htmlFor="code-flights"
+                    className="block text-xs font-bold uppercase tracking-[0.1em] text-[#525854] mb-1.5"
+                  >
+                    Vuelos (código / hora)
+                  </label>
+                  <input
+                    id="code-flights"
+                    name="flights"
+                    type="text"
+                    autoComplete="off"
+                    value={tripCodes?.flights || ''}
+                    onChange={(e) => onChangeTripCode('flights', e.target.value)}
+                    placeholder="Ej. LA 2015 · PNR ABC123 · 06:15"
+                    className="w-full min-h-[46px] rounded-xl border border-[#E4DDD2] bg-white px-3.5 text-[0.92rem] text-[#171A18] placeholder:text-[#595F5B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label
+                      htmlFor="code-hotel-valle"
+                      className="block text-xs font-bold uppercase tracking-[0.1em] text-[#525854] mb-1.5"
+                    >
+                      Reserva Casa Andina Valle
+                    </label>
+                    <input
+                      id="code-hotel-valle"
+                      name="hotelValle"
+                      type="text"
+                      autoComplete="off"
+                      value={tripCodes?.hotelValle || ''}
+                      onChange={(e) => onChangeTripCode('hotelValle', e.target.value)}
+                      placeholder="Ej. #CA-847291"
+                      className="w-full min-h-[46px] rounded-xl border border-[#E4DDD2] bg-white px-3.5 text-[0.92rem] text-[#171A18] placeholder:text-[#595F5B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="code-hotel-cusco"
+                      className="block text-xs font-bold uppercase tracking-[0.1em] text-[#525854] mb-1.5"
+                    >
+                      Reserva Casa Andina Cusco
+                    </label>
+                    <input
+                      id="code-hotel-cusco"
+                      name="hotelCusco"
+                      type="text"
+                      autoComplete="off"
+                      value={tripCodes?.hotelCusco || ''}
+                      onChange={(e) => onChangeTripCode('hotelCusco', e.target.value)}
+                      placeholder="Ej. #CA-902145"
+                      className="w-full min-h-[46px] rounded-xl border border-[#E4DDD2] bg-white px-3.5 text-[0.92rem] text-[#171A18] placeholder:text-[#595F5B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label
+                      htmlFor="code-driver-name"
+                      className="block text-xs font-bold uppercase tracking-[0.1em] text-[#525854] mb-1.5"
+                    >
+                      Chofer privado (nombre)
+                    </label>
+                    <input
+                      id="code-driver-name"
+                      name="driverName"
+                      type="text"
+                      autoComplete="off"
+                      value={tripCodes?.driverName || ''}
+                      onChange={(e) => onChangeTripCode('driverName', e.target.value)}
+                      placeholder="Ej. Carlos Quispe"
+                      className="w-full min-h-[46px] rounded-xl border border-[#E4DDD2] bg-white px-3.5 text-[0.92rem] text-[#171A18] placeholder:text-[#595F5B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="code-driver-phone"
+                      className="block text-xs font-bold uppercase tracking-[0.1em] text-[#525854] mb-1.5"
+                    >
+                      WhatsApp del chofer
+                    </label>
+                    <input
+                      id="code-driver-phone"
+                      name="driverPhone"
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="off"
+                      value={tripCodes?.driverPhone || ''}
+                      onChange={(e) => onChangeTripCode('driverPhone', e.target.value)}
+                      placeholder="Ej. +51 984 123 456"
+                      className="w-full min-h-[46px] rounded-xl border border-[#E4DDD2] bg-white px-3.5 text-[0.92rem] text-[#171A18] placeholder:text-[#595F5B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
+                    />
+                  </div>
+                </div>
+
+                {cleanDriverDigits.length >= 6 && (
+                  <div className="grid grid-cols-2 gap-2 pt-1">
+                    <a
+                      href={`https://wa.me/${driverWaNumber}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#E9F3EC] border border-[#C6DEC9] px-3 text-sm font-semibold text-[#1E4F31] hover:bg-[#DCECE1] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E4F3A]"
+                    >
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      WhatsApp
+                    </a>
+                    <a
+                      href={`tel:${rawDriverPhone}`}
+                      className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-white border border-[#DCD4C7] px-3 text-sm font-semibold text-[#171A18] hover:bg-[#F3EDE3] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
+                    >
+                      <Phone className="h-4 w-4" aria-hidden="true" />
+                      Llamar
+                    </a>
+                  </div>
+                )}
+
+                <p className="text-xs font-semibold text-[#2E4F3A]">
+                  ✓ Guardado automáticamente en el celular
+                </p>
+              </div>
+            )}
+          </div>
+
+          {/* Hoteles Confirmados */}
           <div className="space-y-2.5">
-            <h3 className="text-[11.5px] font-bold uppercase tracking-[0.15em] text-[#666C68] px-0.5">
+            <h3 className="text-xs font-bold uppercase tracking-[0.15em] text-[#525854] px-0.5">
               Hoteles Confirmados
             </h3>
             <PlaceRow
@@ -134,8 +291,8 @@ export default function LogisticsView({
               onOpen={onOpenPlace}
               onToggleVisited={onToggleVisited}
             />
-            <div className="flex items-start gap-2.5 rounded-2xl bg-[#FCECE7] border border-[#EFC7B8] px-4 py-3 text-[13.5px] font-medium text-[#7D2E14]">
-              <AlertCircle className="h-4.5 w-4.5 shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2.5 rounded-2xl bg-[#FCECE7] border border-[#EFC7B8] px-4 py-3 text-[0.85rem] font-medium text-[#7D2E14]">
+              <AlertCircle className="h-4.5 w-4.5 shrink-0 mt-0.5" aria-hidden="true" />
               <span>
                 <strong>Casa Andina Cusco:</strong> Casona colonial sin ascensor,{' '}
                 <strong>solo tarjeta (no acepta efectivo)</strong> y check-out 10:00 a.m. En el
@@ -146,7 +303,7 @@ export default function LogisticsView({
 
           {/* Perforated Editorial Transfer Passes */}
           <div className="space-y-3">
-            <h3 className="text-[11.5px] font-bold uppercase tracking-[0.15em] text-[#666C68] px-0.5">
+            <h3 className="text-xs font-bold uppercase tracking-[0.15em] text-[#525854] px-0.5">
               Traslados Privados Confirmados
             </h3>
             <div className="space-y-3">
@@ -157,30 +314,30 @@ export default function LogisticsView({
                 >
                   <div className="px-4 pt-4 pb-3.5">
                     <div className="flex items-center justify-between gap-2 mb-2.5">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#171A18] px-2.5 py-0.5 text-[10.5px] font-bold tracking-[0.1em] text-[#E8CB80]">
-                        <Car className="h-3 w-3" />
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#171A18] px-2.5 py-0.5 text-[0.6875rem] font-bold tracking-[0.1em] text-[#E8CB80]">
+                        <Car className="h-3 w-3" aria-hidden="true" />
                         {tr.code}
                       </span>
-                      <span className="text-[12.5px] font-bold text-[#9E472A]">{tr.date}</span>
+                      <span className="text-[0.8rem] font-bold text-[#9E472A]">{tr.date}</span>
                     </div>
 
-                    <div className="flex items-center gap-2 font-serif-editorial text-[1.22rem] font-semibold text-[#171A18]">
-                      <span className="truncate">{tr.from}</span>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-[#9E472A]" />
-                      <span className="truncate">{tr.to}</span>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-serif-editorial text-[1.22rem] font-semibold leading-snug text-[#171A18]">
+                      <span>{tr.from}</span>
+                      <ArrowRight className="h-4 w-4 shrink-0 text-[#9E472A]" aria-hidden="true" />
+                      <span>{tr.to}</span>
                     </div>
                   </div>
 
                   <div className="ticket-divider px-4 py-3 bg-[#FAF7F2]/75">
-                    <p className="text-[13px] font-semibold text-[#454B47]">{tr.stops}</p>
-                    <p className="mt-0.5 text-[12.5px] text-[#767B78]">{tr.tip}</p>
+                    <p className="text-[0.8125rem] font-semibold text-[#454B47]">{tr.stops}</p>
+                    <p className="mt-0.5 text-[0.8rem] text-[#525854]">{tr.tip}</p>
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="flex items-start gap-2.5 rounded-2xl bg-[#FBF3DC] border border-[#EBD69A] px-4 py-3 text-[13.5px] font-medium text-[#644907]">
-              <AlertCircle className="h-4.5 w-4.5 shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2.5 rounded-2xl bg-[#FBF3DC] border border-[#EBD69A] px-4 py-3 text-[0.85rem] font-medium text-[#5C4307]">
+              <AlertCircle className="h-4.5 w-4.5 shrink-0 mt-0.5" aria-hidden="true" />
               <span>
                 <strong>Validar con proveedor:</strong> Confirmar si la cotización (
                 <strong>S/ 250 p/p auto</strong> / <strong>S/ 340 p/p van</strong>) es tarifa
@@ -191,11 +348,11 @@ export default function LogisticsView({
 
           {/* DNI Ticket Ledger */}
           <div className="space-y-3">
-            <h3 className="text-[11.5px] font-bold uppercase tracking-[0.15em] text-[#666C68] px-0.5">
+            <h3 className="text-xs font-bold uppercase tracking-[0.15em] text-[#525854] px-0.5">
               Entradas con DNI (Tarifas Nacionales)
             </h3>
 
-            <div className="rounded-2xl bg-[#E9F1EC] border border-[#C6DEC9] px-4 py-3.5 text-[13.5px] text-[#21422C]">
+            <div className="rounded-2xl bg-[#E9F1EC] border border-[#C6DEC9] px-4 py-3.5 text-[0.85rem] text-[#21422C]">
               <strong className="block font-serif-editorial text-[1.12rem] mb-0.5">
                 No necesitan Boleto Turístico (BTC) del Valle Sagrado
               </strong>
@@ -207,8 +364,8 @@ export default function LogisticsView({
               {TICKET_GUIDE.map((t) => (
                 <div key={t.name} className="flex items-center justify-between gap-3 px-4 py-3.5">
                   <div className="min-w-0">
-                    <p className="text-[14.5px] font-semibold text-[#171A18]">{t.name}</p>
-                    <p className="text-[12.5px] text-[#6E7370] mt-0.5 leading-snug">{t.note}</p>
+                    <p className="text-[0.92rem] font-semibold text-[#171A18]">{t.name}</p>
+                    <p className="text-[0.8rem] text-[#525854] mt-0.5 leading-snug">{t.note}</p>
                   </div>
                   <span className="font-serif-editorial text-[1.3rem] font-semibold text-[#9E472A] shrink-0 tabular-nums">
                     {t.price}
@@ -225,10 +382,10 @@ export default function LogisticsView({
         <div className="space-y-7">
           <div className="space-y-2.5">
             <div className="flex items-center justify-between px-0.5">
-              <h3 className="text-[11.5px] font-bold uppercase tracking-[0.15em] text-[#666C68]">
+              <h3 className="text-xs font-bold uppercase tracking-[0.15em] text-[#525854]">
                 Reservas Previas
               </h3>
-              <span className="rounded-full bg-[#E9F1EC] px-2.5 py-0.5 text-[12px] font-bold text-[#2E4F3A]">
+              <span className="rounded-full bg-[#E9F1EC] px-2.5 py-0.5 text-xs font-bold text-[#2E4F3A]">
                 {bookingDoneCount}/{PRE_BOOKING_CHECKLIST.length}
               </span>
             </div>
@@ -241,61 +398,63 @@ export default function LogisticsView({
                 return (
                   <div
                     key={item.id}
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => onToggleBooking(item.id, item.linkedPlace)}
-                    onKeyDown={(e) =>
-                      e.key === 'Enter' && onToggleBooking(item.id, item.linkedPlace)
-                    }
-                    className={`flex items-start gap-3 px-4 py-3.5 cursor-pointer transition ${
-                      done ? 'bg-[#F5F8F5]' : 'hover:bg-[#FAF7F2]'
+                    className={`px-4 py-3.5 transition-colors ${
+                      done ? 'bg-[#F5F8F5]' : 'hover:bg-[#FAF7F2]/60'
                     }`}
                   >
-                    <span
-                      className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition ${
-                        done
-                          ? 'border-[#2E4F3A] bg-[#2E4F3A] text-white'
-                          : 'border-[#CFC7BA] bg-white text-transparent'
-                      }`}
+                    <button
+                      type="button"
+                      aria-pressed={done}
+                      onClick={() => onToggleBooking(item.id, item.linkedPlace)}
+                      className="flex w-full items-start gap-3 text-left cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E4F3A]"
                     >
-                      <Check className="h-3.5 w-3.5 stroke-[3]" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p
-                        className={`text-[14.5px] font-semibold leading-snug ${
-                          done ? 'line-through text-[#8B918D]' : 'text-[#171A18]'
+                      <span
+                        className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
+                          done
+                            ? 'border-[#2E4F3A] bg-[#2E4F3A] text-white'
+                            : 'border-[#C9C0B2] bg-white text-transparent'
                         }`}
                       >
-                        {item.title}
-                      </p>
-                      <p className="text-[12.5px] text-[#6E7370] mt-0.5">{item.sub}</p>
-                      {(item.whatsapp || item.phone) && (
-                        <div className="mt-2 flex flex-wrap gap-1.5">
-                          {item.whatsapp && (
-                            <a
-                              href={`https://wa.me/${item.whatsapp}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={(e) => e.stopPropagation()}
-                              className="inline-flex items-center gap-1 rounded-full bg-[#E9F3EC] px-3 py-1 text-[12px] font-semibold text-[#1E4F31]"
-                            >
-                              <MessageCircle className="h-3.5 w-3.5" />
-                              WhatsApp
-                            </a>
-                          )}
-                          {item.phone && (
-                            <a
-                              href={`tel:${item.phone}`}
-                              onClick={(e) => e.stopPropagation()}
-                              className="inline-flex items-center gap-1 rounded-full bg-[#F3EDE3] px-3 py-1 text-[12px] font-semibold text-[#171A18]"
-                            >
-                              <Phone className="h-3.5 w-3.5" />
-                              Llamar
-                            </a>
-                          )}
-                        </div>
-                      )}
-                    </div>
+                        <Check className="h-3.5 w-3.5 stroke-[3]" aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span
+                          className={`block text-[0.92rem] font-semibold leading-snug ${
+                            done ? 'line-through text-[#595F5B]' : 'text-[#171A18]'
+                          }`}
+                        >
+                          {item.title}
+                        </span>
+                        <span className="block text-[0.8rem] text-[#525854] mt-0.5">
+                          {item.sub}
+                        </span>
+                      </span>
+                    </button>
+
+                    {(item.whatsapp || item.phone) && (
+                      <div className="mt-2.5 pl-9 flex flex-wrap gap-2">
+                        {item.whatsapp && (
+                          <a
+                            href={`https://wa.me/${item.whatsapp}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#E9F3EC] border border-[#C6DEC9] px-4 text-xs font-semibold text-[#1E4F31] hover:bg-[#DCECE1] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E4F3A]"
+                          >
+                            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                            WhatsApp
+                          </a>
+                        )}
+                        {item.phone && (
+                          <a
+                            href={`tel:${item.phone}`}
+                            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#F3EDE3] border border-[#E4DDD2] px-4 text-xs font-semibold text-[#171A18] hover:bg-[#E8DFD1] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
+                          >
+                            <Phone className="h-4 w-4" aria-hidden="true" />
+                            Llamar
+                          </a>
+                        )}
+                      </div>
+                    )}
                   </div>
                 );
               })}
@@ -304,10 +463,10 @@ export default function LogisticsView({
 
           <div className="space-y-2.5">
             <div className="flex items-center justify-between px-0.5">
-              <h3 className="text-[11.5px] font-bold uppercase tracking-[0.15em] text-[#666C68]">
+              <h3 className="text-xs font-bold uppercase tracking-[0.15em] text-[#525854]">
                 Equipaje Enero (Capas + Lluvia)
               </h3>
-              <span className="rounded-full bg-[#E9F1EC] px-2.5 py-0.5 text-[12px] font-bold text-[#2E4F3A]">
+              <span className="rounded-full bg-[#E9F1EC] px-2.5 py-0.5 text-xs font-bold text-[#2E4F3A]">
                 {packingDoneCount}/{allPacking.length}
               </span>
             </div>
@@ -316,182 +475,74 @@ export default function LogisticsView({
               {allPacking.map((item) => {
                 const done = !!packingChecks[item.id];
                 return (
-                  <div
+                  <button
                     key={item.id}
-                    role="button"
-                    tabIndex={0}
+                    type="button"
+                    aria-pressed={done}
                     onClick={() => onTogglePacking(item.id)}
-                    onKeyDown={(e) => e.key === 'Enter' && onTogglePacking(item.id)}
-                    className={`flex items-start gap-3 px-4 py-3.5 cursor-pointer transition ${
+                    className={`flex w-full items-start gap-3 px-4 py-3.5 text-left cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#2E4F3A] ${
                       done ? 'bg-[#F5F8F5]' : 'hover:bg-[#FAF7F2]'
                     }`}
                   >
                     <span
-                      className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition ${
+                      className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
                         done
                           ? 'border-[#2E4F3A] bg-[#2E4F3A] text-white'
-                          : 'border-[#CFC7BA] bg-white text-transparent'
+                          : 'border-[#C9C0B2] bg-white text-transparent'
                       }`}
                     >
-                      <Check className="h-3.5 w-3.5 stroke-[3]" />
+                      <Check className="h-3.5 w-3.5 stroke-[3]" aria-hidden="true" />
                     </span>
-                    <div className="min-w-0 flex-1">
-                      <p
-                        className={`text-[14.5px] font-semibold leading-snug ${
-                          done ? 'line-through text-[#8B918D]' : 'text-[#171A18]'
+                    <span className="min-w-0 flex-1">
+                      <span
+                        className={`block text-[0.92rem] font-semibold leading-snug ${
+                          done ? 'line-through text-[#595F5B]' : 'text-[#171A18]'
                         }`}
                       >
                         {item.title}
-                      </p>
+                      </span>
                       {item.sub && (
-                        <p className="text-[12.5px] text-[#6E7370] mt-0.5">{item.sub}</p>
+                        <span className="block text-[0.8rem] text-[#525854] mt-0.5">
+                          {item.sub}
+                        </span>
                       )}
-                    </div>
-                  </div>
+                    </span>
+                  </button>
                 );
               })}
             </div>
 
             <form onSubmit={handlePackSubmit} className="flex gap-2">
+              <label htmlFor="packing-input" className="sr-only">
+                Agregar artículo a la maleta
+              </label>
               <input
+                id="packing-input"
+                name="packingItem"
                 type="text"
+                autoComplete="off"
                 value={packInput}
                 onChange={(e) => setPackInput(e.target.value)}
-                placeholder="Agregar artículo a la maleta..."
-                className="flex-1 min-h-[48px] rounded-2xl border border-[#E4DDD2] bg-white px-4 text-[14.5px] text-[#171A18] placeholder:text-[#989A97] focus:border-[#9E472A] focus:outline-none"
+                placeholder="Agregar artículo a la maleta…"
+                className="flex-1 min-h-[48px] rounded-2xl border border-[#E4DDD2] bg-white px-4 text-[0.92rem] text-[#171A18] placeholder:text-[#595F5B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
               />
               <button
                 type="submit"
-                className="min-h-[48px] inline-flex items-center gap-1.5 rounded-2xl bg-[#171A18] hover:bg-[#2F3431] px-4 text-[14px] font-semibold text-white cursor-pointer active:scale-95 transition"
+                className="min-h-[48px] inline-flex items-center gap-1.5 rounded-2xl bg-[#171A18] hover:bg-[#2F3431] px-4 text-sm font-semibold text-white cursor-pointer active:scale-95 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
               >
-                <Plus className="h-4 w-4" />
+                <Plus className="h-4 w-4" aria-hidden="true" />
                 Añadir
               </button>
             </form>
           </div>
-        </div>
-      )}
 
-      {/* SUB-TAB 3: BILLETERA DE SOLES */}
-      {subTab === 'gastos' && (
-        <div className="space-y-4">
-          <div className="rounded-[26px] bg-[#171A18] p-5 text-[#FAF7F2] shadow-[0_12px_30px_rgba(23,26,24,0.18)]">
-            <div className="flex items-baseline justify-between gap-2">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#E8CB80]">
-                  Total Acumulado (PEN)
-                </p>
-                <p className="text-[12.5px] text-white/65 mt-0.5">
-                  {expenses.length} {expenses.length === 1 ? 'gasto registrado' : 'gastos registrados'}
-                </p>
-              </div>
-              <span className="font-serif-editorial text-[2.3rem] font-semibold text-[#E8CB80] tabular-nums leading-none">
-                S/ {totalPEN.toFixed(2)}
-              </span>
-            </div>
-
-            <div className="mt-4 grid grid-cols-2 gap-2.5 pt-4 border-t border-white/12">
-              <div className="rounded-2xl bg-white/7 px-3.5 py-2.5">
-                <span className="flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[0.12em] text-white/65">
-                  <Banknote className="h-3.5 w-3.5 text-[#8DD1A8]" /> Efectivo
-                </span>
-                <strong className="block font-serif-editorial text-[1.35rem] mt-0.5 tabular-nums">
-                  S/ {cashPEN.toFixed(2)}
-                </strong>
-              </div>
-              <div className="rounded-2xl bg-white/7 px-3.5 py-2.5">
-                <span className="flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[0.12em] text-white/65">
-                  <CreditCard className="h-3.5 w-3.5 text-[#E8CB80]" /> Tarjeta
-                </span>
-                <strong className="block font-serif-editorial text-[1.35rem] mt-0.5 tabular-nums">
-                  S/ {cardPEN.toFixed(2)}
-                </strong>
-              </div>
-            </div>
-          </div>
-
-          <form
-            onSubmit={handleExpSubmit}
-            className="rounded-[22px] bg-white border border-[#E8E1D5] p-4 space-y-2.5 shadow-sm"
-          >
-            <input
-              type="text"
-              value={expDesc}
-              onChange={(e) => setExpDesc(e.target.value)}
-              placeholder="Ej. Cata Wayocari, pan chuta, taxi..."
-              required
-              className="w-full min-h-[48px] rounded-xl border border-[#E4DDD2] bg-[#FAF7F2] px-3.5 text-[14.5px] text-[#171A18] placeholder:text-[#989A97] focus:border-[#9E472A] focus:outline-none"
-            />
-            <div className="grid grid-cols-2 gap-2">
-              <input
-                type="number"
-                step="0.50"
-                min="0.50"
-                inputMode="decimal"
-                value={expAmount}
-                onChange={(e) => setExpAmount(e.target.value)}
-                placeholder="Monto (S/)"
-                required
-                className="min-h-[48px] rounded-xl border border-[#E4DDD2] bg-[#FAF7F2] px-3.5 text-[14.5px] text-[#171A18] placeholder:text-[#989A97] focus:border-[#9E472A] focus:outline-none"
-              />
-              <select
-                value={expMethod}
-                onChange={(e) => setExpMethod(e.target.value)}
-                className="min-h-[48px] rounded-xl border border-[#E4DDD2] bg-[#FAF7F2] px-3 text-[14.5px] text-[#171A18] focus:border-[#9E472A] focus:outline-none"
-              >
-                <option value="Efectivo">Efectivo</option>
-                <option value="Tarjeta">Tarjeta</option>
-              </select>
-            </div>
-            <button
-              type="submit"
-              className="w-full min-h-[50px] rounded-xl bg-[#9E472A] hover:bg-[#82381F] text-[15px] font-semibold text-white cursor-pointer active:scale-[0.985] transition"
-            >
-              Anotar gasto en Soles
-            </button>
-          </form>
-
-          {expenses.length > 0 ? (
-            <div className="rounded-[20px] bg-white border border-[#E8E1D5] divide-y divide-[#F1ECE3] overflow-hidden">
-              {expenses.map((exp) => (
-                <div key={exp.id} className="flex items-center justify-between gap-3 px-4 py-3.5">
-                  <div className="min-w-0">
-                    <p className="truncate text-[14.5px] font-semibold text-[#171A18]">
-                      {exp.desc}
-                    </p>
-                    <p className="text-[12px] text-[#7A7F7B]">
-                      {exp.method} · {exp.date}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2.5 shrink-0">
-                    <span className="font-serif-editorial text-[1.25rem] font-semibold text-[#9E472A] tabular-nums">
-                      S/ {Number(exp.amount).toFixed(2)}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => onDeleteExpense(exp.id)}
-                      aria-label="Eliminar gasto"
-                      className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FAF7F2] border border-[#E8E1D5] text-[#9E472A] hover:bg-[#FCECE7] cursor-pointer"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <p className="text-center text-[13.5px] text-[#7A7F7B] py-4">
-              Aún no han anotado gastos. Úsalo para llevar control del efectivo en soles y tarjeta.
-            </p>
-          )}
-
-          <div className="pt-3">
+          <div className="pt-2">
             <button
               type="button"
               onClick={onRequestReset}
-              className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-2xl border border-[#DFC4B8] bg-white hover:bg-[#FCECE7] text-[14px] font-semibold text-[#8B3B1E] cursor-pointer transition"
+              className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-2xl border border-[#DFC4B8] bg-white hover:bg-[#FCECE7] text-sm font-semibold text-[#9E472A] cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
             >
-              <RotateCcw className="h-4 w-4" />
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
               Restaurar checks
             </button>
           </div>

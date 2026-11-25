@@ -1,12 +1,20 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { CalendarDays, MapPin, Compass, Umbrella, Briefcase } from 'lucide-react';
+import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
+import { CalendarDays, MapPin, Compass, Briefcase } from 'lucide-react';
 import { DEFAULT_DAY_CHOICES, PLACES, STORAGE_KEY } from './data/tripData';
 import ItineraryView from './components/ItineraryView';
-import MapView from './components/MapView';
 import GuideView from './components/GuideView';
-import RainPlanView from './components/RainPlanView';
 import LogisticsView from './components/LogisticsView';
 import PlaceSheet from './components/PlaceSheet';
+
+const MapView = lazy(() => import('./components/MapView'));
+
+const DEFAULT_TRIP_CODES = {
+  flights: '',
+  hotelValle: '',
+  hotelCusco: '',
+  driverName: '',
+  driverPhone: ''
+};
 
 const defaultState = () => ({
   activeTab: 'itinerario',
@@ -19,7 +27,7 @@ const defaultState = () => ({
   bookingChecks: {},
   packingChecks: {},
   customPacking: [],
-  expenses: []
+  tripCodes: { ...DEFAULT_TRIP_CODES }
 });
 
 function loadInitialState() {
@@ -31,7 +39,7 @@ function loadInitialState() {
     return {
       ...base,
       ...parsed,
-      activeTab: ['itinerario', 'mapa', 'guia', 'lluvia', 'logistica'].includes(parsed.activeTab)
+      activeTab: ['itinerario', 'mapa', 'guia', 'logistica'].includes(parsed.activeTab)
         ? parsed.activeTab
         : 'itinerario',
       dayChoices: { ...base.dayChoices, ...(parsed.dayChoices || {}) },
@@ -41,7 +49,7 @@ function loadInitialState() {
       bookingChecks: parsed.bookingChecks || {},
       packingChecks: parsed.packingChecks || {},
       customPacking: Array.isArray(parsed.customPacking) ? parsed.customPacking : [],
-      expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
+      tripCodes: { ...DEFAULT_TRIP_CODES, ...(parsed.tripCodes || {}) }
     };
   } catch {
     return defaultState();
@@ -54,7 +62,7 @@ export default function App() {
     typeof navigator !== 'undefined' ? navigator.onLine !== false : true
   );
   const [sheetState, setSheetState] = useState({ placeId: null, rainMode: false });
-  const [mapFocus, setMapFocus] = useState({ placeId: null, filter: 'Todos' });
+  const [mapFocus, setMapFocus] = useState({ placeId: null, filter: 'Todos', key: 0 });
   const [resetModalOpen, setResetModalOpen] = useState(false);
   const [toast, setToast] = useState('');
 
@@ -142,6 +150,13 @@ export default function App() {
     }));
   }, []);
 
+  const handleChangeTripCode = useCallback((field, value) => {
+    setState((s) => ({
+      ...s,
+      tripCodes: { ...s.tripCodes, [field]: value }
+    }));
+  }, []);
+
   const handleToggleBooking = useCallback((id, linkedPlace) => {
     setState((s) => {
       if (linkedPlace) {
@@ -178,33 +193,6 @@ export default function App() {
     [showToast]
   );
 
-  const handleAddExpense = useCallback(
-    ({ desc, amount, method }) => {
-      const now = new Date();
-      const date = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(
-        2,
-        '0'
-      )}`;
-      setState((s) => ({
-        ...s,
-        expenses: [{ id: 'exp-' + Date.now(), desc, amount, method, date }, ...s.expenses]
-      }));
-      showToast(`Gasto anotado: S/ ${amount.toFixed(2)}`);
-    },
-    [showToast]
-  );
-
-  const handleDeleteExpense = useCallback(
-    (id) => {
-      setState((s) => ({
-        ...s,
-        expenses: s.expenses.filter((e) => e.id !== id)
-      }));
-      showToast('Gasto eliminado');
-    },
-    [showToast]
-  );
-
   const handleConfirmReset = () => {
     setState((s) => ({
       ...s,
@@ -219,12 +207,12 @@ export default function App() {
 
   const handleOpenDayMap = useCallback((dayId) => {
     setState((s) => ({ ...s, activeDay: dayId, activeTab: 'mapa' }));
-    setMapFocus({ placeId: null, filter: 'Día actual' });
+    setMapFocus((f) => ({ placeId: null, filter: 'Día actual', key: f.key + 1 }));
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
   const handleLocateOnMap = useCallback((placeId) => {
-    setMapFocus({ placeId, filter: 'Todos' });
+    setMapFocus((f) => ({ placeId, filter: 'Todos', key: f.key + 1 }));
     setState((s) => ({ ...s, activeTab: 'mapa' }));
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
@@ -235,24 +223,31 @@ export default function App() {
     { id: 'itinerario', label: 'Itinerario', Icon: CalendarDays },
     { id: 'mapa', label: 'Mapa', Icon: MapPin },
     { id: 'guia', label: 'Guía', Icon: Compass },
-    { id: 'lluvia', label: 'Lluvia', Icon: Umbrella },
     { id: 'logistica', label: 'Logística', Icon: Briefcase }
   ];
 
   return (
     <div className="min-h-screen bg-[#EFEAE1] flex justify-center">
-      <div className="paper-canvas w-full max-w-[600px] min-h-screen shadow-[0_0_60px_rgba(23,26,24,0.09)] relative pb-[110px]">
+      <div className="paper-canvas w-full max-w-[600px] min-h-screen shadow-[0_0_60px_rgba(23,26,24,0.09)] relative pb-[124px]">
         {/* Quiet Luxury Masthead */}
-        <header className="sticky top-0 z-30 bg-[#FAF7F2]/92 backdrop-blur-md border-b border-[#E8E1D5] px-5 pt-[calc(12px+env(safe-area-inset-top,0px))] pb-3">
+        <header className="sticky top-0 z-30 bg-[#FAF7F2]/94 backdrop-blur-md border-b border-[#E8E1D5] px-5 pt-[calc(12px+env(safe-area-inset-top,0px))] pb-3">
           <div className="flex items-center justify-between gap-3">
-            <div>
-              <div className="flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#9E472A]">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-[#9E472A]">
                 <span
-                  className={`h-1.5 w-1.5 rounded-full ${isOnline ? 'bg-[#2E4F3A]' : 'bg-[#B5892E]'}`}
+                  aria-hidden="true"
+                  className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                    isOnline ? 'bg-[#2E4F3A]' : 'bg-[#B5892E]'
+                  }`}
                 />
-                <span>
-                  {isOnline ? 'Valle Sagrado & Cusco · 19–24 Ene' : 'Sin conexión · Valle & Cusco'}
-                </span>
+                {isOnline ? (
+                  <>
+                    <span>Edición Aniversario ·</span>
+                    <span className="whitespace-nowrap">19–24 Ene</span>
+                  </>
+                ) : (
+                  <span>Sin conexión · Aniversario</span>
+                )}
               </div>
               <h1 className="font-serif-editorial text-[1.68rem] font-semibold leading-none tracking-[-0.015em] text-[#171A18] mt-1">
                 Cuaderno de Viaje
@@ -268,8 +263,9 @@ export default function App() {
                   return { ...s, largeText: next };
                 });
               }}
-              aria-label="Cambiar tamaño de lectura"
-              className={`min-h-[42px] min-w-[44px] rounded-full px-3 text-[13px] font-bold border transition cursor-pointer active:scale-95 ${
+              aria-label={state.largeText ? 'A− Lectura estándar' : 'A+ Agrandar lectura'}
+              aria-pressed={state.largeText}
+              className={`min-h-[44px] min-w-[44px] shrink-0 rounded-full px-3 text-[0.8125rem] font-bold border transition-colors cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A] ${
                 state.largeText
                   ? 'bg-[#171A18] border-[#171A18] text-[#FAF7F2]'
                   : 'bg-white border-[#DDD5C8] text-[#171A18]'
@@ -299,28 +295,28 @@ export default function App() {
           )}
 
           {state.activeTab === 'mapa' && (
-            <MapView
-              activeDayId={state.activeDay}
-              dayChoices={state.dayChoices}
-              visited={state.visited}
-              focusPlaceId={mapFocus.placeId}
-              initialFilter={mapFocus.filter}
-              onClearFocus={() => setMapFocus((f) => ({ ...f, placeId: null }))}
-              onOpenPlace={handleOpenPlace}
-            />
+            <Suspense
+              fallback={
+                <div className="flex h-[58vh] min-h-[400px] items-center justify-center rounded-[26px] border border-[#E4DDD2] bg-white text-sm font-semibold text-[#525854]">
+                  Cargando mapa interactivo…
+                </div>
+              }
+            >
+              <MapView
+                key={mapFocus.key}
+                activeDayId={state.activeDay}
+                dayChoices={state.dayChoices}
+                visited={state.visited}
+                focusPlaceId={mapFocus.placeId}
+                initialFilter={mapFocus.filter}
+                onClearFocus={() => setMapFocus((f) => ({ ...f, placeId: null }))}
+                onOpenPlace={handleOpenPlace}
+              />
+            </Suspense>
           )}
 
           {state.activeTab === 'guia' && (
             <GuideView
-              visited={state.visited}
-              reserved={state.reserved}
-              onOpenPlace={handleOpenPlace}
-              onToggleVisited={handleToggleVisited}
-            />
-          )}
-
-          {state.activeTab === 'lluvia' && (
-            <RainPlanView
               visited={state.visited}
               reserved={state.reserved}
               onOpenPlace={handleOpenPlace}
@@ -335,24 +331,23 @@ export default function App() {
               bookingChecks={state.bookingChecks}
               packingChecks={state.packingChecks}
               customPacking={state.customPacking}
-              expenses={state.expenses}
+              tripCodes={state.tripCodes}
               onOpenPlace={handleOpenPlace}
               onToggleVisited={handleToggleVisited}
               onToggleBooking={handleToggleBooking}
               onTogglePacking={handleTogglePacking}
               onAddPacking={handleAddPacking}
-              onAddExpense={handleAddExpense}
-              onDeleteExpense={handleDeleteExpense}
+              onChangeTripCode={handleChangeTripCode}
               onRequestReset={() => setResetModalOpen(true)}
             />
           )}
         </main>
 
-        {/* Floating Warm-Ivory Bottom Navigation Dock */}
+        {/* Floating Warm-Ivory Bottom Navigation Dock (4 tabs) */}
         <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[600px] z-40 px-3 pb-[calc(10px+env(safe-area-inset-bottom,0px))] pt-1 pointer-events-none">
           <nav
             aria-label="Navegación principal"
-            className="pointer-events-auto grid grid-cols-5 items-center rounded-[28px] bg-white/95 backdrop-blur-xl border border-[#E5DDD0] p-1.5 shadow-[0_12px_34px_rgba(23,26,24,0.14)]"
+            className="pointer-events-auto grid grid-cols-4 items-center rounded-[28px] bg-white/95 backdrop-blur-xl border border-[#E5DDD0] p-1.5 shadow-[0_12px_34px_rgba(23,26,24,0.14)]"
           >
             {navItems.map(({ id, label, Icon }) => {
               const active = state.activeTab === id;
@@ -360,15 +355,16 @@ export default function App() {
                 <button
                   key={id}
                   type="button"
+                  aria-current={active ? 'page' : undefined}
                   onClick={() => switchTab(id)}
-                  className={`flex flex-col items-center justify-center gap-1 min-h-[54px] rounded-[22px] transition-all cursor-pointer ${
+                  className={`flex flex-col items-center justify-center gap-1 min-h-[54px] rounded-[22px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A] ${
                     active
                       ? 'bg-[#171A18] text-[#FAF7F2] shadow-sm'
-                      : 'text-[#787E7A] hover:text-[#171A18]'
+                      : 'text-[#525854] hover:text-[#171A18]'
                   }`}
                 >
-                  <Icon className="h-[19px] w-[19px] stroke-[1.9]" />
-                  <span className="text-[10.5px] font-semibold leading-none">{label}</span>
+                  <Icon className="h-[19px] w-[19px] stroke-[1.9]" aria-hidden="true" />
+                  <span className="text-[0.6875rem] font-semibold leading-none">{label}</span>
                 </button>
               );
             })}
@@ -402,22 +398,22 @@ export default function App() {
               <h3 className="font-serif-editorial text-[1.5rem] font-semibold text-[#171A18]">
                 ¿Restaurar todos los checks?
               </h3>
-              <p className="mt-2 text-[14.5px] text-[#525854] leading-relaxed">
+              <p className="mt-2 text-[0.92rem] text-[#525854] leading-relaxed">
                 Se desmarcarán los lugares visitados, reservas confirmadas y listas de equipaje. Tus
-                gastos en la billetera se conservarán intactos.
+                notas y códigos de reserva se conservarán intactos.
               </p>
               <div className="mt-5 flex gap-2.5">
                 <button
                   type="button"
                   onClick={() => setResetModalOpen(false)}
-                  className="flex-1 min-h-[48px] rounded-2xl border border-[#DCD4C7] bg-white text-[14.5px] font-semibold text-[#171A18] cursor-pointer"
+                  className="flex-1 min-h-[48px] rounded-2xl border border-[#DCD4C7] bg-white text-[0.92rem] font-semibold text-[#171A18] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
                 >
                   Cancelar
                 </button>
                 <button
                   type="button"
                   onClick={handleConfirmReset}
-                  className="flex-1 min-h-[48px] rounded-2xl bg-[#9E472A] text-[14.5px] font-semibold text-white cursor-pointer"
+                  className="flex-1 min-h-[48px] rounded-2xl bg-[#9E472A] text-[0.92rem] font-semibold text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171A18]"
                 >
                   Sí, restaurar
                 </button>
@@ -431,7 +427,7 @@ export default function App() {
           <div
             role="status"
             aria-live="polite"
-            className="fixed bottom-[94px] left-1/2 -translate-x-1/2 z-50 rounded-full bg-[#171A18] px-4 py-2 text-[13px] font-semibold text-[#FAF7F2] shadow-lg whitespace-nowrap"
+            className="fixed bottom-[94px] left-1/2 -translate-x-1/2 z-50 rounded-full bg-[#171A18] px-4 py-2 text-[0.8125rem] font-semibold text-[#FAF7F2] shadow-lg whitespace-nowrap"
           >
             {toast}
           </div>

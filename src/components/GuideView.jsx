@@ -47,15 +47,15 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
   return (
     <div className="space-y-4">
       <div>
-        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#2F5941]">
+        <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-[#2E4F3A]">
           Selección Curada
         </p>
-        <h2 className="font-serif-editorial text-[1.6rem] font-bold leading-tight text-[#1C1F1D]">
+        <h2 className="font-serif-editorial text-[1.6rem] font-bold leading-tight text-[#171A18]">
           {subTab === 'eat' ? 'Comer & Beber' : 'Explorar'}
         </h2>
       </div>
 
-      {/* Clean Underlined Sub-Tabs (Screenshot 4 style) */}
+      {/* Clean Underlined Sub-Tabs */}
       <div className="flex gap-6 border-b border-[#E8E2D9]">
         {[
           { key: 'eat', label: 'Comer & Beber' },
@@ -70,13 +70,13 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
                 setSubTab(t.key);
                 setCategory('Todos');
               }}
-              className={`pb-2.5 text-[15px] font-semibold transition-colors relative cursor-pointer ${
-                active ? 'text-[#1C1F1D]' : 'text-[#8B8F8C] hover:text-[#444A46]'
+              className={`min-h-[44px] inline-flex items-center pb-1 text-[0.95rem] font-semibold transition-colors relative cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A] ${
+                active ? 'text-[#171A18]' : 'text-[#525854] hover:text-[#171A18]'
               }`}
             >
               {t.label}
               {active && (
-                <span className="absolute bottom-0 left-0 right-0 h-[2.5px] rounded-full bg-[#A64B2A]" />
+                <span className="absolute bottom-0 left-0 right-0 h-[2.5px] rounded-full bg-[#9E472A]" />
               )}
             </button>
           );
@@ -85,17 +85,28 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
 
       {/* Clean Search Input */}
       <div className="relative">
-        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-[#8B8F8C]" />
+        <label htmlFor="guide-search" className="sr-only">
+          {subTab === 'eat'
+            ? 'Buscar restaurante, café, bar o plato'
+            : 'Buscar caminata, museo o taller'}
+        </label>
+        <Search
+          className="pointer-events-none absolute left-3.5 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-[#525854]"
+          aria-hidden="true"
+        />
         <input
+          id="guide-search"
+          name="guideSearch"
           type="search"
+          autoComplete="off"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={
             subTab === 'eat'
-              ? 'Buscar restaurante, café, bar o plato...'
-              : 'Buscar caminata, museo, taller...'
+              ? 'Buscar restaurante, café, bar o plato…'
+              : 'Buscar caminata, museo, taller…'
           }
-          className="w-full min-h-[46px] rounded-2xl border border-[#E5DFD5] bg-white pl-10 pr-4 text-[14.5px] text-[#1C1F1D] placeholder:text-[#989A97] focus:border-[#A64B2A] focus:outline-none"
+          className="w-full min-h-[48px] rounded-2xl border border-[#E5DFD5] bg-white pl-10 pr-4 text-[0.92rem] text-[#171A18] placeholder:text-[#595F5B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
         />
       </div>
 
@@ -106,11 +117,12 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
             <button
               key={z}
               type="button"
+              aria-pressed={zone === z}
               onClick={() => setZone(z)}
-              className={`flex-none min-h-[38px] rounded-full px-3.5 text-[13px] font-semibold transition cursor-pointer border ${
+              className={`flex-none min-h-[44px] rounded-full px-4 text-[0.8125rem] font-semibold transition-colors cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A] ${
                 zone === z
-                  ? 'bg-[#1C1F1D] border-[#1C1F1D] text-white'
-                  : 'bg-white border-[#E5DFD5] text-[#555A56]'
+                  ? 'bg-[#171A18] border-[#171A18] text-white'
+                  : 'bg-white border-[#E5DFD5] text-[#525854] hover:text-[#171A18]'
               }`}
             >
               {z}
@@ -124,11 +136,12 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
             <button
               key={c}
               type="button"
+              aria-pressed={category === c}
               onClick={() => setCategory(c)}
-              className={`flex-none min-h-[36px] rounded-full px-3.5 text-[12.5px] font-semibold transition cursor-pointer border ${
+              className={`flex-none min-h-[44px] rounded-full px-4 text-[0.8rem] font-semibold transition-colors cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A] ${
                 category === c
-                  ? 'bg-[#2F5941] border-[#2F5941] text-white'
-                  : 'bg-[#F5F2EC] border-transparent text-[#555A56]'
+                  ? 'bg-[#2E4F3A] border-[#2E4F3A] text-white'
+                  : 'bg-[#F3EDE3] border-transparent text-[#525854] hover:text-[#171A18]'
               }`}
             >
               {c}
@@ -137,7 +150,7 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
         </div>
       </div>
 
-      <p className="text-[12.5px] font-semibold text-[#7A7E7B] px-0.5">
+      <p className="text-[0.8rem] font-semibold text-[#525854] px-0.5">
         {items.length} {items.length === 1 ? 'lugar' : 'lugares'} · Toca cualquiera para abrir detalles
       </p>
 
@@ -148,7 +161,9 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
             <PlaceRow
               key={place.id}
               place={place}
+              rainMode={category === 'Bajo techo'}
               showZone={zone === 'Todas'}
+              headingLevel="h3"
               isVisited={!!visited[place.id]}
               isReserved={!!reserved[place.id]}
               onOpen={onOpenPlace}
@@ -156,7 +171,7 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
             />
           ))
         ) : (
-          <div className="rounded-2xl border border-dashed border-[#D6CEC2] bg-white px-6 py-10 text-center text-[14.5px] text-[#7A7E7B]">
+          <div className="rounded-2xl border border-dashed border-[#D6CEC2] bg-white px-6 py-10 text-center text-[0.92rem] text-[#525854]">
             No hay resultados con ese filtro. Prueba seleccionar otra zona o categoría.
           </div>
         )}

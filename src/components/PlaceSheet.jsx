@@ -13,7 +13,7 @@ import {
   CalendarCheck2
 } from 'lucide-react';
 import { mapsUrl } from '../data/tripData';
-import { zonePillStyle } from './PlaceRow';
+import { zonePillStyle } from '../utils/zoneStyle';
 
 export default function PlaceSheet({
   place,
@@ -44,6 +44,7 @@ export default function PlaceSheet({
   const waMessage = encodeURIComponent(
     `Hola, quisiera consultar por una reserva para 2 personas en ${place.name}.`
   );
+  const hasSecondaryActions = Boolean(place.whatsapp || place.phone);
 
   return (
     <div
@@ -57,41 +58,43 @@ export default function PlaceSheet({
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-[600px] max-h-[91vh] flex flex-col rounded-t-[32px] bg-[#FAF7F2] shadow-[0_-16px_48px_rgba(23,26,24,0.28)] animate-sheet-up overflow-hidden"
       >
-        {/* Minimal iOS Drag Handle + Close */}
-        <div className="relative flex items-center justify-center pt-3.5 pb-2.5 shrink-0 bg-[#FAF7F2]">
-          <div className="h-1 w-11 rounded-full bg-[#D7CFC3]" />
+        {/* Generous Top Bar with Unobstructed 44x44 Close Button */}
+        <div className="relative z-20 flex items-center justify-center min-h-[56px] px-5 shrink-0 bg-[#FAF7F2] border-b border-[#EFE8DC]/70">
+          <div className="h-1 w-11 rounded-full bg-[#CFC6B8]" aria-hidden="true" />
           <button
             type="button"
             onClick={onClose}
             aria-label="Cerrar panel"
-            className="absolute right-4 top-2.5 flex h-9 w-9 items-center justify-center rounded-full bg-[#EFE9DF] text-[#3F4541] hover:bg-[#E5DDD0] transition cursor-pointer"
+            className="absolute right-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-[#EFE9DF] text-[#171A18] hover:bg-[#E5DDD0] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
           >
-            <X className="h-4.5 w-4.5" />
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
         {/* Scrollable Editorial Body */}
-        <div className="overflow-y-auto px-5 pb-7 flex-1">
+        <div className="overflow-y-auto overscroll-contain px-5 pt-4 pb-7 flex-1">
           {/* Framed Hero Photograph */}
           <div className="relative h-56 w-full overflow-hidden rounded-[22px] bg-[#E8E1D5] mb-5 ring-1 ring-black/5">
             <img
               src={place.photo}
               alt={place.name}
+              width={720}
+              height={448}
               className="h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/15" />
 
             <div className="absolute top-3.5 left-3.5 flex flex-wrap gap-1.5">
               <span
-                className={`rounded-full px-3 py-1 text-[11px] font-bold tracking-wide shadow-sm ${zonePillStyle(
+                className={`rounded-full px-3 py-1 text-[0.7rem] font-bold tracking-wide shadow-sm ${zonePillStyle(
                   place.zone
                 )}`}
               >
                 {place.zone}
               </span>
               {place.rainSafe && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#FAF7F2]/95 px-2.5 py-1 text-[11px] font-bold text-[#334E5C] shadow-sm">
-                  <Umbrella className="h-3.5 w-3.5" />
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#FAF7F2]/95 px-2.5 py-1 text-[0.7rem] font-bold text-[#334E5C] shadow-sm">
+                  <Umbrella className="h-3.5 w-3.5" aria-hidden="true" />
                   Bajo techo
                 </span>
               )}
@@ -104,9 +107,9 @@ export default function PlaceSheet({
                   onClose();
                   onLocateOnMap(place.id);
                 }}
-                className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#FAF7F2]/95 hover:bg-white px-3.5 py-1.5 text-[12px] font-bold text-[#171A18] shadow-md backdrop-blur-sm active:scale-95 transition cursor-pointer"
+                className="absolute bottom-3 right-3 inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#FAF7F2]/95 hover:bg-white px-4 text-xs font-bold text-[#171A18] shadow-md backdrop-blur-sm active:scale-95 transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
               >
-                <MapPin className="h-3.5 w-3.5 text-[#9E472A]" />
+                <MapPin className="h-4 w-4 text-[#9E472A]" aria-hidden="true" />
                 Ver pin en mapa
               </button>
             )}
@@ -124,45 +127,53 @@ export default function PlaceSheet({
           </p>
 
           {/* Editorial Narrative */}
-          <p className="mt-3.5 text-[15.5px] leading-[1.65] text-[#454B47]">
+          <p className="mt-3.5 text-[0.97rem] leading-[1.65] text-[#454B47]">
             {place.description}
           </p>
 
-          {/* Rain Sanctuary Note */}
-          {rainMode && place.rainNote && (
-            <div className="mt-4 flex items-start gap-2.5 rounded-2xl bg-[#E8EFF3] border border-[#CFDDE5] px-4 py-3 text-[14px] font-medium text-[#27404D]">
-              <Umbrella className="h-4.5 w-4.5 shrink-0 mt-0.5 text-[#334E5C]" />
-              <span>{place.rainNote}</span>
+          {/* Rain Sanctuary Note (preserved from rainNote) */}
+          {place.rainNote && (
+            <div
+              className={`mt-4 flex items-start gap-2.5 rounded-2xl px-4 py-3 text-sm font-medium ${
+                rainMode
+                  ? 'bg-[#E2ECF2] border border-[#B9CEDB] text-[#1F3642]'
+                  : 'bg-[#E8EFF3] border border-[#CFDDE5] text-[#27404D]'
+              }`}
+            >
+              <Umbrella className="h-4.5 w-4.5 shrink-0 mt-0.5 text-[#334E5C]" aria-hidden="true" />
+              <span>
+                <strong className="font-semibold">Si llueve:</strong> {place.rainNote}
+              </span>
             </div>
           )}
 
           {/* Important Alert */}
           {place.alert && (
             <div
-              className={`mt-4 flex items-start gap-2.5 rounded-2xl px-4 py-3 text-[14px] font-semibold ${
+              className={`mt-4 flex items-start gap-2.5 rounded-2xl px-4 py-3 text-sm font-semibold ${
                 place.alertType === 'important'
                   ? 'bg-[#FCECE7] text-[#7D2E14] border border-[#EFC7B8]'
-                  : 'bg-[#FBF3DC] text-[#664A09] border border-[#EBD69A]'
+                  : 'bg-[#FBF3DC] text-[#5C4307] border border-[#EBD69A]'
               }`}
             >
-              <AlertCircle className="h-4.5 w-4.5 shrink-0 mt-0.5" />
+              <AlertCircle className="h-4.5 w-4.5 shrink-0 mt-0.5" aria-hidden="true" />
               <span>{place.alert}</span>
             </div>
           )}
 
           {/* Hairline Metadata Ledger */}
           <div className="mt-5 rounded-2xl bg-white border border-[#E8E1D5] divide-y divide-[#F1ECE3]">
-            <div className="flex items-start gap-3 px-4 py-3.5 text-[14.5px]">
-              <MapPin className="h-4.5 w-4.5 shrink-0 mt-0.5 text-[#2E4F3A]" />
+            <div className="flex items-start gap-3 px-4 py-3.5 text-[0.92rem]">
+              <MapPin className="h-4.5 w-4.5 shrink-0 mt-0.5 text-[#2E4F3A]" aria-hidden="true" />
               <span className="text-[#171A18]">{place.address}</span>
             </div>
-            <div className="flex items-start gap-3 px-4 py-3.5 text-[14.5px]">
-              <Clock className="h-4.5 w-4.5 shrink-0 mt-0.5 text-[#2E4F3A]" />
+            <div className="flex items-start gap-3 px-4 py-3.5 text-[0.92rem]">
+              <Clock className="h-4.5 w-4.5 shrink-0 mt-0.5 text-[#2E4F3A]" aria-hidden="true" />
               <span className="text-[#171A18]">{place.hours}</span>
             </div>
             {place.price && (
-              <div className="flex items-start gap-3 px-4 py-3.5 text-[14.5px]">
-                <Ticket className="h-4.5 w-4.5 shrink-0 mt-0.5 text-[#2E4F3A]" />
+              <div className="flex items-start gap-3 px-4 py-3.5 text-[0.92rem]">
+                <Ticket className="h-4.5 w-4.5 shrink-0 mt-0.5 text-[#2E4F3A]" aria-hidden="true" />
                 <span className="text-[#171A18]">{place.price}</span>
               </div>
             )}
@@ -174,14 +185,15 @@ export default function PlaceSheet({
               <button
                 type="button"
                 onClick={() => onToggleReserved(place.id)}
-                className={`flex min-h-[52px] items-center justify-between rounded-2xl border px-4 py-2.5 text-[14.5px] font-semibold transition active:scale-[0.985] cursor-pointer ${
+                aria-pressed={isReserved}
+                className={`flex min-h-[52px] items-center justify-between rounded-2xl border px-4 py-2.5 text-[0.92rem] font-semibold transition-colors active:scale-[0.985] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A] ${
                   isReserved
                     ? 'border-[#B5892E] bg-[#FBF3DC] text-[#5C4307]'
                     : 'border-[#DFD7CA] bg-white text-[#171A18]'
                 }`}
               >
                 <span className="inline-flex items-center gap-2">
-                  <CalendarCheck2 className="h-4.5 w-4.5 text-[#9C7316]" />
+                  <CalendarCheck2 className="h-4.5 w-4.5 text-[#8C6610]" aria-hidden="true" />
                   {isReserved ? 'Reserva confirmada' : 'Marcar reservado'}
                 </span>
                 <span
@@ -191,7 +203,7 @@ export default function PlaceSheet({
                       : 'border-[#CFC7BA] bg-white text-transparent'
                   }`}
                 >
-                  <Check className="h-3.5 w-3.5 stroke-[3]" />
+                  <Check className="h-3.5 w-3.5 stroke-[3]" aria-hidden="true" />
                 </span>
               </button>
             )}
@@ -199,7 +211,8 @@ export default function PlaceSheet({
             <button
               type="button"
               onClick={() => onToggleVisited(place.id)}
-              className={`flex min-h-[52px] items-center justify-between rounded-2xl border px-4 py-2.5 text-[14.5px] font-semibold transition active:scale-[0.985] cursor-pointer ${
+              aria-pressed={isVisited}
+              className={`flex min-h-[52px] items-center justify-between rounded-2xl border px-4 py-2.5 text-[0.92rem] font-semibold transition-colors active:scale-[0.985] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E4F3A] ${
                 !place.requiresReservation ? 'sm:col-span-2' : ''
               } ${
                 isVisited
@@ -208,7 +221,7 @@ export default function PlaceSheet({
               }`}
             >
               <span className="inline-flex items-center gap-2">
-                <Check className="h-4.5 w-4.5 text-[#2E4F3A]" />
+                <Check className="h-4.5 w-4.5 text-[#2E4F3A]" aria-hidden="true" />
                 {isVisited ? 'Visitado' : 'Marcar como visitado'}
               </span>
               <span
@@ -218,45 +231,53 @@ export default function PlaceSheet({
                     : 'border-[#CFC7BA] bg-white text-transparent'
                 }`}
               >
-                <Check className="h-3.5 w-3.5 stroke-[3]" />
+                <Check className="h-3.5 w-3.5 stroke-[3]" aria-hidden="true" />
               </span>
             </button>
           </div>
         </div>
 
-        {/* Sticky Editorial Bottom Action Bar */}
+        {/* Sticky Balanced Bottom Action Bar */}
         <div className="shrink-0 border-t border-[#E8E1D5] bg-white/95 backdrop-blur-md px-5 py-3.5 pb-[calc(14px+env(safe-area-inset-bottom,0px))]">
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="space-y-2">
             <a
               href={mapsUrl(place.mapsQuery)}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 min-w-[175px] min-h-[52px] inline-flex items-center justify-center gap-2 rounded-2xl bg-[#2E4F3A] hover:bg-[#223C2B] px-4 text-[15px] font-semibold text-white shadow-sm active:scale-[0.985] transition"
+              className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-2xl bg-[#2E4F3A] hover:bg-[#223C2B] px-4 text-[0.95rem] font-semibold text-white shadow-sm active:scale-[0.985] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
             >
-              <Navigation className="h-4.5 w-4.5" />
+              <Navigation className="h-4.5 w-4.5 shrink-0" aria-hidden="true" />
               Abrir en Google Maps
             </a>
 
-            {place.whatsapp && (
-              <a
-                href={`https://wa.me/${place.whatsapp}?text=${waMessage}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-[52px] inline-flex items-center justify-center gap-2 rounded-2xl bg-[#E9F3EC] hover:bg-[#DCECE1] border border-[#C6DEC9] px-4 text-[14.5px] font-semibold text-[#1E4F31] active:scale-[0.985] transition"
+            {hasSecondaryActions && (
+              <div
+                className={`grid gap-2 ${
+                  place.whatsapp && place.phone ? 'grid-cols-2' : 'grid-cols-1'
+                }`}
               >
-                <MessageCircle className="h-4.5 w-4.5" />
-                WhatsApp
-              </a>
-            )}
+                {place.whatsapp && (
+                  <a
+                    href={`https://wa.me/${place.whatsapp}?text=${waMessage}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-2xl bg-[#E9F3EC] hover:bg-[#DCECE1] border border-[#C6DEC9] px-3.5 text-sm font-semibold text-[#1E4F31] active:scale-[0.985] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E4F3A]"
+                  >
+                    <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    WhatsApp
+                  </a>
+                )}
 
-            {place.phone && (
-              <a
-                href={`tel:${place.phone}`}
-                className="min-h-[52px] inline-flex items-center justify-center gap-2 rounded-2xl bg-[#FAF7F2] hover:bg-[#EFE9DF] border border-[#D9D0C3] px-4 text-[14.5px] font-semibold text-[#171A18] active:scale-[0.985] transition"
-              >
-                <Phone className="h-4.5 w-4.5" />
-                {place.phoneDisplay || 'Llamar'}
-              </a>
+                {place.phone && (
+                  <a
+                    href={`tel:${place.phone}`}
+                    className="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-2xl bg-[#FAF7F2] hover:bg-[#EFE9DF] border border-[#D9D0C3] px-3.5 text-sm font-semibold text-[#171A18] active:scale-[0.985] transition-colors whitespace-nowrap truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
+                  >
+                    <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span className="truncate">{place.phoneDisplay || 'Llamar'}</span>
+                  </a>
+                )}
+              </div>
             )}
           </div>
         </div>
