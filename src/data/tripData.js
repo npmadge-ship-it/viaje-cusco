@@ -1,4 +1,4 @@
-export const STORAGE_KEY = 'cuaderno_cusco_valle_v5_2';
+export const STORAGE_KEY = 'cuaderno_cusco_valle_v6';
 
 export const mapsUrl = (query) =>
   'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
@@ -53,14 +53,152 @@ export const PLACES = {
     alertType: 'important'
   },
 
-  // --- EAT & DRINK: VALLE SAGRADO ---
-  'las-manos': {
-    id: 'las-manos',
-    name: 'Las Manos Cocina de Culto',
-    subtitle: 'Cocina al fuego, kankacho 12 h y chimenea',
+  // --- EAT & DRINK: VALLE SAGRADO (17 RESTAURANTES + 9 CAFÉS AUDITADOS + WAYOCARI) ---
+  'organika-huerta': {
+    id: 'organika-huerta',
+    name: 'Organika La Huerta',
+    subtitle: 'Cocina orgánica farm-to-table con huerta propia',
     zone: 'Valle Sagrado',
     section: 'eat',
     category: 'Restaurantes',
+    rating: 5.0,
+    reviewCount: '1.1K',
+    distanceTag: 'Cerca (5–20 min)',
+    rainSafe: true,
+    rainCategory: 'Gastronomía & Vino',
+    requiresReservation: true,
+    coords: [-13.2919, -72.1381],
+    photo: './photos/alta-cocina.jpg',
+    address: 'Rumichaca, Tacllancca s/n, Urubamba',
+    hours: 'Lun–Dom 12:00 – 21:00',
+    price: 'Reserva recomendada · Acepta tarjeta',
+    phone: '+5184287122',
+    phoneDisplay: '(084) 287-122',
+    mapsQuery: 'Organika La Huerta Rumichaca Tacllancca Urubamba',
+    description:
+      'Restaurante de cocina orgánica farm-to-table con insumos cosechados en su huerta en Rumichaca. Salón cubierto y jardines.',
+    alert: 'Reserva recomendada; confirmar mesa en salón cubierto para cena (cierra 21:00).',
+    rainNote: 'Salón interior cubierto disponible en caso de lluvia.'
+  },
+  'destileria-andina': {
+    id: 'destileria-andina',
+    name: 'Destilería Andina · La Bodega',
+    subtitle: 'Bar de coctelería artesanal (Caña Alta, Matacuy) y piqueos andinos',
+    zone: 'Valle Sagrado',
+    section: 'both',
+    category: 'Restaurantes',
+    exploreCategory: 'Cultura & Talleres',
+    rating: 5.0,
+    reviewCount: '172',
+    distanceTag: 'Cerca (5–20 min)',
+    rainSafe: true,
+    rainCategory: 'Gastronomía & Vino',
+    requiresReservation: true,
+    coords: [-13.2869, -72.2175],
+    photo: './photos/cocktails.jpg',
+    address: 'Km 80 Carretera del Valle, Pachar (a 10 min del hotel)',
+    hours: 'Web/Mesa 24/7: Dom–Jue 10:00–18:30 · Vie–Sáb 10:00–22:00 (confirmar por WA)',
+    price: 'Ticket promedio ~S/ 80 p/p · Botellas pack S/ 74–196 · Acepta tarjeta',
+    phone: '+51922711557',
+    whatsapp: '51922711557',
+    phoneDisplay: '922 711 557',
+    mapsQuery: 'Destileria Andina La Bodega Pachar Urubamba',
+    description:
+      'Bar de coctelería artesanal de caña andina y botánicos locales (Caña Alta, Matacuy) con piqueos andinos y catas guiadas junto a los alambiques en Pachar. No es restaurante formal; ideal en horario diurno o de almuerzo ligero.',
+    alert:
+      'Es bar de coctelería y piqueos (no restaurante formal). Solo plan diurno/almuerzo; confirmar horario real de enero por WhatsApp (+51 922 711 557).',
+    rainNote: 'Salón cubierto junto a los alambiques de cobre para catas y piqueos bajo techo.'
+  },
+  'native-peruvian': {
+    id: 'native-peruvian',
+    name: 'Native Peruvian Restaurant',
+    subtitle: 'Cocina peruana contemporánea en Urubamba',
+    zone: 'Valle Sagrado',
+    section: 'eat',
+    category: 'Restaurantes',
+    rating: 4.9,
+    reviewCount: '1.6K',
+    distanceTag: 'Cerca (5–20 min)',
+    rainSafe: true,
+    rainCategory: 'Gastronomía & Vino',
+    requiresReservation: true,
+    coords: [-13.2989, -72.1298],
+    photo: './photos/dining.jpg',
+    address: 'Huincho L2 Pista, Urubamba',
+    hours: 'Lun–Dom 12:00 – 21:30',
+    price: 'Reserva recomendada · Acepta tarjeta',
+    phone: '+51984193856',
+    whatsapp: '51984193856',
+    phoneDisplay: '984 193 856',
+    mapsQuery: 'Native Peruvian Restaurant Huincho L2 Urubamba',
+    description:
+      'Restaurante de cocina peruana contemporánea sobre la pista principal en Huincho (Urubamba), con salón cubierto y carta variada para almuerzo o cena.',
+    rainNote: 'Salón interior techado sobre la pista principal de Huincho.'
+  },
+  'kampu': {
+    id: 'kampu',
+    name: 'Kampu',
+    subtitle: 'Fusión peruano-asiática en patio íntimo (solo almuerzo)',
+    zone: 'Valle Sagrado',
+    section: 'eat',
+    category: 'Restaurantes',
+    rating: 4.9,
+    reviewCount: '784',
+    distanceTag: 'Cerca (5–20 min)',
+    rainSafe: true,
+    requiresReservation: true,
+    coords: [-13.3046, -72.1165],
+    photo: './photos/patio-colonial.jpg',
+    address: 'Jr. Sagrario 342, Urubamba',
+    hours: 'Mar–Jue 13:00–19:00 · Vie–Sáb 13:00–19:30 · Dom 13:00–18:00 · Lun cerrado',
+    price: 'Fondos ~S/ 60–65 (rango S/ 60–120 p/p) · Confirmar pago en efectivo por WA · Reserva recomendada',
+    phone: '+51974955977',
+    whatsapp: '51974955977',
+    phoneDisplay: '974 955 977',
+    mapsQuery: 'Kampu Jr Sagrario 342 Urubamba',
+    description:
+      'Restaurante de patio en el centro de Urubamba atendido por su chef. Fusión peruano-asiática ideal para almuerzo: curries, moqueca de trucha, berenjena con miel y cócteles.',
+    alert:
+      'Confirmar por WhatsApp (+51 974 955 977) si sigue siendo solo efectivo. Cierra temprano (19:00 Mar–Jue); ideal solo para almuerzo desde las 13:00.',
+    alertType: 'important'
+  },
+  'pakakuna': {
+    id: 'pakakuna',
+    name: 'Pakakuna Restaurante',
+    subtitle: 'Fusión peruana–internacional en salón techado',
+    zone: 'Valle Sagrado',
+    section: 'eat',
+    category: 'Restaurantes',
+    rating: 4.8,
+    reviewCount: '425',
+    distanceTag: 'Cerca (5–20 min)',
+    rainSafe: true,
+    rainCategory: 'Gastronomía & Vino',
+    requiresReservation: true,
+    coords: [-13.3061, -72.1171],
+    photo: './photos/dining.jpg',
+    address: 'Calle Bolívar 731, Urubamba',
+    hours: 'Lun–Dom 08:00 – 20:30',
+    price: 'Reserva recomendada para cena · Acepta tarjeta',
+    phone: '+51940285520',
+    whatsapp: '51940285520',
+    phoneDisplay: '940 285 520',
+    mapsQuery: 'Pakakuna Restaurante Calle Bolivar 731 Urubamba',
+    description:
+      'Restaurante en el centro de Urubamba con cocina fusión peruana–internacional, carta variada y salón techado cómodo para almuerzos o cenas tempranas.',
+    alert: 'Cierra a las 20:30; reservar y llegar puntual a las 19:00 si cenan aquí.',
+    rainNote: 'Salón techado en el centro de Urubamba.'
+  },
+  'las-manos': {
+    id: 'las-manos',
+    name: 'Las Manos Cocina de Culto',
+    subtitle: 'Cocina de autor a las brasas, kankacho 12 h y chimenea',
+    zone: 'Valle Sagrado',
+    section: 'eat',
+    category: 'Restaurantes',
+    rating: 4.8,
+    reviewCount: '393',
+    distanceTag: 'Cerca (5–20 min)',
     rainSafe: true,
     rainCategory: 'Gastronomía & Vino',
     requiresReservation: true,
@@ -68,59 +206,540 @@ export const PLACES = {
     photo: './photos/brasas.jpg',
     address: 'Km 71.1 Carretera Urubamba (rumbo a Yanahuara)',
     hours: 'Lun–Dom 12:00 – 22:00',
-    price: 'Reserva recomendada · Pedir carta de precios por WA · Acepta tarjeta',
-    phone: '+51932929474',
-    whatsapp: '51932929474',
-    phoneDisplay: '932 929 474',
-    mapsQuery: 'Las Manos Cocina de Culto Urubamba Valle Sagrado',
+    price: 'Ticket promedio ~S/ 80 p/p · Reserva recomendada · Acepta tarjeta',
+    phone: '+51978224095',
+    whatsapp: '51978224095',
+    phoneDisplay: '978 224 095',
+    mapsQuery: 'Las Manos Cocina de Culto Km 71.1 Urubamba Valle Sagrado',
     description:
-      'Cocina a las brasas y horno de leña con insumos del valle; destaca el kankacho de cordero cocido 12 h. Funciona mejor al almuerzo (de noche suele estar muy vacío) y el servicio es pausado (1.5–2 h).',
-    alert: 'Reservar mesa para las 13:15 el Día 1 (Mar 19) según el horario del traslado privado desde el aeropuerto.',
+      'Cocina de autor a las brasas y horno de leña con insumos del valle; destaca el kankacho de cordero cocido 12 h. Funciona mejor al almuerzo (de noche suele estar muy vacío) y el servicio es pausado (1.5–2 h).',
+    alert:
+      'Reservar mesa para las 13:15 el Día 1 (Mar 19) por WA (+51 978 224 095) según el horario del traslado privado desde el aeropuerto.',
     alertType: 'important',
     rainNote: 'Salón interior con chimenea; calcular 1.5–2 h para el servicio.'
+  },
+  'tierra-cocina': {
+    id: 'tierra-cocina',
+    name: 'Tierra Cocina Artesanal',
+    subtitle: 'Pastas y cocina artesanal en Urubamba',
+    zone: 'Valle Sagrado',
+    section: 'eat',
+    category: 'Restaurantes',
+    rating: 4.7,
+    reviewCount: '486',
+    distanceTag: 'Cerca (5–20 min)',
+    rainSafe: true,
+    rainCategory: 'Gastronomía & Vino',
+    requiresReservation: true,
+    coords: [-13.3074, -72.1188],
+    photo: './photos/patio-colonial.jpg',
+    address: 'Av. Berriozábal 84, Urubamba',
+    hours: 'Lun–Dom 12:30 – 21:30',
+    price: 'Reserva recomendada · Acepta tarjeta',
+    phone: '+51974213502',
+    whatsapp: '51974213502',
+    phoneDisplay: '974 213 502',
+    mapsQuery: 'Tierra Cocina Artesanal Av Berriozabal 84 Urubamba',
+    description:
+      'Restaurante de pastas frescas y cocina artesanal en Av. Berriozábal (Urubamba). Buena alternativa tranquila y cálida para cena.',
+    rainNote: 'Salón interior cubierto sobre Av. Berriozábal.'
+  },
+  'ama-urubamba': {
+    id: 'ama-urubamba',
+    name: 'AMA Restaurant Urubamba',
+    subtitle: 'Cocina saludable en casona techada (solo almuerzo)',
+    zone: 'Valle Sagrado',
+    section: 'eat',
+    category: 'Restaurantes',
+    rating: 4.6,
+    reviewCount: '371',
+    distanceTag: 'Cerca (5–20 min)',
+    rainSafe: true,
+    rainCategory: 'Gastronomía & Vino',
+    requiresReservation: false,
+    coords: [-13.305, -72.1137],
+    photo: './photos/cover-day4.jpg',
+    address: 'Av. Mariscal Castilla 800, Urubamba',
+    hours: 'Lun–Dom 12:00 – 16:00 (solo almuerzo)',
+    price: 'Solo almuerzo · Acepta tarjeta',
+    phone: '+51991769196',
+    whatsapp: '51991769196',
+    phoneDisplay: '991 769 196',
+    mapsQuery: 'AMA Restaurant Av Mariscal Castilla 800 Urubamba',
+    description:
+      'Cocina saludable con productos del valle en casona techada en Urubamba. Atiende únicamente en horario de almuerzo.',
+    rainNote: 'Casona interior techada para almuerzos tranquilos bajo techo.'
+  },
+  'hawa-tambo': {
+    id: 'hawa-tambo',
+    name: 'Hawa (Tambo del Inka)',
+    subtitle: 'Alta cocina nuevoandina en salón techado',
+    zone: 'Valle Sagrado',
+    section: 'eat',
+    category: 'Restaurantes',
+    rating: 4.6,
+    reviewCount: '132',
+    distanceTag: 'Cerca (5–20 min)',
+    rainSafe: true,
+    rainCategory: 'Gastronomía & Vino',
+    requiresReservation: true,
+    coords: [-13.3102, -72.1185],
+    photo: './photos/alta-cocina.jpg',
+    address: 'Av. Ferrocarril s/n, Urubamba',
+    hours: 'Desayuno 05:30–10:00 · Almuerzo 12:30–15:00 · Cena 18:30–22:00',
+    price: 'Ticket promedio S/ 165–260 p/p · Requiere reserva · Acepta tarjeta',
+    phone: '+5184581777',
+    phoneDisplay: '(084) 581-777 ext. 6550',
+    mapsQuery: 'Restaurante Hawa Tambo del Inka Urubamba',
+    description:
+      'Restaurante principal de Tambo del Inka con vista a los jardines y al río Vilcanota. Alta cocina nuevoandina basada en biohuerto propio y pesca de temporada.',
+    alert: 'Requiere reserva: confirmar disponibilidad para no huéspedes en el anexo 6550.',
+    rainNote: 'Comedor interior techado con vista a los jardines de Tambo del Inka.'
+  },
+  'cerveceria-valle': {
+    id: 'cerveceria-valle',
+    name: 'Cervecería del Valle Sagrado',
+    subtitle: 'Cervezas artesanales, burgers y pizzas en Puente Pachar',
+    zone: 'Valle Sagrado',
+    section: 'eat',
+    category: 'Restaurantes',
+    rating: 4.5,
+    reviewCount: '869',
+    distanceTag: 'Cerca (5–20 min)',
+    rainSafe: true,
+    requiresReservation: false,
+    coords: [-13.2856, -72.2268],
+    photo: './photos/beer.jpg',
+    address: 'Paradero Puente Pachar, Valle Sagrado, Urubamba',
+    hours: 'Lun–Dom 12:00 – 20:00',
+    price: 'Ticket promedio S/ 40–70 p/p · Sin reserva · Acepta tarjeta',
+    phone: '+51997452050',
+    whatsapp: '51997452050',
+    phoneDisplay: '997 452 050',
+    mapsQuery: 'Cerveceria del Valle Sagrado Puente Pachar Urubamba',
+    description:
+      'Taproom y comedor informal junto al río en Puente Pachar, práctico tras subir a Ñaupa Iglesia. Cervezas artesanales elaboradas con insumos andinos, hamburguesas y pizzas.',
+    alert: 'Pedir mesa en el salón interior si llueve.',
+    rainNote: 'Cuenta con salón interior cubierto; pedir mesa adentro si hay chubasco.'
   },
   'el-huacatay': {
     id: 'el-huacatay',
     name: 'El Huacatay',
-    subtitle: 'Cocina andina y mediterránea en Urubamba',
+    subtitle: 'Fusión andina gourmet en Urubamba',
     zone: 'Valle Sagrado',
     section: 'eat',
     category: 'Restaurantes',
+    rating: 4.5,
+    reviewCount: '780',
+    distanceTag: 'Cerca (5–20 min)',
     rainSafe: true,
     requiresReservation: true,
     coords: [-13.306, -72.1168],
-    photo: './photos/alta-cocina.jpg',
+    photo: './photos/patio-colonial.jpg',
     address: 'Jr. Arica 620, Urubamba',
-    hours: 'Lun–Sáb 12:30 – 20:00 (Dom cerrado)',
-    price: '~S/ 40–140 p/p (fondos ~S/ 30–40) · Reserva recomendada',
+    hours: 'Lun–Sáb 12:30 – 20:00 · Dom cerrado',
+    price: 'Ticket promedio S/ 110–185 p/p · Reserva muy recomendada',
     phone: '+5184201790',
     phoneDisplay: '(084) 201-790',
     mapsQuery: 'El Huacatay Jr Arica 620 Urubamba Cusco',
     description:
-      'Restaurante de cocina andina y mediterránea en el centro de Urubamba. Destacan el tartar de trucha, carpaccio de alpaca y platos con hierbas del valle.',
+      'Restaurante de fusión andina gourmet en el centro de Urubamba. Destacan el tartar de trucha, carpaccio de alpaca y platos con hierbas del valle.',
     alert:
-      'Reseñas advierten que no siempre aceptan Visa (llevar Mastercard, Amex o efectivo). Servicio pausado; llevar abrigo al caer la tarde porque el acceso es abierto.'
+      'Pedir salón interior y reservar con anticipación. Reseñas advierten que no siempre aceptan Visa (llevar Mastercard, Amex o efectivo).'
   },
-  'alma-valle': {
-    id: 'alma-valle',
-    name: 'Alma Bar Restaurante',
-    subtitle: 'Cena ligera de aclimatación en Casa Andina Valle',
+  'tres-keros': {
+    id: 'tres-keros',
+    name: 'Tres Keros',
+    subtitle: 'Cocina peruana tradicional en Urubamba',
     zone: 'Valle Sagrado',
     section: 'eat',
     category: 'Restaurantes',
+    rating: 4.4,
+    reviewCount: '141',
+    distanceTag: 'Cerca (5–20 min)',
+    rainSafe: true,
+    requiresReservation: false,
+    coords: [-13.3015, -72.118],
+    photo: './photos/brasas.jpg',
+    address: 'Av. Torrechayoc, Urubamba',
+    hours: 'Lun y Mié–Dom 12:00–21:30 · Mar 12:30–21:30',
+    price: 'Acepta tarjeta · Consulta de mesa por teléfono',
+    phone: '+5184201701',
+    phoneDisplay: '(084) 201-701',
+    mapsQuery: 'Tres Keros Av Torrechayoc Urubamba',
+    description:
+      'Restaurante de cocina peruana tradicional y platos regionales en Urubamba, con comedor techado para almuerzos o cenas tranquilas.'
+  },
+  'wayra-sol-luna': {
+    id: 'wayra-sol-luna',
+    name: 'Wayra (Sol y Luna)',
+    subtitle: 'Cocina peruana contemporánea en Fundo Huincho',
+    zone: 'Valle Sagrado',
+    section: 'eat',
+    category: 'Restaurantes',
+    rating: 4.2,
+    reviewCount: '104',
+    distanceTag: 'Cerca (5–20 min)',
+    rainSafe: true,
+    requiresReservation: true,
+    coords: [-13.3025, -72.1322],
+    photo: './photos/bodega-vino.jpg',
+    address: 'Fundo Huincho Lote A-5, Urubamba',
+    hours: 'Lun–Mar y Dom 12:00–15:00 y 18:00–22:00 · Mié–Vie solo 12:00–15:00 · Sáb cerrado',
+    price: 'Ticket promedio S/ 165–260 p/p · Acepta tarjeta',
+    phone: '+5184608930',
+    phoneDisplay: '(084) 608-930',
+    mapsQuery: 'Restaurante Wayra Hotel Sol y Luna Urubamba',
+    description:
+      'Comedor campestre dentro del hotel Sol y Luna con cocina peruana contemporánea y picadero para demostraciones de caballos de paso.',
+    alert:
+      'Mié–Vie atiende SOLO en horario de almuerzo (12:00–15:00) y sábado cierra. Confirmar disponibilidad al (084) 608-930.'
+  },
+  'alma-valle': {
+    id: 'alma-valle',
+    name: 'Alma Bar Restaurante (Casa Andina Valle)',
+    subtitle: 'Cocina peruana en salón climatizado dentro del hotel',
+    zone: 'Valle Sagrado',
+    section: 'eat',
+    category: 'Restaurantes',
+    rating: null,
+    reviewCount: null,
+    distanceTag: 'Cerca (5–20 min)',
     rainSafe: true,
     requiresReservation: false,
     coords: [-13.2926, -72.1782],
     photo: './photos/dining.jpg',
     address: 'Casa Andina Premium Valle Sagrado, Yanahuara',
-    hours: 'Lun–Dom 05:00 – 22:00',
+    hours: 'Desayuno, almuerzo y cena · Confirmar horario exacto de cocina en recepción',
     price: 'Ticket promedio ~S/ 80 p/p · En el hotel',
     phone: '+51984765501',
+    whatsapp: '51984765501',
     phoneDisplay: '984 765 501',
     mapsQuery: 'Casa Andina Premium Valle Sagrado Hotel & Villas Yanahuara',
     description:
-      'Restaurante dentro de Casa Andina Valle Sagrado. Práctico para la primera noche o una cena ligera sin traslados: infusiones de coca o hierbas andinas, crema de quinua y trucha a la plancha.'
+      'Restaurante de cocina peruana en salón climatizado dentro de Casa Andina Valle Sagrado. Práctico para la primera noche de aclimatación sin traslados: infusiones de coca, crema de quinua y trucha a la plancha.',
+    alert:
+      'Puntaje propio NO VERIFICADO (4.7★ / 1.2K corresponde a la ficha del hotel, no al restaurante). Confirmar horario exacto de cocina en recepción.'
   },
+  'qumas-pisac': {
+    id: 'qumas-pisac',
+    name: "Q'UMAS Peruvian Cuisine",
+    subtitle: 'Cocina peruana y andina a la carta en Písac',
+    zone: 'Valle Sagrado',
+    section: 'eat',
+    category: 'Restaurantes',
+    rating: 4.9,
+    reviewCount: '393',
+    distanceTag: 'Solo ruta Písac/Calca (45–80 min)',
+    rainSafe: true,
+    requiresReservation: false,
+    coords: [-13.4223, -71.8501],
+    photo: './photos/brasas.jpg',
+    address: 'Calle Vigil 251, Písac',
+    hours: 'Lun–Dom 09:30 – 21:00',
+    price: 'A la carta · Acepta tarjeta',
+    phone: '+51932717928',
+    whatsapp: '51932717928',
+    phoneDisplay: '932 717 928',
+    mapsQuery: 'QUMAS Peruvian Cuisine Calle Vigil 251 Pisac',
+    description:
+      'Restaurante de cocina peruana y andina a la carta cerca de la plaza de Písac. Práctico únicamente si están de paso en la ruta diurna por Písac.',
+    alert:
+      'Solo para la ruta diurna de Písac/Calca (a 45–80 min en auto de Yanahuara; no ir hasta aquí para cenar de noche).'
+  },
+  'la-ruta-pisac': {
+    id: 'la-ruta-pisac',
+    name: 'La Ruta Gourmet',
+    subtitle: 'Cocina peruana gourmet frente a la Plaza de Písac',
+    zone: 'Valle Sagrado',
+    section: 'eat',
+    category: 'Restaurantes',
+    rating: 4.7,
+    reviewCount: '489',
+    distanceTag: 'Solo ruta Písac/Calca (45–80 min)',
+    rainSafe: true,
+    requiresReservation: false,
+    coords: [-13.421, -71.8505],
+    photo: './photos/alta-cocina.jpg',
+    address: 'Plaza de Armas, Písac',
+    hours: 'Lun–Sáb 11:00 – 21:00 · Dom cerrado',
+    price: 'A la carta · Acepta tarjeta',
+    phone: '+51900875364',
+    whatsapp: '51900875364',
+    phoneDisplay: '900 875 364',
+    mapsQuery: 'La Ruta Gourmet Plaza de Armas Pisac',
+    description:
+      'Restaurante de cocina peruana gourmet en la Plaza de Armas de Písac. Recomendado solo durante la parada diurna del Día 1.',
+    alert: 'Solo para la ruta diurna de Písac/Calca (a 45–80 min de Yanahuara). Domingos cerrado.'
+  },
+  'antica-osteria': {
+    id: 'antica-osteria',
+    name: 'Antica Osteria',
+    subtitle: 'Cocina italiana tradicional en Písac',
+    zone: 'Valle Sagrado',
+    section: 'eat',
+    category: 'Restaurantes',
+    rating: 4.7,
+    reviewCount: '475',
+    distanceTag: 'Solo ruta Písac/Calca (45–80 min)',
+    rainSafe: true,
+    requiresReservation: true,
+    coords: [-13.4218, -71.8486],
+    photo: './photos/dining.jpg',
+    address: 'Av. Federico Zamalloa s/n, Písac',
+    hours: 'Mié–Vie 17:00–21:30 · Sáb–Dom 12:30–21:30 · Lun–Mar cerrado',
+    price: 'A la carta · Acepta tarjeta',
+    phone: '+51918899571',
+    whatsapp: '51918899571',
+    phoneDisplay: '918 899 571',
+    mapsQuery: 'Antica Osteria Av Federico Zamalloa Pisac',
+    description:
+      'Osteria de cocina italiana tradicional en Písac. Opción válida solo si coinciden por Písac/Calca en horario de apertura.',
+    alert:
+      'A 45–80 min de Yanahuara (solo ruta Písac/Calca). Mié–Vie abre desde las 17:00; Lun–Mar cerrado.'
+  },
+
+  // --- CAFETERÍAS AUDITADAS: VALLE SAGRADO (9) ---
+  'esencia-bistro': {
+    id: 'esencia-bistro',
+    name: 'Esencia - Café Bistró',
+    subtitle: 'Café de especialidad, brunch y bistró nocturno',
+    zone: 'Valle Sagrado',
+    section: 'eat',
+    category: 'Cafés',
+    rating: 5.0,
+    reviewCount: '250',
+    distanceTag: 'Cerca (5–20 min)',
+    rainSafe: true,
+    rainCategory: 'Cafés & Bares',
+    requiresReservation: true,
+    coords: [-13.305, -72.1155],
+    photo: './photos/cover-day6.jpg',
+    address: 'Jr. Grau 654, Urubamba',
+    hours: 'Lun–Sáb 09:00 – 21:00 · Dom 13:00 – 21:00',
+    price: 'Ticket promedio ~S/ 80 p/p · Acepta tarjeta · Reserva recomendada para cena',
+    phone: '+51945946596',
+    whatsapp: '51945946596',
+    phoneDisplay: '945 946 596',
+    mapsQuery: 'Esencia Cafe Bistro Jr Grau 654 Urubamba',
+    description:
+      'Café de especialidad, brunch y bistró nocturno en el centro de Urubamba. Ideal para cena tranquila bajo techo o pausa de café.',
+    rainNote: 'Salón interior para cena bistró, café y postres en tardes o noches de lluvia.'
+  },
+  'monkey-coffee': {
+    id: 'monkey-coffee',
+    name: 'Monkey Coffee Coworking',
+    subtitle: 'Café de especialidad en salón interior',
+    zone: 'Valle Sagrado',
+    section: 'eat',
+    category: 'Cafés',
+    rating: 4.7,
+    reviewCount: '365',
+    distanceTag: 'Cerca (5–20 min)',
+    rainSafe: true,
+    rainCategory: 'Cafés & Bares',
+    requiresReservation: false,
+    coords: [-13.3064, -72.1174],
+    photo: './photos/cafe-especialidad.jpg',
+    address: 'Jr. Huáscar 610, Urubamba',
+    hours: 'Lun–Sáb 09:00 – 20:00 · Dom cerrado',
+    price: 'Sin reserva · Acepta tarjeta',
+    phone: '+51956879961',
+    whatsapp: '51956879961',
+    phoneDisplay: '956 879 961',
+    mapsQuery: 'Monkey Coffee Coworking Jr Huascar 610 Urubamba',
+    description:
+      'Cafetería de especialidad en el centro de Urubamba con salón interior tranquilo y atención hasta las 20:00. Buena alternativa techada para la tarde del viernes.',
+    rainNote: 'Salón interior cómodo y techado en el centro de Urubamba hasta las 20:00.'
+  },
+  'migas-del-valle': {
+    id: 'migas-del-valle',
+    name: 'Migas del Valle',
+    subtitle: 'Panadería de masa madre y café en Urubamba',
+    zone: 'Valle Sagrado',
+    section: 'eat',
+    category: 'Cafés',
+    rating: 4.6,
+    reviewCount: '486',
+    distanceTag: 'Cerca (5–20 min)',
+    rainSafe: true,
+    rainCategory: 'Cafés & Bares',
+    requiresReservation: false,
+    coords: [-13.3066, -72.1164],
+    photo: './photos/cover-day6.jpg',
+    address: 'Calle Bolívar 559, Urubamba',
+    hours: 'Lun–Dom 07:00 – 21:00',
+    price: 'Sin reserva · Acepta tarjeta',
+    phone: '+51910615053',
+    whatsapp: '51910615053',
+    phoneDisplay: '910 615 053',
+    mapsQuery: 'Migas del Valle Calle Bolivar 559 Urubamba',
+    description:
+      'Panadería de masa madre, bollería del día y café en el centro de Urubamba. Práctica después del Mercado Modelo antes de salir hacia Pachar.',
+    rainNote: 'Local techado en Calle Bolívar para café y panadería caliente.'
+  },
+  'su-laurent': {
+    id: 'su-laurent',
+    name: 'Su Laurent Urubamba',
+    subtitle: 'Pastelería y café bajo techo',
+    zone: 'Valle Sagrado',
+    section: 'eat',
+    category: 'Cafés',
+    rating: 4.6,
+    reviewCount: '119',
+    distanceTag: 'Cerca (5–20 min)',
+    rainSafe: true,
+    rainCategory: 'Cafés & Bares',
+    requiresReservation: false,
+    coords: [-13.3046, -72.1143],
+    photo: './photos/patio-colonial.jpg',
+    address: 'Jr. Arica con Belén, Urubamba',
+    hours: 'Lun–Dom 08:30 – 21:00',
+    price: 'Sin reserva · Acepta tarjeta',
+    phone: '+51956210784',
+    whatsapp: '51956210784',
+    phoneDisplay: '956 210 784',
+    mapsQuery: 'Su Laurent Jr Arica Belen Urubamba',
+    description:
+      'Pastelería y cafetería bajo techo en Urubamba. Alternativa tranquila sin esfuerzo físico para la mañana del viernes.',
+    rainNote: 'Salón interior cubierto para café y pastelería en mañanas o tardes de lluvia.'
+  },
+  'cafe-mayu': {
+    id: 'cafe-mayu',
+    name: 'Café Mayu (Boulevard Tambo del Inka)',
+    subtitle: 'Café peruano de especialidad en el Boulevard',
+    zone: 'Valle Sagrado',
+    section: 'eat',
+    category: 'Cafés',
+    rating: null,
+    reviewCount: null,
+    distanceTag: 'Cerca (5–20 min)',
+    rainSafe: true,
+    rainCategory: 'Cafés & Bares',
+    requiresReservation: false,
+    coords: [-13.3099, -72.1187],
+    photo: './photos/cafe-especialidad.jpg',
+    address: 'Av. Ferrocarril s/n, Boulevard Tambo del Inka (Puerta 2), Urubamba',
+    hours: 'Sede inaugurada jul 2026 — confirmar horario por WA (+51 958 327 762) antes de ir',
+    price: 'Ingreso libre por Puerta 2 (abierto a no huéspedes) · Acepta tarjeta',
+    phone: '+51958327762',
+    whatsapp: '51958327762',
+    phoneDisplay: '958 327 762',
+    mapsQuery: 'Cafe Mayu Boulevard Tambo del Inka Puerta 2 Urubamba',
+    description:
+      'Café peruano de especialidad dentro del Boulevard Tambo del Inka (Puerta 2), sin necesidad de hospedarse en el hotel. Práctico para sobremesa saliendo de Hawa.',
+    alert:
+      'Puntaje propio aún no verificado (sede inaugurada en julio 2026). Confirmar horario vigente por WhatsApp (+51 958 327 762) antes de ir.',
+    rainNote: 'Espacio techado para sobremesa de café saliendo de Hawa sin traslados.'
+  },
+  'pisonay-coffee': {
+    id: 'pisonay-coffee',
+    name: 'Pisonay Coffee Roasters',
+    subtitle: 'Tostaduría de café peruano en Calca',
+    zone: 'Valle Sagrado',
+    section: 'eat',
+    category: 'Cafés',
+    rating: 4.7,
+    reviewCount: '199',
+    distanceTag: 'Solo ruta Písac/Calca (45–80 min)',
+    rainSafe: true,
+    rainCategory: 'Cafés & Bares',
+    requiresReservation: false,
+    coords: [-13.3213, -71.9581],
+    photo: './photos/cover-day2.jpg',
+    address: 'Calle Simón Bolívar 1020, Calca',
+    hours: 'Lun–Dom 09:00 – 18:00',
+    price: 'Sin reserva · Acepta tarjeta',
+    phone: '+51912299349',
+    whatsapp: '51912299349',
+    phoneDisplay: '912 299 349',
+    mapsQuery: 'Pisonay Coffee Roasters Calle Simon Bolivar 1020 Calca',
+    description:
+      'Tostaduría y barra de café peruano de especialidad en Calca. Útil solo como parada diurna en la ruta hacia Písac o Museo Inkariy.',
+    alert: 'Solo para la ruta diurna de Písac/Calca (a 45–80 min de Yanahuara).',
+    rainNote: 'Barra interior techada en el centro de Calca.'
+  },
+  'cafe-feliz-pisac': {
+    id: 'cafe-feliz-pisac',
+    name: 'El Café Feliz',
+    subtitle: 'Cafetería saludable e infusiones en Písac',
+    zone: 'Valle Sagrado',
+    section: 'eat',
+    category: 'Cafés',
+    rating: 4.7,
+    reviewCount: '176',
+    distanceTag: 'Solo ruta Písac/Calca (45–80 min)',
+    rainSafe: true,
+    rainCategory: 'Cafés & Bares',
+    requiresReservation: false,
+    coords: [-13.4217, -71.8505],
+    photo: './photos/patio-colonial.jpg',
+    address: 'Calle Arequipa 291, Písac',
+    hours: 'Lun–Sáb 09:00 – 20:00 · Dom cerrado',
+    price: 'Sin reserva · Acepta tarjeta',
+    phone: '+51936628683',
+    whatsapp: '51936628683',
+    phoneDisplay: '936 628 683',
+    mapsQuery: 'El Cafe Feliz Calle Arequipa 291 Pisac',
+    description:
+      'Cafetería tranquila con infusiones, café y cocina saludable en el centro de Písac. Práctica durante la parada diurna del Día 1.',
+    alert: 'Solo para la ruta diurna de Písac/Calca (a 45–80 min de Yanahuara). Domingos cerrado.'
+  },
+  'antica-pasticceria': {
+    id: 'antica-pasticceria',
+    name: 'Antica Pasticceria di Valeria',
+    subtitle: 'Pastelería italiana artesanal en Písac',
+    zone: 'Valle Sagrado',
+    section: 'eat',
+    category: 'Cafés',
+    rating: 4.7,
+    reviewCount: '52',
+    distanceTag: 'Solo ruta Písac/Calca (45–80 min)',
+    rainSafe: true,
+    rainCategory: 'Cafés & Bares',
+    requiresReservation: false,
+    coords: [-13.422, -71.8505],
+    photo: './photos/dining.jpg',
+    address: 'Calle Bolognesi 564, Písac',
+    hours: 'Mar 14:00–20:00 · Mié–Dom 11:30–20:00 · Lun cerrado',
+    price: 'Sin reserva · Confirmar pago con tarjeta',
+    phone: '+51925192291',
+    whatsapp: '51925192291',
+    phoneDisplay: '925 192 291',
+    mapsQuery: 'Antica Pasticceria di Valeria Calle Bolognesi 564 Pisac',
+    description:
+      'Pastelería italiana artesanal en Písac (muestra baja: 52 reseñas). Útil solo si pasan por Písac en horario de apertura.',
+    alert:
+      'Muestra baja (52 reseñas). Solo ruta Písac/Calca (45–80 min de Yanahuara); martes abre desde las 14:00.'
+  },
+  'la-placita-pisac': {
+    id: 'la-placita-pisac',
+    name: 'La Placita de Písac',
+    subtitle: 'Café, pasteles y sándwiches frente a la plaza',
+    zone: 'Valle Sagrado',
+    section: 'eat',
+    category: 'Cafés',
+    rating: 4.6,
+    reviewCount: '141',
+    distanceTag: 'Solo ruta Písac/Calca (45–80 min)',
+    rainSafe: true,
+    rainCategory: 'Cafés & Bares',
+    requiresReservation: false,
+    coords: [-13.4211, -71.8509],
+    photo: './photos/dining.jpg',
+    address: 'Plaza de Armas 621, Písac',
+    hours: 'Lun–Dom 10:00 – 19:00',
+    price: 'Sin reserva · Acepta tarjeta',
+    phone: '+51983830439',
+    whatsapp: '51983830439',
+    phoneDisplay: '983 830 439',
+    mapsQuery: 'La Placita de Pisac Plaza de Armas 621 Pisac',
+    description:
+      'Cafetería frente a la Plaza de Armas de Písac con pasteles, café y sándwiches para una pausa rápida durante el recorrido del mercado.',
+    alert: 'Solo para la ruta diurna de Písac/Calca (a 45–80 min de Yanahuara).'
+  },
+
+  // --- VIÑEDO / ENOTURISMO: VALLE SAGRADO ---
   'wayocari': {
     id: 'wayocari',
     name: 'Wayocari – Viñedos del Inca',
@@ -129,6 +748,7 @@ export const PLACES = {
     section: 'both',
     category: 'Bares & Vino',
     exploreCategory: 'Cultura & Talleres',
+    distanceTag: 'Cerca (5–20 min)',
     rainSafe: true,
     rainCategory: 'Gastronomía & Vino',
     requiresReservation: true,
@@ -147,213 +767,6 @@ export const PLACES = {
     alert: 'Reserva obligatoria: NO aceptan visitas sin cita previa (walk-ins rechazados en puerta).',
     alertType: 'important',
     rainNote: 'La degustación y explicación enológica se realizan en espacio cubierto.'
-  },
-  'hacienda-sarapampa': {
-    id: 'hacienda-sarapampa',
-    name: 'Hacienda Sarapampa',
-    subtitle: 'Maíz blanco gigante y almuerzo de hacienda',
-    zone: 'Valle Sagrado',
-    section: 'both',
-    category: 'Restaurantes',
-    exploreCategory: 'Cultura & Talleres',
-    rainSafe: true,
-    rainCategory: 'Gastronomía & Vino',
-    requiresReservation: true,
-    coords: [-13.4289, -71.8698],
-    photo: './photos/cover-day4.jpg',
-    address: 'Km 1.3 Carretera Taray–Paullo, Valle Sagrado',
-    hours: 'Lun–Sáb 12:00 – 15:00 · Dom cerrado (cita previa por WA)',
-    price: 'Referencia USD 45–70 p/p (~S/ 170–265) · Confirmar tarifa directa por WA · Acepta tarjeta',
-    phone: '+51922810220',
-    whatsapp: '51922810220',
-    phoneDisplay: '922 810 220',
-    mapsQuery: 'Hacienda Sarapampa Taray Valle Sagrado Cusco',
-    description:
-      'Hacienda familiar dedicada al maíz blanco gigante del Cusco con Denominación de Origen. Visita guiada por campos y trojas seguida de almuerzo de varios tiempos en comedor de hacienda.',
-    alert:
-      'Particulares deben reservar por WhatsApp (+51 922 810 220; la web es solo para agencias). Confirmar comedor interior cerrado si llueve.',
-    alertType: 'important',
-    rainNote: 'Comedor de hacienda y galería techada; confirmar salón cerrado al reservar.'
-  },
-  'kampu': {
-    id: 'kampu',
-    name: 'Kampu',
-    subtitle: 'Cocina de autor fusión (asiática y mediterránea) en patio íntimo',
-    zone: 'Valle Sagrado',
-    section: 'eat',
-    category: 'Restaurantes',
-    rainSafe: true,
-    requiresReservation: true,
-    coords: [-13.3046, -72.1165],
-    photo: './photos/patio-colonial.jpg',
-    address: 'Jr. Sagrario 342, Urubamba',
-    hours: 'Lun cerrado · Mar–Jue 13:00–19:00 · Vie–Sáb 13:00–19:30 · Dom 13:00–18:00',
-    price: 'Fondos ~S/ 60–65 (rango S/ 60–120 p/p) · Acepta tarjeta · Reserva recomendada',
-    phone: '+51974955977',
-    whatsapp: '51974955977',
-    phoneDisplay: '974 955 977',
-    mapsQuery: 'Kampu Jr Sagrario 342 Urubamba',
-    description:
-      'Restaurante de patio en el centro de Urubamba atendido por su chef. Ideal para variar de la comida peruana clásica en almuerzo: curries, moqueca de trucha, berenjena con miel y cócteles.',
-    alert: 'Cierra temprano (19:00 Mar–Jue, 19:30 Vie–Sáb); ideal para almuerzo desde 13:00. Reservar antes por WhatsApp.'
-  },
-  'wayra-sol-luna': {
-    id: 'wayra-sol-luna',
-    name: 'Wayra (Hotel Sol y Luna)',
-    subtitle: 'Cocina del valle + caballos de paso peruanos',
-    zone: 'Valle Sagrado',
-    section: 'eat',
-    category: 'Restaurantes',
-    rainSafe: true,
-    requiresReservation: true,
-    coords: [-13.3025, -72.1322],
-    photo: './photos/brasas.jpg',
-    address: 'Fundo Huincho Lote A-5, Urubamba',
-    hours: 'Mié–Vie 12:00–15:00 · Dom–Mar 12:00–15:00 y 18:00–22:00 · Sáb cerrado',
-    price: 'Referencia USD 45–70 p/p (~S/ 170–265) · Acepta tarjeta',
-    phone: '+5184608930',
-    phoneDisplay: '(084) 608-930',
-    mapsQuery: 'Restaurante Wayra Hotel Sol y Luna Urubamba',
-    description:
-      'Comedor campestre dentro del hotel Sol y Luna con cocina regional y picadero para demostraciones de caballos peruanos de paso.',
-    alert:
-      'Confirmar al (084) 608-930 si habrá demostración de caballos de paso el jueves para 2 personas (calificación 4.2/5, perfil más orientado a grupos).'
-  },
-  'hawa-tambo': {
-    id: 'hawa-tambo',
-    name: 'Hawa (Tambo del Inka)',
-    subtitle: 'Cocina orgánica de biohuerto en el Valle',
-    zone: 'Valle Sagrado',
-    section: 'eat',
-    category: 'Restaurantes',
-    rainSafe: true,
-    rainCategory: 'Gastronomía & Vino',
-    requiresReservation: true,
-    coords: [-13.3102, -72.1185],
-    photo: './photos/dining.jpg',
-    address: 'Av. Ferrocarril s/n, Urubamba',
-    hours: 'Lun–Dom 12:30 – 15:00 y 18:30 – 22:00',
-    price: 'A la carta ~S/ 150–250 p/p (fondos S/ 75–85) · Menú degustación S/ 299 p/p',
-    phone: '+5184581777',
-    phoneDisplay: '(084) 581-777 ext. 6550',
-    mapsQuery: 'Restaurante Hawa Tambo del Inka Urubamba',
-    description:
-      'Restaurante principal de Tambo del Inka con vista a los jardines y al río Vilcanota. Cocina novoandina basada en biohuerto propio y pesca de temporada.',
-    alert: 'Confirmar disponibilidad para no huéspedes al reservar en el anexo 6550.',
-    rainNote: 'Comedor interior techado con vista a los jardines de Tambo del Inka.'
-  },
-  'muju-belmond': {
-    id: 'muju-belmond',
-    name: 'Muju (Belmond Río Sagrado)',
-    subtitle: 'Cocina estacional junto al río Vilcanota',
-    zone: 'Valle Sagrado',
-    section: 'eat',
-    category: 'Restaurantes',
-    rainSafe: true,
-    requiresReservation: true,
-    coords: [-13.2898, -72.1984],
-    photo: './photos/alta-cocina.jpg',
-    address: 'Km 75.8 Carretera Urubamba–Yanahuara, Valle Sagrado',
-    hours: 'Lun–Dom 12:00–16:00 y 18:00–22:00',
-    price: 'Precios de resort 5 estrellas (>S/ 170 p/p) · Confirmar acceso no huéspedes',
-    phone: '+5184201384',
-    phoneDisplay: '(084) 201-384',
-    mapsQuery: 'Belmond Hotel Rio Sagrado Urubamba',
-    description:
-      'Comedor del hotel Belmond Río Sagrado con cocina contemporánea de productos del valle y biohuerto. Vale más en almuerzo diurno frente al río que en cena nocturna. Teléfono alterno: (084) 201-631.'
-  },
-  'cafe-mayu': {
-    id: 'cafe-mayu',
-    name: 'Boulevard x Tambo del Inka · Café Mayu & AMA',
-    subtitle: 'Café de especialidad, cacao chuncho y masa madre',
-    zone: 'Valle Sagrado',
-    section: 'eat',
-    category: 'Cafés',
-    rainSafe: true,
-    rainCategory: 'Cafés & Bares',
-    requiresReservation: false,
-    coords: [-13.3099, -72.1187],
-    photo: './photos/cafe-especialidad.jpg',
-    address: 'Av. Ferrocarril s/n, Puerta 2, Urubamba',
-    hours: 'Lun–Dom 10:00 – 21:00',
-    price: 'Ingreso libre por Puerta 2 (abierto a no huéspedes)',
-    phone: '+51923176608',
-    whatsapp: '51923176608',
-    phoneDisplay: '923 176 608',
-    mapsQuery: 'Boulevard x Tambo del Inka Puerta 2 Urubamba',
-    description:
-      'Paseo gastronómico inaugurado en 2026 junto a Tambo del Inka con Café Mayu (café de especialidad) y AMA (cacao chuncho y panadería de masa madre). Central del hotel: (084) 581-777.',
-    rainNote: 'Espacio techado para pausa de café y panadería sin necesidad de hospedarse en el hotel.'
-  },
-  'destileria-andina': {
-    id: 'destileria-andina',
-    name: 'Destilería Andina · La Bodega',
-    subtitle: 'Bodega, cocina de territorio y catas de Matacuy',
-    zone: 'Valle Sagrado',
-    section: 'both',
-    category: 'Bares & Vino',
-    exploreCategory: 'Cultura & Talleres',
-    rainSafe: true,
-    rainCategory: 'Gastronomía & Vino',
-    requiresReservation: true,
-    coords: [-13.2869, -72.2175],
-    photo: './photos/cocktails.jpg',
-    address: 'Km 80 Carretera del Valle, Pachar (a 10 min del hotel)',
-    hours:
-      'Confirmar por WA: Maps marca Lun–Dom 12:00–21:00 · Web marca Dom–Jue 10:00–18:30 / Vie–Sáb 10:00–22:00',
-    price: 'Ticket comedor ~S/ 80 p/p · Botellas pack S/ 74–196 · Confirmar tarifa de catas · Acepta tarjeta',
-    phone: '+51922711557',
-    whatsapp: '51922711557',
-    phoneDisplay: '922 711 557',
-    mapsQuery: 'Destileria Andina La Bodega Pachar Urubamba',
-    description:
-      'Destilería artesanal de caña andina y botánicos locales en Pachar (Matacuy y Caña Alta), con catas guiadas junto a los alambiques y comedor de cocina regional.',
-    alert: 'Confirmar horario real de enero por WhatsApp (+51 922 711 557) antes de ir.',
-    rainNote: 'Salón cubierto junto a los alambiques de cobre para catas o comidas bajo techo.'
-  },
-  'cerveceria-valle': {
-    id: 'cerveceria-valle',
-    name: 'Cervecería del Valle Sagrado',
-    subtitle: 'Taproom artesanal junto al río en Puente Pachar',
-    zone: 'Valle Sagrado',
-    section: 'eat',
-    category: 'Bares & Vino',
-    rainSafe: true,
-    requiresReservation: false,
-    coords: [-13.2856, -72.2268],
-    photo: './photos/beer.jpg',
-    address: 'Paradero Puente Pachar, Valle Sagrado, Urubamba',
-    hours: 'Lun–Dom 12:00 – 20:00',
-    price: 'Sin reserva · Acepta tarjeta · Referencia marca ~S/ 38–60 p/p (confirmar carta en Pachar)',
-    phone: '+51997452050',
-    whatsapp: '51997452050',
-    phoneDisplay: '997 452 050',
-    mapsQuery: 'Cerveceria del Valle Sagrado Puente Pachar Urubamba',
-    description:
-      'Taproom junto al río en Puente Pachar, práctico después de subir a Ñaupa Iglesia. Cervezas artesanales elaboradas con agua de glaciar e insumos andinos (Roja con quinua, IPA de temporada) y piqueos.'
-  },
-  'esencia-bistro': {
-    id: 'esencia-bistro',
-    name: 'Esencia - Café Bistró',
-    subtitle: 'Café de especialidad, desayunos y bistró en Urubamba',
-    zone: 'Valle Sagrado',
-    section: 'eat',
-    category: 'Cafés',
-    rainSafe: true,
-    rainCategory: 'Cafés & Bares',
-    requiresReservation: true,
-    coords: [-13.305, -72.1155],
-    photo: './photos/cover-day6.jpg',
-    address: 'Jr. Grau 654, Urubamba',
-    hours: 'Lun–Sáb 09:00 – 21:00 · Dom 13:00 – 21:00',
-    price: 'Ticket promedio ~S/ 80 p/p · Acepta tarjeta · Reserva recomendada para cena',
-    phone: '+51945946596',
-    whatsapp: '51945946596',
-    phoneDisplay: '945 946 596',
-    mapsQuery: 'Esencia Cafe Bistro Jr Grau 654 Urubamba',
-    description:
-      'Cafetería y bistró en el centro de Urubamba, práctica para tomar café de especialidad, desayunar tarde o hacer una pausa bajo techo tras el Mercado Modelo.',
-    rainNote: 'Salón interior para pausa de café y postres en tardes de lluvia.'
   },
 
   // --- EAT & DRINK: CUSCO CIUDAD ---
@@ -1058,7 +1471,7 @@ export const ITINERARY = [
         id: 'd1-m6',
         time: '19:30 – 21:00',
         label: 'Cena Ligera sin Salir del Hotel',
-        note: 'Primer día de altura: cenar ligero en Alma (05:00–22:00) y descansar temprano.',
+        note: 'Primer día de altura: cenar ligero en Alma dentro del hotel (confirmar horario exacto de cocina en recepción) y descansar temprano.',
         places: ['alma-valle']
       }
     ]
@@ -1070,9 +1483,9 @@ export const ITINERARY = [
     month: 'Ene',
     zone: 'Valle Sagrado',
     coverPhoto: './photos/cover-day2.jpg',
-    title: 'Vino de Altura, Cocina a la Carta y Cultura',
+    title: 'Vino de Altura, Fusión y Bistró en Urubamba',
     summary:
-      'Noche 2/4 en el Valle: mañana en Yucay o cerámica, cata en Wayocari, almuerzo a la carta en Urubamba, tarde cultural o descanso y cena bistró en Esencia.',
+      'Noche 2/4 en el Valle: mañana en Yucay o cerámica, cata en Wayocari, almuerzo en Kampu o El Huacatay, tarde en Inkariy y cena en Esencia o Tierra.',
     stepsGoal: 'Valle Sagrado · Noche 2/4 · Taxis en recepción',
     moments: [
       {
@@ -1103,11 +1516,11 @@ export const ITINERARY = [
       {
         id: 'd2-m4',
         time: '12:45 – 14:45',
-        label: 'Almuerzo a la Carta en Urubamba',
-        note: 'El Huacatay: peruana en jardín (S/ 40–140 p/p). Kampu: abre 13:00, fusión asiática y mediterránea.',
+        label: 'Almuerzo en Urubamba',
+        note: 'Kampu: abre 13:00, fusión peruano-asiática (confirmar por WA si es solo efectivo). El Huacatay: fusión andina gourmet (pedir salón interior).',
         options: [
-          { key: 'A', label: 'El Huacatay', placeId: 'el-huacatay' },
-          { key: 'B', label: 'Kampu', placeId: 'kampu' }
+          { key: 'A', label: 'Kampu', placeId: 'kampu' },
+          { key: 'B', label: 'El Huacatay', placeId: 'el-huacatay' }
         ]
       },
       {
@@ -1126,15 +1539,17 @@ export const ITINERARY = [
         label: 'Ducha, Abrigo y Pausa Pre-Cena',
         note: 'Regreso a Yanahuara: ducha, abrigo y descanso antes de salir a cenar.',
         isMilestone: true,
-        icon: 'clock',
-        places: ['hotel-valle']
+        icon: 'clock'
       },
       {
         id: 'd2-m7',
         time: '19:30 – 21:00',
-        label: 'Cena Bistró en Urubamba',
-        note: 'Bistró boutique en Jr. Grau 654 (~S/ 80 p/p, cierra 21:00). Reservar por WA 945 946 596.',
-        places: ['esencia-bistro']
+        label: 'Cena en Urubamba',
+        note: 'Esencia: bistró en Jr. Grau 654 (~S/ 80 p/p, cierra 21:00). Tierra: pastas frescas y cocina artesanal en Av. Berriozábal 84 (cierra 21:30).',
+        options: [
+          { key: 'A', label: 'Esencia Bistró', placeId: 'esencia-bistro' },
+          { key: 'B', label: 'Tierra Cocina', placeId: 'tierra-cocina' }
+        ]
       }
     ]
   },
@@ -1145,9 +1560,9 @@ export const ITINERARY = [
     month: 'Ene',
     zone: 'Valle Sagrado',
     coverPhoto: './photos/cover-day3.jpg',
-    title: 'Mercado Modelo, Pachar y Descanso',
+    title: 'Mercado Modelo, Pachar y Cena Orgánica',
     summary:
-      'Noche 3/4 en el Valle: mañana en el Mercado Modelo de Urubamba, almuerzo y cata en Cervecería del Valle en Pachar, tarde de descanso en el hotel y cena.',
+      'Noche 3/4 en el Valle: Mercado Modelo, Ñaupa Iglesia o Migas del Valle, almuerzo en Cervecería del Valle (Pachar), descanso y cena en Organika o Native.',
     stepsGoal: 'Valle Sagrado · Noche 3/4 · Taxis en recepción',
     moments: [
       {
@@ -1168,18 +1583,18 @@ export const ITINERARY = [
       {
         id: 'd3-m3',
         time: '10:45 – 11:40',
-        label: 'Opcional Activo o Café en Urubamba',
+        label: 'Opcional Activo o Panadería en Urubamba',
         note: 'Salir en taxi a las 11:40 rumbo a Pachar (20 min) para llegar puntual al mediodía. En Ñaupa Iglesia subir por escaleras de la IZQUIERDA (omitir si llovió).',
         options: [
           { key: 'A', label: 'Ñaupa Iglesia', placeId: 'naupa-iglesia' },
-          { key: 'B', label: 'Café en Boulevard', placeId: 'cafe-mayu' }
+          { key: 'B', label: 'Migas del Valle', placeId: 'migas-del-valle' }
         ]
       },
       {
         id: 'd3-m4',
         time: '12:00 – 14:30',
         label: 'Almuerzo y Cata en Pachar',
-        note: 'Abre puntual a las 12:00 junto al río. Almorzar y probar el vuelo de cervezas sin apuro.',
+        note: 'Abre puntual a las 12:00 junto al río. Cervezas artesanales, burgers y pizzas (S/ 40–70 p/p); pedir salón interior si llueve.',
         places: ['cerveceria-valle']
       },
       {
@@ -1188,17 +1603,16 @@ export const ITINERARY = [
         label: 'Pausa y Descanso en el Hotel',
         note: 'Regreso en taxi desde Pachar a Casa Andina Valle: siesta, ducha y tarde libre sin traslados extra.',
         isMilestone: true,
-        icon: 'clock',
-        places: ['hotel-valle']
+        icon: 'clock'
       },
       {
         id: 'd3-m6',
         time: '19:00 – 21:00',
         label: 'Cena en el Valle',
-        note: 'El Huacatay si no fueron el miércoles, o Alma sin traslados en el hotel.',
+        note: 'Organika La Huerta (5.0★): cocina orgánica farm-to-table en Rumichaca (cierra 21:00). Native Peruvian (4.9★): cocina contemporánea en Huincho (cierra 21:30).',
         options: [
-          { key: 'A', label: 'El Huacatay', placeId: 'el-huacatay' },
-          { key: 'B', label: 'Alma (En el hotel)', placeId: 'alma-valle' }
+          { key: 'A', label: 'Organika La Huerta', placeId: 'organika-huerta' },
+          { key: 'B', label: 'Native Peruvian', placeId: 'native-peruvian' }
         ]
       }
     ]
@@ -1210,9 +1624,9 @@ export const ITINERARY = [
     month: 'Ene',
     zone: 'Valle Sagrado',
     coverPhoto: './photos/cover-day4.jpg',
-    title: 'Chichubamba, Hawa y Destilería Andina',
+    title: 'Chichubamba, Hawa y Café de Especialidad',
     summary:
-      'Noche 4/4 en el Valle: mañana en Chichubamba o Boulevard, almuerzo en Hawa o Destilería Andina, tarde relajada, maletas y última cena en el hotel.',
+      'Noche 4/4 en el Valle: Chichubamba o Su Laurent, almuerzo en Hawa o Destilería Andina, café en Mayu o Monkey Coffee, maletas y cena en Pakakuna o Tres Keros.',
     stepsGoal: 'Valle Sagrado · Noche 4/4 · Taxis en recepción',
     moments: [
       {
@@ -1227,17 +1641,17 @@ export const ITINERARY = [
         id: 'd4-m2',
         time: '10:15 – 12:00',
         label: 'Actividad de Mañana (Opcional)',
-        note: 'Opción A: chocolate artesanal o cerámica bajo techo en Chichubamba (10 min en taxi). Opción B: Boulevard abre 10:00 (Café Mayu y AMA).',
+        note: 'Opción A: taller bajo techo de chocolate o cerámica en Chichubamba (10 min en taxi). Opción B: pastelería y café bajo techo en Su Laurent.',
         options: [
           { key: 'A', label: 'Taller Chichubamba', placeId: 'chichubamba' },
-          { key: 'B', label: 'Boulevard Tambo', placeId: 'cafe-mayu' }
+          { key: 'B', label: 'Su Laurent', placeId: 'su-laurent' }
         ]
       },
       {
         id: 'd4-m3',
         time: '12:30 – 14:45',
         label: 'Almuerzo en el Valle',
-        note: 'Opción A: Hawa en Tambo del Inka (ext. 6550). Opción B: Destilería Andina en Pachar (almuerzo + cata en horario diurno; confirmar horario por WA).',
+        note: 'Opción A: Hawa en Tambo del Inka (S/ 165–260, reservar ext. 6550). Opción B: Destilería Andina en Pachar (bar de coctelería y piqueos, ~S/ 80; confirmar horario por WA).',
         options: [
           { key: 'A', label: 'Hawa (Tambo del Inka)', placeId: 'hawa-tambo' },
           { key: 'B', label: 'Destilería Andina', placeId: 'destileria-andina' }
@@ -1247,10 +1661,10 @@ export const ITINERARY = [
         id: 'd4-m4',
         time: '15:00 – 16:45',
         label: 'Tarde Bajo Techo',
-        note: 'Opción A: Destilería Andina si almorzaron en Hawa. Opción B: sobremesa en Boulevard Tambo del Inka sin traslados saliendo de Hawa.',
+        note: 'Opción A: Café Mayu en Boulevard Tambo del Inka (confirmar horario por WA 958 327 762). Opción B: Monkey Coffee en Urubamba (4.7★, salón interior hasta 20:00).',
         options: [
-          { key: 'A', label: 'Destilería Andina', placeId: 'destileria-andina' },
-          { key: 'B', label: 'Sobremesa Boulevard', placeId: 'cafe-mayu' }
+          { key: 'A', label: 'Café Mayu', placeId: 'cafe-mayu' },
+          { key: 'B', label: 'Monkey Coffee', placeId: 'monkey-coffee' }
         ]
       },
       {
@@ -1259,17 +1673,16 @@ export const ITINERARY = [
         label: 'Pausa y Maletas en el Hotel',
         note: 'Descanso, ducha, preparar maletas para el check-out del sábado y fogata.',
         isMilestone: true,
-        icon: 'luggage',
-        places: ['hotel-valle']
+        icon: 'luggage'
       },
       {
         id: 'd4-m6',
         time: '19:00 – 21:00',
         label: 'Última Cena en el Valle',
-        note: 'Alma en el hotel (opción cómoda sin traslados) o El Huacatay si prefieren salir a cenar.',
+        note: 'Pakakuna (4.8★): fusión en salón techado en Calle Bolívar 731 (cierra 20:30, llegar puntual). Tres Keros (4.4★): cocina peruana tradicional (cierra 21:30).',
         options: [
-          { key: 'A', label: 'Alma (En el hotel)', placeId: 'alma-valle' },
-          { key: 'B', label: 'El Huacatay', placeId: 'el-huacatay' }
+          { key: 'A', label: 'Pakakuna', placeId: 'pakakuna' },
+          { key: 'B', label: 'Tres Keros', placeId: 'tres-keros' }
         ]
       }
     ]
@@ -1460,9 +1873,9 @@ export const PRE_BOOKING_CHECKLIST = [
     id: 'res-las-manos',
     linkedPlace: 'las-manos',
     title: 'Las Manos (Mar 19 · 13:15)',
-    sub: 'Reservar almuerzo del Día 1 según horario del traslado privado',
-    phone: '+51932929474',
-    whatsapp: '51932929474'
+    sub: 'Reservar almuerzo del Día 1 según horario del traslado privado (~S/ 80 p/p)',
+    phone: '+51978224095',
+    whatsapp: '51978224095'
   },
   {
     id: 'res-wayocari',
@@ -1473,50 +1886,81 @@ export const PRE_BOOKING_CHECKLIST = [
     whatsapp: '51973171143'
   },
   {
-    id: 'res-huacatay',
-    linkedPlace: 'el-huacatay',
-    title: 'El Huacatay (Mié 20 · 12:45)',
-    sub: 'Almuerzo a la carta en Urubamba (llevar Mastercard/Amex o efectivo)',
-    phone: '+5184201790'
-  },
-  {
     id: 'res-kampu',
     linkedPlace: 'kampu',
-    title: 'Kampu (opcional almuerzo fusión · 13:00)',
-    sub: 'Solo si eligen opción B el miércoles',
+    title: 'Kampu (Mié 20 · 13:00 · Opción A)',
+    sub: 'Almuerzo fusión · Confirmar por WA si sigue siendo solo efectivo',
     phone: '+51974955977',
     whatsapp: '51974955977'
   },
   {
+    id: 'res-huacatay',
+    linkedPlace: 'el-huacatay',
+    title: 'El Huacatay (Mié 20 · 12:45 · si eligen B)',
+    sub: 'Fusión andina (S/ 110–185 p/p) · Pedir salón interior · Llevar Mastercard/Amex o efectivo',
+    phone: '+5184201790'
+  },
+  {
     id: 'res-esencia',
     linkedPlace: 'esencia-bistro',
-    title: 'Esencia - Café Bistró (Mié 20 · 19:30)',
+    title: 'Esencia - Café Bistró (Mié 20 · 19:30 · Opción A)',
     sub: 'Cena bistró en Jr. Grau 654 (~S/ 80 p/p, cierra 21:00)',
     phone: '+51945946596',
     whatsapp: '51945946596'
   },
   {
+    id: 'res-tierra',
+    linkedPlace: 'tierra-cocina',
+    title: 'Tierra Cocina Artesanal (Mié 20 · 19:30 · si eligen B)',
+    sub: 'Pastas frescas y cocina artesanal en Av. Berriozábal 84 (cierra 21:30)',
+    phone: '+51974213502',
+    whatsapp: '51974213502'
+  },
+  {
+    id: 'res-organika',
+    linkedPlace: 'organika-huerta',
+    title: 'Organika La Huerta (Jue 21 · 19:00 · Opción A)',
+    sub: 'Cocina orgánica farm-to-table en Rumichaca (cierra 21:00) · Pedir salón cubierto',
+    phone: '+5184287122'
+  },
+  {
+    id: 'res-native',
+    linkedPlace: 'native-peruvian',
+    title: 'Native Peruvian (Jue 21 · 19:00 · si eligen B)',
+    sub: 'Cocina peruana contemporánea en Huincho L2, Urubamba (cierra 21:30)',
+    phone: '+51984193856',
+    whatsapp: '51984193856'
+  },
+  {
     id: 'res-chichubamba',
     linkedPlace: 'chichubamba',
-    title: 'Talleres Chichubamba (Vie 22 · 10:15, si eligen A)',
-    sub: 'Confirmar taller privado de chocolate o cerámica y tarifa',
+    title: 'Talleres Chichubamba (Vie 22 · 10:15 · si eligen A)',
+    sub: 'Confirmar taller privado bajo techo de chocolate o cerámica y tarifa',
     phone: '+51984625555',
     whatsapp: '51984625555'
   },
   {
     id: 'res-hawa',
     linkedPlace: 'hawa-tambo',
-    title: 'Hawa – Tambo del Inka (Vie 22 · 12:30)',
-    sub: 'Confirmar mesa para no huéspedes en el anexo 6550',
+    title: 'Hawa – Tambo del Inka (Vie 22 · 12:30 · Opción A)',
+    sub: 'Ticket S/ 165–260 · Confirmar mesa para no huéspedes en el anexo 6550',
     phone: '+5184581777'
   },
   {
     id: 'res-destileria',
     linkedPlace: 'destileria-andina',
-    title: 'Destilería Andina (Vie 22 · 12:30 / 15:00)',
-    sub: 'Confirmar horario diurno/tarde en enero y tarifa de catas en Pachar',
+    title: 'Destilería Andina (Vie 22 · 12:30 · si eligen B)',
+    sub: 'Bar de coctelería y piqueos (~S/ 80) · Confirmar horario de enero por WA',
     phone: '+51922711557',
     whatsapp: '51922711557'
+  },
+  {
+    id: 'res-pakakuna',
+    linkedPlace: 'pakakuna',
+    title: 'Pakakuna Restaurante (Vie 22 · 19:00 · Opción A)',
+    sub: 'Salón techado en Calle Bolívar 731 · Cierra 20:30, llegar puntual',
+    phone: '+51940285520',
+    whatsapp: '51940285520'
   },
   {
     id: 'res-chicha',
@@ -1592,6 +2036,7 @@ export const DEFAULT_DAY_CHOICES = {
   'd2-m2': 'A',
   'd2-m4': 'A',
   'd2-m5': 'A',
+  'd2-m7': 'A',
   'd3-m3': 'A',
   'd3-m6': 'A',
   'd4-m2': 'A',

@@ -55,18 +55,26 @@ export default function PlaceRow({
 
         {/* Copy: Metadata + Up to 2-line Name + 1-line Subtitle */}
         <div className="min-w-0 flex-1">
-          {(time || showZone || place.requiresReservation) && (
-            <div className="mb-0.5 flex items-center gap-1.5 flex-wrap">
+          {(time ||
+            showZone ||
+            place.rating !== undefined ||
+            place.distanceTag ||
+            place.requiresReservation) && (
+            <div className="mb-1 flex items-center gap-1.5 flex-wrap">
               {time && (
                 <span className="text-[0.6875rem] font-bold tracking-[0.06em] text-[#9E472A] tabular-nums">
                   {time}
                 </span>
               )}
-              {time && (showZone || place.requiresReservation) && (
-                <span className="text-[0.625rem] text-[#595F5B]" aria-hidden="true">
-                  ·
-                </span>
-              )}
+              {time &&
+                (showZone ||
+                  place.rating !== undefined ||
+                  place.distanceTag ||
+                  place.requiresReservation) && (
+                  <span className="text-[0.625rem] text-[#595F5B]" aria-hidden="true">
+                    ·
+                  </span>
+                )}
               {showZone && (
                 <span
                   className={`rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold tracking-wide ${zonePillStyle(
@@ -74,6 +82,33 @@ export default function PlaceRow({
                   )}`}
                 >
                   {place.zone}
+                </span>
+              )}
+              {place.rating != null && (
+                <span
+                  className="inline-flex items-center gap-0.5 rounded-full bg-[#FBF3DC] border border-[#E7D294] px-2 py-0.5 text-[0.6875rem] font-bold text-[#5C4307] tabular-nums"
+                  aria-label={`Puntaje ${place.rating.toFixed(1)} estrellas${
+                    place.reviewCount ? `, ${place.reviewCount} reseñas` : ''
+                  }`}
+                >
+                  <span aria-hidden="true">★</span> {place.rating.toFixed(1)}
+                  {place.reviewCount ? ` (${place.reviewCount})` : ''}
+                </span>
+              )}
+              {place.rating === null && (
+                <span className="rounded-full bg-[#F3EDE3] border border-[#DFD7CA] px-2 py-0.5 text-[0.6875rem] font-semibold text-[#454B47]">
+                  Sin puntaje propio
+                </span>
+              )}
+              {place.distanceTag && (
+                <span
+                  className={`rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold leading-tight ${
+                    place.distanceTag.startsWith('Solo ruta')
+                      ? 'bg-[#FCECE7] text-[#7D2E14] border border-[#EFC7B8]'
+                      : 'bg-[#E9F1EC] text-[#21422C] border border-[#C6DEC9]'
+                  }`}
+                >
+                  {place.distanceTag}
                 </span>
               )}
               {place.requiresReservation && (

@@ -161,6 +161,33 @@ export default function PlaceSheet({
             {place.subtitle}
           </p>
 
+          {(place.rating !== undefined || place.distanceTag) && (
+            <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+              {place.rating != null && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#FBF3DC] border border-[#E7D294] px-2.5 py-1 text-xs font-bold text-[#5C4307] tabular-nums">
+                  <span aria-hidden="true">★</span> {place.rating.toFixed(1)}
+                  {place.reviewCount ? ` (${place.reviewCount} reseñas)` : ''}
+                </span>
+              )}
+              {place.rating === null && (
+                <span className="rounded-full bg-[#F3EDE3] border border-[#DFD7CA] px-2.5 py-1 text-xs font-semibold text-[#454B47]">
+                  Puntaje propio no verificado
+                </span>
+              )}
+              {place.distanceTag && (
+                <span
+                  className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
+                    place.distanceTag.startsWith('Solo ruta')
+                      ? 'bg-[#FCECE7] text-[#7D2E14] border border-[#EFC7B8]'
+                      : 'bg-[#E9F1EC] text-[#21422C] border border-[#C6DEC9]'
+                  }`}
+                >
+                  {place.distanceTag}
+                </span>
+              )}
+            </div>
+          )}
+
           {/* Editorial Narrative */}
           <p className="mt-3.5 text-[0.97rem] leading-[1.65] text-[#454B47]">
             {place.description}

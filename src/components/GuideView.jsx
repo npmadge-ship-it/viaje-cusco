@@ -3,6 +3,15 @@ import { Search } from 'lucide-react';
 import { PLACES } from '../data/tripData';
 import PlaceRow from './PlaceRow';
 
+function parseReviewCount(count) {
+  if (!count) return 0;
+  const normalized = String(count).trim().toUpperCase().replace(',', '.');
+  if (normalized.endsWith('K')) {
+    return Math.round(parseFloat(normalized.slice(0, -1)) * 1000) || 0;
+  }
+  return parseInt(normalized.replace(/\D/g, ''), 10) || 0;
+}
+
 export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisited }) {
   const [subTab, setSubTab] = useState('eat'); // 'eat' | 'explore'
   const [query, setQuery] = useState('');
@@ -12,12 +21,22 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
   const zones = ['Todas', 'Valle Sagrado', 'Cusco Ciudad'];
   const categories =
     subTab === 'eat'
-      ? ['Todos', 'Restaurantes', 'Cafés', 'Bares & Vino', 'Requiere reserva', 'Bajo techo']
+      ? zone === 'Cusco Ciudad'
+        ? ['Todos', 'Restaurantes', 'Cafés', 'Bares & Vino', 'Requiere reserva', 'Bajo techo']
+        : [
+            'Todos',
+            'Restaurantes',
+            'Cafés',
+            'Cerca (5–20 min)',
+            'Bares & Vino',
+            'Requiere reserva',
+            'Bajo techo'
+          ]
       : ['Todos', 'Caminatas', 'Museos & Arte', 'Cultura & Talleres', 'Bajo techo'];
 
   const items = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return Object.values(PLACES).filter((p) => {
+    const filtered = Object.values(PLACES).filter((p) => {
       if (subTab === 'eat') {
         if (p.section !== 'eat' && p.section !== 'both') return false;
       } else {
@@ -27,7 +46,9 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
 
       if (zone !== 'Todas' && p.zone !== zone) return false;
 
-      if (category === 'Requiere reserva') {
+      if (category === 'Cerca (5–20 min)') {
+        if (p.distanceTag !== 'Cerca (5–20 min)') return false;
+      } else if (category === 'Requiere reserva') {
         if (!p.requiresReservation) return false;
       } else if (category === 'Bajo techo') {
         if (!p.rainSafe) return false;
@@ -37,10 +58,38 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
       }
 
       if (q) {
-        const hay = `${p.name} ${p.subtitle} ${p.description} ${p.address} ${p.zone}`.toLowerCase();
+        const hay =
+          `${p.name} ${p.subtitle} ${p.description} ${p.address} ${p.zone} ${p.distanceTag || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
+    });
+
+    if (subTab !== 'eat') return filtered;
+
+    return [...filtered].sort((a, b) => {
+      const aValle = a.zone === 'Valle Sagrado';
+      const bValle = b.zone === 'Valle Sagrado';
+      if (aValle !== bValle) return aValle ? -1 : 1;
+      if (!aValle && !bValle) return 0;
+
+      const aHasRating = typeof a.rating === 'number';
+      const bHasRating = typeof b.rating === 'number';
+      if (aHasRating !== bHasRating) return aHasRating ? -1 : 1;
+
+      if (aHasRating && bHasRating) {
+        if (b.rating !== a.rating) return b.rating - a.rating;
+        const revDiff = parseReviewCount(b.reviewCount) - parseReviewCount(a.reviewCount);
+        if (revDiff !== 0) return revDiff;
+      }
+
+      const aIsNull = a.rating === null;
+      const bIsNull = b.rating === null;
+      if (aIsNull !== bIsNull) return aIsNull ? -1 : 1;
+
+      const aNear = a.distanceTag === 'Cerca (5–20 min)' ? 0 : 1;
+      const bNear = b.distanceTag === 'Cerca (5–20 min)' ? 0 : 1;
+      return aNear - bNear;
     });
   }, [subTab, zone, category, query]);
 
@@ -118,7 +167,12 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
               key={z}
               type="button"
               aria-pressed={zone === z}
-              onClick={() => setZone(z)}
+              onClick={() => {
+                setZone(z);
+                if (z === 'Cusco Ciudad' && category === 'Cerca (5–20 min)') {
+                  setCategory('Todos');
+                }
+              }}
               className={`flex-none min-h-[44px] rounded-full px-4 text-[0.8125rem] font-semibold transition-colors cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A] ${
                 zone === z
                   ? 'bg-[#171A18] border-[#171A18] text-white'
