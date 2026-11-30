@@ -1,22 +1,50 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { Navigation, ChevronRight, LocateFixed, Check, Wifi } from 'lucide-react';
+import {
+  tileLayerOffline,
+  downloadTile,
+  saveTile,
+  hasTile,
+  getStorageLength,
+  truncate
+} from 'leaflet.offline';
+import { Navigation, X, LocateFixed, Check, Download, Trash2 } from 'lucide-react';
 import { ITINERARY, PLACES, getDayPlaceIds, mapsUrl } from '../data/tripData';
 import { zonePillStyle } from '../utils/zoneStyle';
 
+const OSM_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+
 const ZONE_CENTERS = {
-  all: { center: [-13.45, -71.97], zoom: 10 },
+  all: { center: [-13.4, -72.08], zoom: 11 },
   'Valle Sagrado': { center: [-13.315, -72.09], zoom: 12 },
-  'Cusco Ciudad': { center: [-13.5175, -71.9775], zoom: 15 },
-  'Valle Sur': { center: [-13.61, -71.75], zoom: 12 }
+  'Cusco Ciudad': { center: [-13.5175, -71.9775], zoom: 15 }
 };
+
+// Two compact bounding boxes respecting OpenStreetMap tile policy
+const OFFLINE_AREAS = [
+  {
+    name: 'Valle Sagrado',
+    bounds: [
+      [-13.27, -72.25],
+      [-13.465, -71.835]
+    ],
+    zooms: [11, 12, 13, 14]
+  },
+  {
+    name: 'Cusco Centro',
+    bounds: [
+      [-13.508, -71.99],
+      [-13.528, -71.968]
+    ],
+    zooms: [13, 14, 15, 16]
+  }
+];
 
 function getPinColor(place, isVisited) {
   if (isVisited) return '#171A18';
   if (place.zone === 'Valle Sagrado') return '#2E4F3A';
-  if (place.zone === 'Cusco Ciudad') return '#9E472A';
-  return '#B5892E';
+  return '#9E472A';
 }
 
 const PIN_SVGS = {
@@ -57,10 +85,19 @@ export default function MapView({
 }) {
   const mapElRef = useRef(null);
   const mapRef = useRef(null);
+  const tileLayerRef = useRef(null);
   const markersLayerRef = useRef(null);
+  const cancelledRef = useRef(false);
 
   const [filter, setFilter] = useState(initialFilter);
   const [selectedId, setSelectedId] = useState(focusPlaceId || null);
+  const [offlineState, setOfflineState] = useState({
+    status: 'idle', // 'idle' | 'downloading' | 'done'
+    done: 0,
+    total: 0,
+    failed: 0,
+    savedCount: 0
+  });
 
   const activeDay = ITINERARY.find((d) => d.id === activeDayId) || ITINERARY[0];
   const dayIds = useMemo(
@@ -74,7 +111,6 @@ export default function MapView({
       if (filter === 'Día actual') return dayIds.has(p.id);
       if (filter === 'Valle Sagrado') return p.zone === 'Valle Sagrado';
       if (filter === 'Cusco Ciudad') return p.zone === 'Cusco Ciudad';
-      if (filter === 'Valle Sur') return p.zone === 'Valle Sur';
       if (filter === 'Comer') return p.section === 'eat' || p.section === 'both';
       if (filter === 'Explorar') return p.section === 'explore' || p.section === 'both';
       if (filter === 'Bajo techo') return p.rainSafe;
@@ -82,21 +118,45 @@ export default function MapView({
     });
   }, [filter, dayIds]);
 
-  // Initialize Leaflet Map once with standard OpenStreetMap tiles (no API key)
+  // Read existing IndexedDB tile count on mount
+  useEffect(() => {
+    cancelledRef.current = false;
+    getStorageLength()
+      .then((count) => {
+        if (cancelledRef.current) return;
+        setOfflineState((prev) => ({
+          ...prev,
+          status: count > 0 ? 'done' : 'idle',
+          savedCount: count
+        }));
+      })
+      .catch(() => {
+        // IndexedDB unavailable
+      });
+
+    return () => {
+      cancelledRef.current = true;
+    };
+  }, []);
+
+  // Initialize Leaflet Map once with leaflet.offline + OpenStreetMap
   useEffect(() => {
     if (!mapElRef.current || mapRef.current) return;
 
     const map = L.map(mapElRef.current, {
-      center: ZONE_CENTERS['Cusco Ciudad'].center,
-      zoom: 12,
+      center: ZONE_CENTERS.all.center,
+      zoom: ZONE_CENTERS.all.zoom,
       zoomControl: false,
       attributionControl: false
     });
 
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    const offlineLayer = tileLayerOffline(OSM_URL, {
       attribution: '&copy; OpenStreetMap',
-      maxZoom: 19
-    }).addTo(map);
+      maxZoom: 19,
+      crossOrigin: true
+    });
+    offlineLayer.addTo(map);
+    tileLayerRef.current = offlineLayer;
 
     L.control.attribution({ position: 'bottomleft', prefix: false }).addTo(map);
     L.control.zoom({ position: 'topright' }).addTo(map);
@@ -104,11 +164,21 @@ export default function MapView({
     markersLayerRef.current = L.layerGroup().addTo(map);
     mapRef.current = map;
 
-    setTimeout(() => map.invalidateSize(), 150);
+    // Tap on empty map closes the floating card (marker clicks don't bubble to the map)
+    map.on('click', () => setSelectedId(null));
+
+    const resizeTimer = setTimeout(() => {
+      if (mapRef.current) {
+        map.invalidateSize({ animate: false });
+      }
+    }, 150);
 
     return () => {
+      clearTimeout(resizeTimer);
+      map.stop();
       map.remove();
       mapRef.current = null;
+      tileLayerRef.current = null;
       markersLayerRef.current = null;
     };
   }, []);
@@ -148,22 +218,154 @@ export default function MapView({
     });
   }, [visiblePlaces, selectedId, visited]);
 
-  // Auto-fit bounds when filter changes (unless focused on specific pin)
+  // Keep the latest onClearFocus in a ref so the focus effect never depends on its identity
+  const onClearFocusRef = useRef(onClearFocus);
+  useEffect(() => {
+    onClearFocusRef.current = onClearFocus;
+  }, [onClearFocus]);
+
+  // Skip the mount-time fitBounds when we arrive focused on a specific pin (StrictMode-safe)
+  const skipFitForDepsRef = useRef(
+    focusPlaceId && PLACES[focusPlaceId]?.coords ? { filter, visiblePlaces } : null
+  );
+
+  // Focus on a single pin ("Ver pin en mapa"). Runs only when focusPlaceId changes;
+  // when it returns to null after onClearFocus() nothing happens (no camera reset).
+  useEffect(() => {
+    const map = mapRef.current;
+    const place = focusPlaceId ? PLACES[focusPlaceId] : null;
+    if (!map || !place?.coords) return;
+
+    // Zoom aligned with offline cache: Valle z11–14, Cusco Centro z13–16
+    const zoom = place.zone === 'Valle Sagrado' ? 14 : 15;
+    map.flyTo(place.coords, zoom, { duration: 0.65 });
+    onClearFocusRef.current?.();
+  }, [focusPlaceId]);
+
+  // Auto-fit bounds only when the filter (or its visible set) changes
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
 
-    if (focusPlaceId && PLACES[focusPlaceId]?.coords) {
-      map.flyTo(PLACES[focusPlaceId].coords, 16, { duration: 0.65 });
-      onClearFocus?.();
+    if (
+      skipFitForDepsRef.current &&
+      skipFitForDepsRef.current.filter === filter &&
+      skipFitForDepsRef.current.visiblePlaces === visiblePlaces
+    ) {
       return;
     }
+    skipFitForDepsRef.current = null;
 
     if (visiblePlaces.length > 0) {
+      // Todos / Valle → z14 (Valle cache limit); Cusco-only sets → z15
+      const allCusco = visiblePlaces.every((p) => p.zone === 'Cusco Ciudad');
+      const cuscoOnly =
+        filter === 'Cusco Ciudad' ||
+        (filter !== 'Todos' && filter !== 'Valle Sagrado' && allCusco);
+      const maxZoom = cuscoOnly ? 15 : 14;
       const bounds = L.latLngBounds(visiblePlaces.map((p) => p.coords));
-      map.fitBounds(bounds, { padding: [46, 46], maxZoom: 15, animate: true });
+      map.fitBounds(bounds, { padding: [46, 46], maxZoom, animate: false });
     }
-  }, [filter, visiblePlaces, focusPlaceId, onClearFocus]);
+  }, [filter, visiblePlaces]);
+
+  const handleSaveOfflineMap = useCallback(async () => {
+    const map = mapRef.current;
+    const layer = tileLayerRef.current;
+    if (!map || !layer || offlineState.status === 'downloading') return;
+
+    const tileMap = new Map();
+    OFFLINE_AREAS.forEach((area) => {
+      area.zooms.forEach((z) => {
+        const p1 = map.project(L.latLng(area.bounds[0][0], area.bounds[0][1]), z);
+        const p2 = map.project(L.latLng(area.bounds[1][0], area.bounds[1][1]), z);
+        const areaTiles = layer.getTileUrls(L.bounds(p1, p2), z);
+        areaTiles.forEach((t) => {
+          if (!tileMap.has(t.key)) {
+            tileMap.set(t.key, t);
+          }
+        });
+      });
+    });
+
+    const tiles = Array.from(tileMap.values());
+    const total = tiles.length;
+    if (total === 0) return;
+
+    let completed = 0;
+    let failed = 0;
+    let cursor = 0;
+
+    setOfflineState((prev) => ({
+      ...prev,
+      status: 'downloading',
+      done: 0,
+      total,
+      failed: 0
+    }));
+
+    // Polite concurrency (4 parallel fetches) so OSM isn't overloaded and failures never stall
+    const concurrency = 4;
+    const worker = async () => {
+      while (cursor < total && !cancelledRef.current) {
+        const idx = cursor;
+        cursor += 1;
+        const tile = tiles[idx];
+        try {
+          const alreadyStored = await hasTile(tile.key);
+          if (!alreadyStored) {
+            const blob = await downloadTile(tile.url);
+            await saveTile(tile, blob);
+          }
+        } catch {
+          failed += 1;
+        } finally {
+          completed += 1;
+          if (!cancelledRef.current) {
+            setOfflineState((prev) => ({
+              ...prev,
+              done: completed,
+              failed
+            }));
+          }
+        }
+      }
+    };
+
+    await Promise.all(Array.from({ length: concurrency }, () => worker()));
+
+    if (cancelledRef.current) return;
+
+    let savedCount = completed - failed;
+    try {
+      savedCount = await getStorageLength();
+    } catch {
+      // keep estimate
+    }
+
+    setOfflineState({
+      status: savedCount > 0 ? 'done' : 'idle',
+      done: total,
+      total,
+      failed,
+      savedCount
+    });
+  }, [offlineState.status]);
+
+  const handleClearOfflineMap = useCallback(async () => {
+    if (offlineState.status === 'downloading') return;
+    try {
+      await truncate();
+    } catch {
+      // ignore
+    }
+    setOfflineState({
+      status: 'idle',
+      done: 0,
+      total: 0,
+      failed: 0,
+      savedCount: 0
+    });
+  }, [offlineState.status]);
 
   const flyToZone = (key) => {
     const map = mapRef.current;
@@ -178,15 +380,17 @@ export default function MapView({
     'Día actual',
     'Valle Sagrado',
     'Cusco Ciudad',
-    'Valle Sur',
     'Comer',
     'Explorar',
     'Bajo techo'
   ];
 
+  const progressPct =
+    offlineState.total > 0 ? Math.min(100, Math.round((offlineState.done / offlineState.total) * 100)) : 0;
+
   return (
     <div className="space-y-3 pb-4">
-      {/* Header (full-width title so pin count never wraps awkwardly) */}
+      {/* Header */}
       <div className="space-y-2.5 px-0.5">
         <div>
           <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-[#2E4F3A] whitespace-nowrap">
@@ -197,11 +401,10 @@ export default function MapView({
           </h2>
         </div>
 
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-2 gap-2">
           {[
-            { key: 'Valle Sagrado', label: 'Centrar Valle' },
-            { key: 'Cusco Ciudad', label: 'Centrar Cusco' },
-            { key: 'Valle Sur', label: 'Centrar V. Sur' }
+            { key: 'Valle Sagrado', label: 'Valle' },
+            { key: 'Cusco Ciudad', label: 'Cusco' }
           ].map((z) => (
             <button
               key={z.key}
@@ -209,7 +412,7 @@ export default function MapView({
               onClick={() => flyToZone(z.key)}
               className="min-h-[44px] rounded-full bg-white border border-[#E5DFD6] px-3 text-xs font-bold text-[#171A18] hover:border-[#9E472A] active:scale-95 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
             >
-              {z.label}
+              Centrar {z.label}
             </button>
           ))}
         </div>
@@ -241,19 +444,16 @@ export default function MapView({
       </div>
 
       {/* Map Container */}
-      <div className="relative h-[58vh] min-h-[400px] w-full overflow-hidden rounded-[26px] border border-[#E4DDD2] shadow-[0_8px_24px_rgba(23,26,24,0.08)] bg-[#EDEAE4]">
+      <div className="relative h-[56vh] min-h-[390px] w-full overflow-hidden rounded-[26px] border border-[#E4DDD2] shadow-[0_8px_24px_rgba(23,26,24,0.08)] bg-[#EDEAE4]">
         <div ref={mapElRef} className="h-full w-full z-0" />
 
         {/* Legend Pill Top-Left */}
-        <div className="pointer-events-none absolute top-3 left-3 z-[400] flex flex-wrap gap-1.5 rounded-full bg-white/94 backdrop-blur-md px-3 py-1.5 text-[0.7rem] font-semibold text-[#171A18] shadow-sm">
+        <div className="pointer-events-none absolute top-3 left-3 z-[400] flex flex-wrap gap-2 rounded-full bg-white/94 backdrop-blur-md px-3 py-1.5 text-[0.7rem] font-semibold text-[#171A18] shadow-sm">
           <span className="inline-flex items-center gap-1">
             <span className="h-2.5 w-2.5 rounded-full bg-[#2E4F3A]" aria-hidden="true" /> Valle
           </span>
           <span className="inline-flex items-center gap-1">
             <span className="h-2.5 w-2.5 rounded-full bg-[#9E472A]" aria-hidden="true" /> Cusco
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#B5892E]" aria-hidden="true" /> V. Sur
           </span>
         </div>
 
@@ -273,8 +473,17 @@ export default function MapView({
           <div className="absolute bottom-7 left-3 right-3 z-[400] rounded-2xl bg-white/98 backdrop-blur-md p-3 shadow-[0_12px_32px_rgba(23,26,24,0.2)] border border-[#ECE7DF]">
             <button
               type="button"
+              onClick={() => setSelectedId(null)}
+              aria-label="Cerrar tarjeta"
+              className="absolute top-2.5 right-2.5 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#F3EDE3] text-[#171A18] hover:bg-[#E7DFD2] active:scale-95 transition-colors transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
+            >
+              <X className="h-4.5 w-4.5" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
               onClick={() => onOpenPlace(selectedPlace.id)}
-              className="flex w-full items-center gap-3 text-left cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
+              className="flex w-full items-center gap-3 pr-12 text-left cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
             >
               <img
                 src={selectedPlace.photo}
@@ -284,7 +493,7 @@ export default function MapView({
                 className="h-16 w-16 shrink-0 rounded-xl object-cover bg-[#EEE9E0]"
               />
               <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-1.5 mb-0.5">
+                <div className="flex flex-wrap items-center gap-1.5 mb-0.5">
                   <span
                     className={`rounded-full px-2 py-0.5 text-[0.6875rem] font-bold ${zonePillStyle(
                       selectedPlace.zone
@@ -305,7 +514,6 @@ export default function MapView({
                   {selectedPlace.subtitle}
                 </p>
               </div>
-              <ChevronRight className="h-5 w-5 text-[#9E472A] shrink-0" aria-hidden="true" />
             </button>
 
             <div className="mt-2.5 flex gap-2 pt-2.5 border-t border-[#F0ECE4]">
@@ -330,14 +538,81 @@ export default function MapView({
         )}
       </div>
 
-      {/* Discreet Offline Map Caching Reminder */}
-      <p className="flex items-start gap-2 rounded-2xl bg-[#F3EDE3]/70 border border-[#E8E1D5] px-3.5 py-2.5 text-xs text-[#525854] leading-relaxed">
-        <Wifi className="h-3.5 w-3.5 shrink-0 mt-0.5 text-[#2E4F3A]" aria-hidden="true" />
-        <span>
-          <strong>Uso sin internet:</strong> recorre y acerca el mapa una vez con Wi-Fi (Valle y
-          Cusco) para que los cuadrantes queden guardados offline en el celular.
-        </span>
-      </p>
+      {/* Real One-Tap Offline Map Download Card (leaflet.offline + IndexedDB) */}
+      <div className="rounded-[22px] bg-white border border-[#E8E1D5] p-3.5 shadow-[0_2px_12px_rgba(23,26,24,0.03)] space-y-2.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleSaveOfflineMap}
+            disabled={offlineState.status === 'downloading'}
+            className={`flex-1 min-w-[210px] min-h-[46px] inline-flex items-center justify-center gap-2 rounded-2xl px-4 text-sm font-semibold transition-colors cursor-pointer disabled:opacity-80 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A] ${
+              offlineState.status === 'done'
+                ? 'bg-[#E9F1EC] border border-[#C6DEC9] text-[#1F3C2A] hover:bg-[#DCECE1]'
+                : 'bg-[#2E4F3A] text-white hover:bg-[#223C2B]'
+            }`}
+          >
+            {offlineState.status === 'done' ? (
+              <>
+                <Check className="h-4 w-4 stroke-[2.6]" aria-hidden="true" />
+                Mapa guardado offline ✓
+              </>
+            ) : offlineState.status === 'downloading' ? (
+              <>
+                <Download className="h-4 w-4" aria-hidden="true" />
+                Descargando mapa… {progressPct}%
+              </>
+            ) : (
+              <>
+                <Download className="h-4 w-4" aria-hidden="true" />
+                Guardar mapa sin internet
+              </>
+            )}
+          </button>
+
+          {offlineState.savedCount > 0 && offlineState.status !== 'downloading' && (
+            <button
+              type="button"
+              onClick={handleClearOfflineMap}
+              className="min-h-[46px] inline-flex items-center justify-center gap-1.5 rounded-2xl border border-[#DFC4B8] bg-[#FAF7F2] hover:bg-[#FCECE7] px-3.5 text-xs font-semibold text-[#9E472A] cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
+            >
+              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+              Limpiar caché
+            </button>
+          )}
+        </div>
+
+        {offlineState.status === 'downloading' && (
+          <div className="space-y-1.5">
+            <div
+              role="progressbar"
+              aria-label="Progreso de descarga del mapa offline"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={progressPct}
+              className="h-2 w-full overflow-hidden rounded-full bg-[#EFE9DF]"
+            >
+              <div
+                className="h-full rounded-full bg-[#2E4F3A] transition-[width] duration-200"
+                style={{ width: `${progressPct}%` }}
+              />
+            </div>
+            <p className="text-xs text-[#525854] tabular-nums">
+              {offlineState.done}/{offlineState.total} cuadrantes · Valle Sagrado (z11–14) y Cusco
+              Centro (z13–16)
+            </p>
+          </div>
+        )}
+
+        {offlineState.status !== 'downloading' && (
+          <p className="text-xs text-[#525854] leading-relaxed">
+            {offlineState.status === 'done'
+              ? `${offlineState.savedCount} cuadrantes guardados en el celular (Valle Sagrado y Cusco Centro)${
+                  offlineState.failed > 0 ? ` · ${offlineState.failed} omitidos por red` : ''
+                }. Toca el botón de nuevo si deseas actualizarlos.`
+              : 'Descarga con Wi-Fi los cuadrantes de Valle Sagrado (zoom 11–14) y Cusco Centro Histórico (zoom 13–16) para navegar sin datos.'}
+          </p>
+        )}
+      </div>
     </div>
   );
 }

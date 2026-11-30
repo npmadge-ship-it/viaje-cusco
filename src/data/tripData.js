@@ -1,4 +1,4 @@
-export const STORAGE_KEY = 'cuaderno_cusco_valle_state_v1';
+export const STORAGE_KEY = 'cuaderno_cusco_valle_v5_2';
 
 export const mapsUrl = (query) =>
   'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
@@ -8,7 +8,7 @@ export const PLACES = {
   'hotel-valle': {
     id: 'hotel-valle',
     name: 'Casa Andina Premium Valle Sagrado',
-    subtitle: 'Hotel & Villas · 3 noches (19–22 Ene)',
+    subtitle: 'Hotel & Villas · 4 noches (19–23 Ene)',
     zone: 'Valle Sagrado',
     section: 'explore',
     category: 'Bienestar',
@@ -18,21 +18,21 @@ export const PLACES = {
     coords: [-13.2923, -72.1788],
     photo: './photos/hotel-valle.jpg',
     address: '5to Paradero Yanahuara, Urubamba, Cusco',
-    hours: 'Check-in 14:00+ · Check-out estándar 10:00 a.m.',
+    hours: 'Check-in 12:00 · Check-out 10:00 a.m.',
     price: 'Confirmado · Consultar late check-out',
-    phone: '+5113916500',
-    phoneDisplay: '(01) 391-6500',
+    phone: '+51984765501',
+    phoneDisplay: '984 765 501',
     mapsQuery: 'Casa Andina Premium Valle Sagrado Hotel & Villas Yanahuara Urubamba',
     description:
-      'Refugio amplio rodeado de montañas con jardines tranquilos, alpacas residentes, fogatas al atardecer, spa completo y restaurante Alma. El Planetario María Reiche está a solo 200 m.',
-    alert: 'Check-out estándar a las 10:00 a.m. Conviene consultar late check-out al llegar el martes.',
+      'Hotel en Yanahuara con jardines amplios, alpacas residentes, fogatas de tarde, spa y restaurante Alma. No tiene piscina; las villas alejadas del lobby requieren caminar al aire libre con frío o lluvia.',
+    alert: 'Check-out estándar a las 10:00 a.m. Consultar disponibilidad de late check-out al llegar el martes.',
     rainNote:
-      'Tarde perfecta bajo techo: masaje o circuito de spa, lectura frente a la chimenea y cena cálida en Alma Bar Restaurante.'
+      'Spa en el recinto, sala con chimenea y cena en Alma Bar Restaurante sin salir del hotel.'
   },
   'hotel-cusco': {
     id: 'hotel-cusco',
     name: 'Casa Andina Premium Cusco',
-    subtitle: 'Casona Colonial · 2 noches (22–24 Ene)',
+    subtitle: 'Casona Colonial · 1 noche (23–24 Ene)',
     zone: 'Cusco Ciudad',
     section: 'logistics',
     category: 'Hotel',
@@ -41,43 +41,23 @@ export const PLACES = {
     coords: [-13.5204, -71.9746],
     photo: './photos/hotel-cusco.jpg',
     address: 'Plazoleta Limacpampa Chico 473, Cusco',
-    hours: 'Check-out estándar 10:00 a.m. · Custodia de maletas',
+    hours: 'Check-in 12:00 · Check-out 10:00 a.m. · Desayuno Sáb–Dom 05:00–11:00 · Custodia de maletas',
     price: 'Confirmado · Solo tarjeta (no acepta efectivo)',
-    phone: '+5113916500',
-    phoneDisplay: '(01) 391-6500',
+    phone: '+5184232610',
+    phoneDisplay: '(084) 232-610',
     mapsQuery: 'Casa Andina Premium Cusco Plazoleta Limacpampa Chico 473',
     description:
-      'Casona colonial del siglo XVIII con patio empedrado y chimenea en el corazón peatonal de Cusco: 2 min a Qorikancha, 5 min a Plaza de Armas y San Blas, 13 min a Mercado San Pedro.',
+      'Casona colonial del siglo XVIII con patio empedrado y chimenea en zona peatonal: a 2 min a pie de Qorikancha, 3 min del CTTC, 5 min de Plaza de Armas y San Blas, y 13 min del Mercado San Pedro.',
     alert:
-      'Importante: Casona colonial sin ascensor, no acepta efectivo (solo tarjeta) y check-out a las 10:00 a.m.',
+      'Sin ascensor (pedir 1er piso), solo tarjeta (no acepta efectivo) y dar siempre la dirección "Plazoleta Limacpampa Chico 473" para no confundirlo con el nuevo Casa Andina El Mercado en Siete Cuartones.',
     alertType: 'important'
   },
 
   // --- EAT & DRINK: VALLE SAGRADO ---
-  'el-huacatay': {
-    id: 'el-huacatay',
-    name: 'El Huacatay',
-    subtitle: 'Cocina creativa andina y mediterránea',
-    zone: 'Valle Sagrado',
-    section: 'eat',
-    category: 'Restaurantes',
-    rainSafe: true,
-    requiresReservation: true,
-    coords: [-13.306, -72.1168],
-    photo: './photos/alta-cocina.jpg',
-    address: 'Jr. Arica 620, Urubamba',
-    hours: 'Lun–Sáb 12:30 – 20:00 (Dom cerrado)',
-    price: 'Reserva recomendada · Acepta tarjeta',
-    phone: '+5184201790',
-    phoneDisplay: '(084) 201-790',
-    mapsQuery: 'El Huacatay Jr Arica 620 Urubamba Cusco',
-    description:
-      'Clásico íntimo y acogedor en el corazón de Urubamba. Ideal para un almuerzo pausado tras llegar del aeropuerto o el jueves: destacan el tartar de trucha, carpaccio de alpaca y platos con hierbas del valle.'
-  },
   'las-manos': {
     id: 'las-manos',
     name: 'Las Manos Cocina de Culto',
-    subtitle: 'Cocina al fuego, brasas y chimenea',
+    subtitle: 'Cocina al fuego, kankacho 12 h y chimenea',
     zone: 'Valle Sagrado',
     section: 'eat',
     category: 'Restaurantes',
@@ -88,11 +68,38 @@ export const PLACES = {
     photo: './photos/brasas.jpg',
     address: 'Km 71.1 Carretera Urubamba (rumbo a Yanahuara)',
     hours: 'Lun–Dom 12:00 – 22:00',
-    price: 'Reserva recomendada · Muy cerca del hotel',
+    price: 'Reserva recomendada · Pedir carta de precios por WA · Acepta tarjeta',
+    phone: '+51932929474',
+    whatsapp: '51932929474',
+    phoneDisplay: '932 929 474',
     mapsQuery: 'Las Manos Cocina de Culto Urubamba Valle Sagrado',
     description:
-      'Cocina honesta a las brasas y horno de leña que celebra ingredientes locales del Valle Sagrado. Su salón cálido con chimenea lo convierte en un refugio espectacular para tardes o noches lluviosas.',
-    rainNote: 'Sobremesa inolvidable junto a la chimenea con vinos seleccionados y cocina a la brasa.'
+      'Cocina a las brasas y horno de leña con insumos del valle; destaca el kankacho de cordero cocido 12 h. Funciona mejor al almuerzo (de noche suele estar muy vacío) y el servicio es pausado (1.5–2 h).',
+    alert: 'Reservar mesa para las 13:15 el Día 1 (Mar 19) según el horario del traslado privado desde el aeropuerto.',
+    alertType: 'important',
+    rainNote: 'Salón interior con chimenea; calcular 1.5–2 h para el servicio.'
+  },
+  'el-huacatay': {
+    id: 'el-huacatay',
+    name: 'El Huacatay',
+    subtitle: 'Cocina andina y mediterránea en Urubamba',
+    zone: 'Valle Sagrado',
+    section: 'eat',
+    category: 'Restaurantes',
+    rainSafe: true,
+    requiresReservation: true,
+    coords: [-13.306, -72.1168],
+    photo: './photos/alta-cocina.jpg',
+    address: 'Jr. Arica 620, Urubamba',
+    hours: 'Lun–Sáb 12:30 – 20:00 (Dom cerrado)',
+    price: '~S/ 40–140 p/p (fondos ~S/ 30–40) · Reserva recomendada',
+    phone: '+5184201790',
+    phoneDisplay: '(084) 201-790',
+    mapsQuery: 'El Huacatay Jr Arica 620 Urubamba Cusco',
+    description:
+      'Restaurante de cocina andina y mediterránea en el centro de Urubamba. Destacan el tartar de trucha, carpaccio de alpaca y platos con hierbas del valle.',
+    alert:
+      'Reseñas advierten que no siempre aceptan Visa (llevar Mastercard, Amex o efectivo). Servicio pausado; llevar abrigo al caer la tarde porque el acceso es abierto.'
   },
   'alma-valle': {
     id: 'alma-valle',
@@ -106,18 +113,18 @@ export const PLACES = {
     coords: [-13.2926, -72.1782],
     photo: './photos/dining.jpg',
     address: 'Casa Andina Premium Valle Sagrado, Yanahuara',
-    hours: 'Desayuno, almuerzo y cena diaria hasta 22:00',
-    price: 'En el hotel · Sin traslados la primera noche',
-    phone: '+5113916500',
-    phoneDisplay: '(01) 391-6500',
-    mapsQuery: 'Alma Restaurante Casa Andina Premium Valle Sagrado Yanahuara',
+    hours: 'Lun–Dom 05:00 – 22:00',
+    price: 'Ticket promedio ~S/ 80 p/p · En el hotel',
+    phone: '+51984765501',
+    phoneDisplay: '984 765 501',
+    mapsQuery: 'Casa Andina Premium Valle Sagrado Hotel & Villas Yanahuara',
     description:
-      'Perfecto para la noche de llegada: mate de coca o muña junto a la fogata, crema de quinua o trucha a la plancha, y descanso sin salir del hotel.'
+      'Restaurante dentro de Casa Andina Valle Sagrado. Práctico para la primera noche o una cena ligera sin traslados: infusiones de coca o hierbas andinas, crema de quinua y trucha a la plancha.'
   },
   'wayocari': {
     id: 'wayocari',
     name: 'Wayocari – Viñedos del Inca',
-    subtitle: 'Vino de altura 2,940 m · 95 pts Tim Atkin 2026',
+    subtitle: 'Vino de altura 2,940 m · 95 pts Tim Atkin MW 2026',
     zone: 'Valle Sagrado',
     section: 'both',
     category: 'Bares & Vino',
@@ -127,63 +134,68 @@ export const PLACES = {
     requiresReservation: true,
     coords: [-13.3256, -72.0439],
     photo: './photos/bodega-vino.jpg',
-    address: 'Centro Poblado Huayoccari, Sector Tikapata S/N, Urubamba',
+    address: 'Sector Ticapata, Huayllabamba, Urubamba',
     hours: 'Lun–Sáb 09:00 – 18:00 (Cita previa)',
-    price: 'S/ 80 Tour + Cata · S/ 200 con botella 750 ml',
-    phone: '+51981444879',
-    whatsapp: '51981444879',
-    phoneDisplay: '981 444 879',
-    mapsQuery: 'Viñedos del Inca Wayocari Huayoccari Urubamba',
+    price:
+      'S/ 80 p/p Tour + Copa · Botella Tannat Reserve 2023 sola: S/ 200 (consultar tarifa Tour + Botella por WA)',
+    phone: '+51973171143',
+    whatsapp: '51973171143',
+    phoneDisplay: '973 171 143',
+    mapsQuery: 'Viñedos del Inca Wayocari Ticapata Huayllabamba Urubamba',
     description:
-      'Uno de los viñedos más singulares del Perú. Recorrido guiado y cata del Tannat Reserve 2023 (galardonado con 95 puntos por Tim Atkin 2026), rodeado de montañas y chacras de maíz blanco gigante.',
-    alert: 'Reservar con un mínimo de 2 días de anticipación por WhatsApp o teléfono.',
+      'Viñedo a ~2,940 m de altitud en Sector Ticapata (Huayllabamba). Recorrido guiado de 1 h y cata del Tannat Reserve 2023 (95 pts Tim Atkin MW 2026). Teléfono de respaldo: 981 444 879.',
+    alert: 'Reserva obligatoria: NO aceptan visitas sin cita previa (walk-ins rechazados en puerta).',
     alertType: 'important',
-    rainNote: 'La degustación y explicación enológica se realizan en espacio cubierto con vista al valle.'
+    rainNote: 'La degustación y explicación enológica se realizan en espacio cubierto.'
   },
-  'hacienda-huayoccari': {
-    id: 'hacienda-huayoccari',
-    name: 'Hacienda Huayoccari',
-    subtitle: 'Almuerzo de hacienda + colección privada de arte',
+  'hacienda-sarapampa': {
+    id: 'hacienda-sarapampa',
+    name: 'Hacienda Sarapampa',
+    subtitle: 'Maíz blanco gigante y almuerzo de hacienda',
     zone: 'Valle Sagrado',
     section: 'both',
     category: 'Restaurantes',
-    exploreCategory: 'Museos & Arte',
+    exploreCategory: 'Cultura & Talleres',
     rainSafe: true,
-    rainCategory: 'Museos & Arte',
+    rainCategory: 'Gastronomía & Vino',
     requiresReservation: true,
-    coords: [-13.3238, -72.0454],
-    photo: './photos/patio-colonial.jpg',
-    address: 'Carretera Pisac–Urubamba, entre Km 60 y 61, Huayoccari',
-    hours: 'Almuerzo 11:30 – 16:00 (Solo con reserva)',
-    price: 'Requiere reserva previa · A pasos de Wayocari',
-    phone: '+51984690703',
-    whatsapp: '51984690703',
-    phoneDisplay: '984 690 703',
-    mapsQuery: 'Hacienda Huayoccari Urubamba Cusco',
+    coords: [-13.4289, -71.8698],
+    photo: './photos/cover-day4.jpg',
+    address: 'Km 1.3 Carretera Taray–Paullo, Valle Sagrado',
+    hours: 'Lun–Sáb 12:00 – 15:00 · Dom cerrado (cita previa por WA)',
+    price: 'Referencia USD 45–70 p/p (~S/ 170–265) · Confirmar tarifa directa por WA · Acepta tarjeta',
+    phone: '+51922810220',
+    whatsapp: '51922810220',
+    phoneDisplay: '922 810 220',
+    mapsQuery: 'Hacienda Sarapampa Taray Valle Sagrado Cusco',
     description:
-      'Casona familiar histórica que combina un almuerzo tradicional andino impecable con una notable colección privada de arte prehispánico, colonial y popular peruano en salones cerrados.',
-    alert: 'Indispensable reservar mesa con anticipación (reservas@haciendahuayoccari.com o WhatsApp).',
-    rainNote: 'Comedor interior con ventanales panorámicos y galerías de arte completamente techadas.'
+      'Hacienda familiar dedicada al maíz blanco gigante del Cusco con Denominación de Origen. Visita guiada por campos y trojas seguida de almuerzo de varios tiempos en comedor de hacienda.',
+    alert:
+      'Particulares deben reservar por WhatsApp (+51 922 810 220; la web es solo para agencias). Confirmar comedor interior cerrado si llueve.',
+    alertType: 'important',
+    rainNote: 'Comedor de hacienda y galería techada; confirmar salón cerrado al reservar.'
   },
-  'muju-belmond': {
-    id: 'muju-belmond',
-    name: 'Muju (Belmond Río Sagrado)',
-    subtitle: 'Alta cocina estacional junto al río Vilcanota',
+  'kampu': {
+    id: 'kampu',
+    name: 'Kampu',
+    subtitle: 'Cocina de autor fusión (asiática y mediterránea) en patio íntimo',
     zone: 'Valle Sagrado',
     section: 'eat',
     category: 'Restaurantes',
     rainSafe: true,
     requiresReservation: true,
-    coords: [-13.2898, -72.1984],
-    photo: './photos/alta-cocina.jpg',
-    address: 'Km 75.8 Carretera Urubamba–Yanahuara, Valle Sagrado',
-    hours: 'Lun–Dom · Almuerzo y Cena (12:30 – 21:30)',
-    price: 'Fine dining · Reserva previa recomendada',
-    phone: '+5184201631',
-    phoneDisplay: '(084) 201-631',
-    mapsQuery: 'Belmond Hotel Rio Sagrado Urubamba',
+    coords: [-13.3046, -72.1165],
+    photo: './photos/patio-colonial.jpg',
+    address: 'Jr. Sagrario 342, Urubamba',
+    hours: 'Lun cerrado · Mar–Jue 13:00–19:00 · Vie–Sáb 13:00–19:30 · Dom 13:00–18:00',
+    price: 'Fondos ~S/ 60–65 (rango S/ 60–120 p/p) · Acepta tarjeta · Reserva recomendada',
+    phone: '+51974955977',
+    whatsapp: '51974955977',
+    phoneDisplay: '974 955 977',
+    mapsQuery: 'Kampu Jr Sagrario 342 Urubamba',
     description:
-      'Elegante comedor del hotel Belmond Río Sagrado. Cocina contemporánea inspirada en semillas nativas, vegetales de biohuerto y excelentes maridajes de vino sudamericano.'
+      'Restaurante de patio en el centro de Urubamba atendido por su chef. Ideal para variar de la comida peruana clásica en almuerzo: curries, moqueca de trucha, berenjena con miel y cócteles.',
+    alert: 'Cierra temprano (19:00 Mar–Jue, 19:30 Vie–Sáb); ideal para almuerzo desde 13:00. Reservar antes por WhatsApp.'
   },
   'wayra-sol-luna': {
     id: 'wayra-sol-luna',
@@ -197,14 +209,107 @@ export const PLACES = {
     coords: [-13.3025, -72.1322],
     photo: './photos/brasas.jpg',
     address: 'Fundo Huincho Lote A-5, Urubamba',
-    hours: 'Lun–Dom · Almuerzos 12:30 – 15:30',
-    price: 'Consultar días y horario de show ecuestre',
+    hours: 'Mié–Vie 12:00–15:00 · Dom–Mar 12:00–15:00 y 18:00–22:00 · Sáb cerrado',
+    price: 'Referencia USD 45–70 p/p (~S/ 170–265) · Acepta tarjeta',
     phone: '+5184608930',
     phoneDisplay: '(084) 608-930',
     mapsQuery: 'Restaurante Wayra Hotel Sol y Luna Urubamba',
     description:
-      'Rancho campestre elegante dentro del Relais & Châteaux Sol y Luna. Cocina regional refinada y demostración de caballos peruanos de paso en su picadero.',
-    alert: 'Confirmar previamente qué días de la semana se realiza la exhibición de caballos de paso.'
+      'Comedor campestre dentro del hotel Sol y Luna con cocina regional y picadero para demostraciones de caballos peruanos de paso.',
+    alert:
+      'Confirmar al (084) 608-930 si habrá demostración de caballos de paso el jueves para 2 personas (calificación 4.2/5, perfil más orientado a grupos).'
+  },
+  'hawa-tambo': {
+    id: 'hawa-tambo',
+    name: 'Hawa (Tambo del Inka)',
+    subtitle: 'Cocina orgánica de biohuerto en el Valle',
+    zone: 'Valle Sagrado',
+    section: 'eat',
+    category: 'Restaurantes',
+    rainSafe: true,
+    rainCategory: 'Gastronomía & Vino',
+    requiresReservation: true,
+    coords: [-13.3102, -72.1185],
+    photo: './photos/dining.jpg',
+    address: 'Av. Ferrocarril s/n, Urubamba',
+    hours: 'Lun–Dom 12:30 – 15:00 y 18:30 – 22:00',
+    price: 'A la carta ~S/ 150–250 p/p (fondos S/ 75–85) · Menú degustación S/ 299 p/p',
+    phone: '+5184581777',
+    phoneDisplay: '(084) 581-777 ext. 6550',
+    mapsQuery: 'Restaurante Hawa Tambo del Inka Urubamba',
+    description:
+      'Restaurante principal de Tambo del Inka con vista a los jardines y al río Vilcanota. Cocina novoandina basada en biohuerto propio y pesca de temporada.',
+    alert: 'Confirmar disponibilidad para no huéspedes al reservar en el anexo 6550.',
+    rainNote: 'Comedor interior techado con vista a los jardines de Tambo del Inka.'
+  },
+  'muju-belmond': {
+    id: 'muju-belmond',
+    name: 'Muju (Belmond Río Sagrado)',
+    subtitle: 'Cocina estacional junto al río Vilcanota',
+    zone: 'Valle Sagrado',
+    section: 'eat',
+    category: 'Restaurantes',
+    rainSafe: true,
+    requiresReservation: true,
+    coords: [-13.2898, -72.1984],
+    photo: './photos/alta-cocina.jpg',
+    address: 'Km 75.8 Carretera Urubamba–Yanahuara, Valle Sagrado',
+    hours: 'Lun–Dom 12:00–16:00 y 18:00–22:00',
+    price: 'Precios de resort 5 estrellas (>S/ 170 p/p) · Confirmar acceso no huéspedes',
+    phone: '+5184201384',
+    phoneDisplay: '(084) 201-384',
+    mapsQuery: 'Belmond Hotel Rio Sagrado Urubamba',
+    description:
+      'Comedor del hotel Belmond Río Sagrado con cocina contemporánea de productos del valle y biohuerto. Vale más en almuerzo diurno frente al río que en cena nocturna. Teléfono alterno: (084) 201-631.'
+  },
+  'cafe-mayu': {
+    id: 'cafe-mayu',
+    name: 'Boulevard x Tambo del Inka · Café Mayu & AMA',
+    subtitle: 'Café de especialidad, cacao chuncho y masa madre',
+    zone: 'Valle Sagrado',
+    section: 'eat',
+    category: 'Cafés',
+    rainSafe: true,
+    rainCategory: 'Cafés & Bares',
+    requiresReservation: false,
+    coords: [-13.3099, -72.1187],
+    photo: './photos/cafe-especialidad.jpg',
+    address: 'Av. Ferrocarril s/n, Puerta 2, Urubamba',
+    hours: 'Lun–Dom 10:00 – 21:00',
+    price: 'Ingreso libre por Puerta 2 (abierto a no huéspedes)',
+    phone: '+51923176608',
+    whatsapp: '51923176608',
+    phoneDisplay: '923 176 608',
+    mapsQuery: 'Boulevard x Tambo del Inka Puerta 2 Urubamba',
+    description:
+      'Paseo gastronómico inaugurado en 2026 junto a Tambo del Inka con Café Mayu (café de especialidad) y AMA (cacao chuncho y panadería de masa madre). Central del hotel: (084) 581-777.',
+    rainNote: 'Espacio techado para pausa de café y panadería sin necesidad de hospedarse en el hotel.'
+  },
+  'destileria-andina': {
+    id: 'destileria-andina',
+    name: 'Destilería Andina · La Bodega',
+    subtitle: 'Bodega, cocina de territorio y catas de Matacuy',
+    zone: 'Valle Sagrado',
+    section: 'both',
+    category: 'Bares & Vino',
+    exploreCategory: 'Cultura & Talleres',
+    rainSafe: true,
+    rainCategory: 'Gastronomía & Vino',
+    requiresReservation: true,
+    coords: [-13.2869, -72.2175],
+    photo: './photos/cocktails.jpg',
+    address: 'Km 80 Carretera del Valle, Pachar (a 10 min del hotel)',
+    hours:
+      'Confirmar por WA: Maps marca Lun–Dom 12:00–21:00 · Web marca Dom–Jue 10:00–18:30 / Vie–Sáb 10:00–22:00',
+    price: 'Ticket comedor ~S/ 80 p/p · Botellas pack S/ 74–196 · Confirmar tarifa de catas · Acepta tarjeta',
+    phone: '+51922711557',
+    whatsapp: '51922711557',
+    phoneDisplay: '922 711 557',
+    mapsQuery: 'Destileria Andina La Bodega Pachar Urubamba',
+    description:
+      'Destilería artesanal de caña andina y botánicos locales en Pachar (Matacuy y Caña Alta), con catas guiadas junto a los alambiques y comedor de cocina regional.',
+    alert: 'Confirmar horario real de enero por WhatsApp (+51 922 711 557) antes de ir.',
+    rainNote: 'Salón cubierto junto a los alambiques de cobre para catas o comidas bajo techo.'
   },
   'cerveceria-valle': {
     id: 'cerveceria-valle',
@@ -219,13 +324,36 @@ export const PLACES = {
     photo: './photos/beer.jpg',
     address: 'Paradero Puente Pachar, Valle Sagrado, Urubamba',
     hours: 'Lun–Dom 12:00 – 20:00',
-    price: 'Sin reserva · Degustación de 4 estilos',
+    price: 'Sin reserva · Acepta tarjeta · Referencia marca ~S/ 38–60 p/p (confirmar carta en Pachar)',
     phone: '+51997452050',
     whatsapp: '51997452050',
     phoneDisplay: '997 452 050',
     mapsQuery: 'Cerveceria del Valle Sagrado Puente Pachar Urubamba',
     description:
-      'Parada perfecta después de caminar a Ñaupa Iglesia. Cervezas artesanales elaboradas con agua de glaciar e insumos andinos (como la Roja con quinua o IPA de temporada) y piqueos frescos.'
+      'Taproom junto al río en Puente Pachar, práctico después de subir a Ñaupa Iglesia. Cervezas artesanales elaboradas con agua de glaciar e insumos andinos (Roja con quinua, IPA de temporada) y piqueos.'
+  },
+  'esencia-bistro': {
+    id: 'esencia-bistro',
+    name: 'Esencia - Café Bistró',
+    subtitle: 'Café de especialidad, desayunos y bistró en Urubamba',
+    zone: 'Valle Sagrado',
+    section: 'eat',
+    category: 'Cafés',
+    rainSafe: true,
+    rainCategory: 'Cafés & Bares',
+    requiresReservation: true,
+    coords: [-13.305, -72.1155],
+    photo: './photos/cover-day6.jpg',
+    address: 'Jr. Grau 654, Urubamba',
+    hours: 'Lun–Sáb 09:00 – 21:00 · Dom 13:00 – 21:00',
+    price: 'Ticket promedio ~S/ 80 p/p · Acepta tarjeta · Reserva recomendada para cena',
+    phone: '+51945946596',
+    whatsapp: '51945946596',
+    phoneDisplay: '945 946 596',
+    mapsQuery: 'Esencia Cafe Bistro Jr Grau 654 Urubamba',
+    description:
+      'Cafetería y bistró en el centro de Urubamba, práctica para tomar café de especialidad, desayunar tarde o hacer una pausa bajo techo tras el Mercado Modelo.',
+    rainNote: 'Salón interior para pausa de café y postres en tardes de lluvia.'
   },
 
   // --- EAT & DRINK: CUSCO CIUDAD ---
@@ -240,20 +368,21 @@ export const PLACES = {
     requiresReservation: true,
     coords: [-13.515, -71.9741],
     photo: './photos/patio-colonial.jpg',
-    address: 'Plazoleta San Blas 120, Cusco',
+    address: 'Carmen Bajo 120 (esq. Plazoleta San Blas), Cusco',
     hours: 'Lun–Dom 12:00 – 22:00',
-    price: 'Reserva recomendada para almuerzo',
-    phone: '+51932929474',
-    whatsapp: '51932929474',
-    phoneDisplay: '932 929 474',
+    price: 'Ticket promedio ~S/ 80 p/p · Acepta tarjeta',
+    phone: '+51905453842',
+    whatsapp: '51905453842',
+    phoneDisplay: '905 453 842',
     mapsQuery: 'Pachapapa Plazoleta San Blas 120 Cusco',
     description:
-      'Clásico encantador frente a la iglesia de San Blas, con horno de barro, arpa andina en vivo y salones interiores cálidos si llueve. Destacan el lechón, quinotto y platos al horno.'
+      'Restaurante cusqueño frente a la iglesia de San Blas con patio, horno de barro, arpa andina en vivo y salones interiores. Destacan el lechón, quinotto y platos al horno.',
+    alert: 'El cuy al horno tarda aprox. 1 hora y tiene precio alto. Cuesta empinada a pie desde el centro.'
   },
   'cicciolina': {
     id: 'cicciolina',
     name: 'Cicciolina',
-    subtitle: 'Tapas bar y alta cocina contemporánea cusqueña',
+    subtitle: 'Tapas bar y cocina contemporánea cusqueña',
     zone: 'Cusco Ciudad',
     section: 'eat',
     category: 'Restaurantes',
@@ -264,14 +393,14 @@ export const PLACES = {
     photo: './photos/bodega-vino.jpg',
     address: 'Calle Palacio 110, 2do piso, Cusco',
     hours: 'Lun–Dom 12:30 – 21:15',
-    price: 'Reserva indispensable para salón · Barra de tapas',
+    price: '~S/ 100–150 p/p (tapas S/ 28–45, fondos S/ 55–95) · Acepta tarjeta',
     phone: '+5184255763',
-    whatsapp: '51994059709',
     phoneDisplay: '(084) 255-763',
     mapsQuery: 'Cicciolina Calle Palacio 110 Cusco',
     description:
-      'Referente indiscutible de Cusco desde 2003, en el segundo piso de una casona colonial. Cocina de producto peruano con técnica mediterránea y una de las mejores cavas de vinos de la ciudad.',
-    rainNote: 'La barra de Cicciolina Tapas Bar es un refugio extraordinario con vino por copa y tapas calientes.'
+      'Restaurante y tapas bar en el segundo piso de una casona colonial en el centro histórico. Cocina de producto peruano con técnica mediterránea y cava amplia de vinos.',
+    alert: 'Cierra puntual a las 21:15; 2do piso solo por escaleras. Si cenan aquí, reservar a las 19:00.',
+    rainNote: 'La barra de Cicciolina Tapas Bar funciona bajo techo con vino por copa y tapas calientes.'
   },
   'oculto': {
     id: 'oculto',
@@ -286,13 +415,13 @@ export const PLACES = {
     photo: './photos/alta-cocina.jpg',
     address: 'Calle Ruinas 459, Centro Histórico, Cusco',
     hours: 'Mar–Dom 12:30 – 22:30 · Lun 17:30 – 22:30',
-    price: 'Reserva recomendada · A 4 min caminando del hotel',
+    price: '~S/ 85–120 p/p · Formato tapas/platos chicos para compartir · Acepta tarjeta',
     phone: '+51920827998',
     whatsapp: '51920827998',
     phoneDisplay: '920 827 998',
     mapsQuery: 'Oculto Restaurante Calle Ruinas 459 Cusco',
     description:
-      'Uno de los espacios más elogiados de la nueva escena gastronómica cusqueña. Ambiente íntimo, cocina creativa contemporánea y curaduría de vinos con personalidad.'
+      'Restaurante de cocina contemporánea, coctelería y vinos a 4 min caminando del hotel. Porciones chicas pensadas para compartir; sillas algo rígidas para sobremesas largas.'
   },
   'mauka': {
     id: 'mauka',
@@ -307,12 +436,12 @@ export const PLACES = {
     photo: './photos/dining.jpg',
     address: 'Plazoleta Nazarenas 223, Cusco',
     hours: 'Lun–Dom 12:00 – 15:30 y 18:30 – 22:00',
-    price: 'Alta gastronomía · Reserva anticipada',
+    price: 'A la carta >S/ 200 p/p · Menú degustación ~S/ 350–600 p/p · Acepta tarjeta',
     phone: '+5184582222',
-    phoneDisplay: '(084) 582-222 ext. 733',
+    phoneDisplay: '(084) 582-222',
     mapsQuery: 'Mauka Belmond Palacio Nazarenas Cusco',
     description:
-      'Dirigido por Pía León dentro del antiguo convento de Palacio Nazarenas. Celebra raíces andinas, tubérculos poco conocidos y grandes vinos sudamericanos en un entorno sereno y sofisticado.'
+      'Restaurante dirigido por Pía León dentro del antiguo convento de Palacio Nazarenas. Cocina centrada en raíces andinas, tubérculos y vinos sudamericanos.'
   },
   'chicha': {
     id: 'chicha',
@@ -327,17 +456,40 @@ export const PLACES = {
     photo: './photos/brasas.jpg',
     address: 'Plaza Regocijo 261, 2do piso, Cusco',
     hours: 'Lun–Dom 12:00 – 22:30',
-    price: 'Reserva recomendada · Casona con balcones',
+    price: '~S/ 100–180 p/p (entradas S/ 24–49, fondos S/ 59–88, postres S/ 23–42) · Acepta tarjeta',
     phone: '+5184240520',
     phoneDisplay: '(084) 240-520',
     mapsQuery: 'Chicha por Gaston Acurio Plaza Regocijo 261 Cusco',
     description:
-      'Homenaje elegante a los productores del Cusco en un salón colonial con vigas de madera. Imprescindibles las papas nativas con cremas, cebiche de trucha y pachamanca a la olla.'
+      'Restaurante de cocina regional cusqueña en el segundo piso de una casona en Plaza Regocijo. Destacan las papas nativas con cremas, cebiche de trucha y pachamanca a la olla.',
+    alert: 'Acceso al 2do piso solo por escaleras (sin ascensor). Porciones abundantes, conviene compartir entradas.'
+  },
+  'morena': {
+    id: 'morena',
+    name: 'Morena Peruvian Kitchen',
+    subtitle: 'Cocina peruana contemporánea frente a la Plaza de Armas',
+    zone: 'Cusco Ciudad',
+    section: 'eat',
+    category: 'Restaurantes',
+    rainSafe: true,
+    requiresReservation: true,
+    coords: [-13.5157, -71.979],
+    photo: './photos/dining.jpg',
+    address: 'Portal Harinas 181, Plaza de Armas, Cusco',
+    hours: 'Lun–Dom 12:00 – 23:00',
+    price: '~S/ 60–160 p/p (entradas S/ 32–52, fondos S/ 62–82) · Acepta tarjeta',
+    phone: '+51993652202',
+    whatsapp: '51993652202',
+    phoneDisplay: '993 652 202',
+    mapsQuery: 'Morena Peruvian Kitchen Portal Harinas 181 Cusco',
+    description:
+      'Restaurante frente a la Plaza de Armas con servicio constante y amplia carta peruana. Destacan ceviche, tiradito, alpaca, guacamole y postres de cacao; reseñas recomiendan evitar el lomo saltado. No tiene mesas adaptadas para silla de ruedas.',
+    alert: 'Reservar con ~2 semanas de anticipación y pedir mesa junto al ventanal.'
   },
   'yaku': {
     id: 'yaku',
     name: 'Yaku Cocina de Altura',
-    subtitle: 'Cocina peruana cálida con música en vivo',
+    subtitle: 'Cocina peruana con música andina en vivo',
     zone: 'Cusco Ciudad',
     section: 'eat',
     category: 'Restaurantes',
@@ -347,51 +499,36 @@ export const PLACES = {
     photo: './photos/alta-cocina.jpg',
     address: 'Calle San Juan de Dios 214 (esq. Plaza Regocijo 209), Cusco',
     hours: 'Lun–Dom 11:00 – 22:30',
-    price: 'Reserva sugerida para cena · Servicio muy atento',
-    phone: '+5184207443',
-    phoneDisplay: '(084) 207-443',
+    price: '~S/ 60–120 p/p · Acepta tarjeta',
+    phone: '+51921752764',
+    whatsapp: '51921752764',
+    phoneDisplay: '921 752 764',
     mapsQuery: 'Yaku Cocina de Altura San Juan de Dios 214 Cusco',
     description:
-      'Opción muy querida para la cena de despedida: cocina peruana sabrosa, excelente trato, música andina en vivo y patio techado con calefactores para las noches frescas.'
+      'Restaurante de cocina peruana junto a Plaza Regocijo con servicio atento, música andina en vivo y patio techado con calefactores. Sin acceso para silla de ruedas.'
   },
-  'la-cusquenita': {
-    id: 'la-cusquenita',
-    name: 'La Cusqueñita Tradicional Pikantería',
-    subtitle: 'Almuerzo cusqueño con música y danzas en vivo',
+  'cercania': {
+    id: 'cercania',
+    name: 'Cercanía Pan y Café',
+    subtitle: 'Panadería de masa madre y café de especialidad',
     zone: 'Cusco Ciudad',
     section: 'eat',
-    category: 'Restaurantes',
+    category: 'Cafés',
     rainSafe: true,
+    rainCategory: 'Cafés & Bares',
     requiresReservation: false,
-    coords: [-13.5245, -71.9736],
+    coords: [-13.5193, -71.9762],
     photo: './photos/dining.jpg',
-    address: 'Av. Centenario 800, Wanchaq, Cusco',
-    hours: 'Lun–Dom 11:00 – 17:00 (Solo almuerzo)',
-    price: 'Ideal al volver del Valle Sur · Acepta reservas',
-    phone: '+51974965662',
-    whatsapp: '51974965662',
-    phoneDisplay: '974 965 662',
-    mapsQuery: 'La Cusquenita Tradicional Pikanteria Av Centenario 800 Cusco',
+    address:
+      'Plazoleta Santa Catalina 219 (café con mesas) · Santo Domingo junto a Qorikancha (Obrador chico para llevar)',
+    hours: 'Lun–Sáb 08:30 – 20:30 (Dom cerrado)',
+    price: 'Café ~S/ 10–14 · Bollería S/ 12–16 · Pan masa madre S/ 12 · Acepta tarjeta',
+    mapsQuery: 'Cercania Pan y Cafe Cusco',
     description:
-      'Gran salón tradicional perfecto para cerrar la excursión del Valle Sur el sábado al mediodía: frutillada, chicharrón, costillar, cuy y música cusqueña en vivo.'
-  },
-  'oropesa-saylla': {
-    id: 'oropesa-saylla',
-    name: 'Pan Chuta en Oropesa & Chicharrón en Saylla',
-    subtitle: 'Parada gastronómica tradicional del Valle Sur',
-    zone: 'Valle Sur',
-    section: 'eat',
-    category: 'Restaurantes',
-    rainSafe: false,
-    requiresReservation: false,
-    coords: [-13.5681, -71.8256],
-    photo: './photos/market.jpg',
-    address: 'Carretera Cusco–Valle Sur (Oropesa y Saylla)',
-    hours: 'Mañana y mediodía (09:00 – 15:00)',
-    price: 'Efectivo en billetes chicos recomendado',
-    mapsQuery: 'Saylla Chicharronerias Cusco',
-    description:
-      'Clásico placer de ruta al volver de Andahuaylillas y Tipón: pan chuta recién horneado con anís en Oropesa y chicharrón crocante con mote y hierbabuena en Saylla.'
+      'Panadería de masa madre, croissants, bollería y café de especialidad en dos locales céntricos a pocos minutos de Qorikancha y del hotel.',
+    alert:
+      'Domingo cerrado. Espacio pequeño en Santa Catalina; el Obrador junto a Qorikancha es solo para llevar. Sin acceso silla de ruedas.',
+    rainNote: 'El local de Santa Catalina tiene mesas interiores para pausar bajo techo.'
   },
   'three-monkeys': {
     id: 'three-monkeys',
@@ -407,51 +544,11 @@ export const PLACES = {
     photo: './photos/cafe-especialidad.jpg',
     address: 'Pasaje Pampa de la Alianza 474, Cusco',
     hours: 'Lun–Sáb 08:00 – 21:30 · Dom 09:00 – 20:30',
-    price: 'Sin reserva · Granos cusqueños de altura',
+    price: 'Precios altos para el promedio local · Acepta tarjeta',
     mapsQuery: 'Three Monkeys Coffee Cusco Pasaje Pampa de la Alianza 474',
     description:
-      'Tostadores apasionados por el café cusqueño de especialidad, reconocidos entre las mejores cafeterías del mundo. Métodos filtrados impecables y ambiente relajado.',
-    rainNote: 'Parada tibia con café recién pasado mientras escampa en el centro histórico.'
-  },
-  'cercania': {
-    id: 'cercania',
-    name: 'Cercanía Pan y Café',
-    subtitle: 'Panadería de masa madre y café de especialidad',
-    zone: 'Cusco Ciudad',
-    section: 'eat',
-    category: 'Cafés',
-    rainSafe: true,
-    rainCategory: 'Cafés & Bares',
-    requiresReservation: false,
-    coords: [-13.5193, -71.9762],
-    photo: './photos/cover-day6.jpg',
-    address: 'Frente a Qorikancha (Obrador Santo Domingo) / Plazoleta Santa Catalina 219',
-    hours: 'Lun–Sáb 08:30 – 20:30 (Dom cerrado)',
-    price: 'A 2 minutos a pie de Casa Andina Cusco',
-    mapsQuery: 'Cercania Pan y Cafe Cusco',
-    description:
-      'Croissants hojaldrados, pan de masa madre, bollería artesanal y excelente espresso a pasos de Qorikancha y del hotel. Ideal para una pausa a media tarde.',
-    rainNote: 'Olor a pan recién horneado y café de especialidad a dos minutos de tu habitación.'
-  },
-  'florencia-fortunata': {
-    id: 'florencia-fortunata',
-    name: 'Florencia y Fortunata',
-    subtitle: 'Café de especialidad por mujeres caficultoras',
-    zone: 'Cusco Ciudad',
-    section: 'eat',
-    category: 'Cafés',
-    rainSafe: true,
-    rainCategory: 'Cafés & Bares',
-    requiresReservation: false,
-    coords: [-13.5157, -71.9797],
-    photo: './photos/cafe-especialidad.jpg',
-    address: 'Calle Suecia 332, Centro Histórico, Cusco',
-    hours: 'Lun–Dom 08:00 – 20:30',
-    price: 'Abierto domingo temprano · Tueste propio',
-    mapsQuery: 'Florencia y Fortunata Calle Suecia 332 Cusco',
-    description:
-      'Proyecto con propósito que visibiliza a productoras y tostadoras peruanas. Gran opción el domingo por la mañana tras caminar por el Mercado de San Pedro, también para comprar bolsas de café en grano.',
-    rainNote: 'Cafetería luminosa y serena, ideal para conversar con un V60 o flat white.'
+      'Cafetería y tostadora de café cusqueño de especialidad (#26 del mundo 2026) con métodos filtrados y espresso. Puede haber esperas de 10+ min en horas pico; cuenta con acceso para silla de ruedas.',
+    rainNote: 'Local interior para café filtrado mientras pasa la lluvia.'
   },
   'cicciolina-cafe': {
     id: 'cicciolina-cafe',
@@ -463,21 +560,64 @@ export const PLACES = {
     rainSafe: true,
     requiresReservation: false,
     coords: [-13.5173, -71.975],
-    photo: './photos/dining.jpg',
+    photo: './photos/cover-day6.jpg',
     address: 'Calle Ruinas 465, Cusco',
     hours: 'Lun–Dom 07:00 – 21:30',
     price: 'Abierto desde las 07:00 · A 4 min del hotel',
-    phone: '+51970462210',
-    whatsapp: '51970462210',
-    phoneDisplay: '970 462 210',
+    phone: '+5184595942',
+    phoneDisplay: '(084) 595-942',
     mapsQuery: 'Cicciolina Cafe Calle Ruinas 465 Cusco',
     description:
-      'La panadería y café hermano de Cicciolina: brioches, tartas caseras, huevos de campo y gran café, muy práctico para la mañana del domingo antes del vuelo.'
+      'Panadería y café de Cicciolina a 4 min del hotel: brioches, tartas caseras, huevos y café desde las 07:00, práctico la mañana del domingo antes del vuelo.'
+  },
+  'florencia-fortunata': {
+    id: 'florencia-fortunata',
+    name: 'Florencia y Fortunata',
+    subtitle: 'Café de especialidad (#100 mundial 2025) por caficultoras peruanas',
+    zone: 'Cusco Ciudad',
+    section: 'eat',
+    category: 'Cafés',
+    rainSafe: true,
+    rainCategory: 'Cafés & Bares',
+    requiresReservation: false,
+    coords: [-13.5157, -71.9797],
+    photo: './photos/cafe-especialidad.jpg',
+    address: 'Calle Suecia 332, Centro Histórico, Cusco',
+    hours: 'Lun–Dom 08:00 – 20:30',
+    price: 'Cappuccino S/ 8 · Acepta tarjeta · Abierto domingo',
+    mapsQuery: 'Florencia y Fortunata Calle Suecia 332 Cusco',
+    description:
+      'Cafetería de tueste propio enfocada en productoras y tostadoras peruanas. Práctica el domingo por la mañana tras caminar por el Mercado de San Pedro y para comprar café en grano.',
+    alert: 'Suele haber espera de 5–10 min en mañanas y NO tienen café descafeinado.',
+    rainNote: 'Salón interior para tomar un V60 o flat white bajo techo.'
+  },
+  'xapiri-ground': {
+    id: 'xapiri-ground',
+    name: 'Xapiri Ground',
+    subtitle: 'Galería de arte indígena amazónico y café de especialidad',
+    zone: 'Cusco Ciudad',
+    section: 'both',
+    category: 'Cafés',
+    exploreCategory: 'Museos & Arte',
+    rainSafe: true,
+    rainCategory: 'Museos & Arte',
+    requiresReservation: false,
+    coords: [-13.5152, -71.9741],
+    photo: './photos/ceramics.jpg',
+    address: 'Plazoleta de San Blas 630, Cusco',
+    hours: 'Lun–Dom 09:00 – 20:00',
+    price: 'Ingreso libre a la galería · Café y tienda de comercio justo · Acepta tarjeta',
+    phone: '+5184234816',
+    phoneDisplay: '(084) 234-816',
+    mapsQuery: 'Xapiri Ground Plazoleta de San Blas 630 Cusco',
+    description:
+      'Espacio cultural en plena Plazoleta de San Blas que combina galería de arte indígena amazónico, tienda de comercio justo y barra de café de especialidad. Parada 100% bajo techo durante el paseo del sábado.',
+    rainNote: 'Galería y barra de café completamente techadas en la Plazoleta de San Blas.'
   },
   'museo-del-pisco': {
     id: 'museo-del-pisco',
     name: 'Museo del Pisco',
-    subtitle: 'Catas de pisco y Semana del Chilcano en enero',
+    subtitle: 'Barra de piscos artesanales, catas y piqueos',
     zone: 'Cusco Ciudad',
     section: 'eat',
     category: 'Bares & Vino',
@@ -488,35 +628,39 @@ export const PLACES = {
     photo: './photos/pisco-bar.jpg',
     address: 'Calle Santa Catalina Ancha 398, Cusco',
     hours: 'Lun–Dom 12:00 – 23:00',
-    price: '¡Enero es Semana del Chilcano!',
+    price: 'Ingreso libre · Cócteles ~S/ 30–35 · Cata de 6 cócteles S/ 120 · Acepta tarjeta',
     phone: '+51990997996',
     whatsapp: '51990997996',
     phoneDisplay: '990 997 996',
     mapsQuery: 'Museo del Pisco Santa Catalina Ancha 398 Cusco',
     description:
-      'Templo del pisco peruano en Cusco. Barra acogedora con catas guiadas de cepas aromáticas y no aromáticas, chilcanos especiales de temporada y cócteles con botánicos andinos.',
-    rainNote: 'Brindis bajo techo celebrando la Semana del Chilcano con catas de piscos artesanales.'
+      'Barra especializada en pisco peruano en el centro histórico con catas guiadas de cepas aromáticas y no aromáticas, cócteles con botánicos andinos y piqueos.',
+    alert:
+      'Cuando hay música en vivo el volumen puede ser alto para conversar; ir por tragos/catas y piqueos, no por fondos.',
+    rainNote: 'Barra interior para catas guiadas de piscos artesanales y piqueos.'
   },
   'garibaldi': {
     id: 'garibaldi',
     name: 'Garibaldi Cocktail Bar',
-    subtitle: 'Coctelería clásica y de autor en barra íntima',
+    subtitle: 'Coctelería clásica y de autor en el centro',
     zone: 'Cusco Ciudad',
     section: 'eat',
     category: 'Bares & Vino',
     rainSafe: true,
-    requiresReservation: false,
+    requiresReservation: true,
     coords: [-13.5186, -71.9759],
     photo: './photos/cocktails.jpg',
-    address: 'Calle Maruri 320, Cusco',
+    address: 'Calle Maruri 320, interior 102, Cusco',
     hours: 'Lun–Sáb 17:00 – 00:00 (Dom cerrado)',
-    price: 'A 3 min caminando de Casa Andina Cusco',
+    price: 'Cócteles S/ 30–40 · Reserva obligatoria · Acepta tarjeta',
     phone: '+51932449225',
     whatsapp: '51932449225',
     phoneDisplay: '932 449 225',
     mapsQuery: 'Garibaldi Cocktail Bar Calle Maruri 320 Cusco',
     description:
-      'Bar elegante y muy bien ejecutado a pasos del hotel. Destacan sus Negronis, Martinis y reinterpretaciones con destilados peruanos en una atmósfera cálida y sin ruido excesivo.'
+      'Bar de coctelería clásica y de autor a 3 min caminando de Casa Andina Cusco. Negronis, Martinis y tragos con destilados peruanos en local pequeño y sin ruido excesivo.',
+    alert:
+      'Reserva obligatoria por WhatsApp (932 449 225). Está dentro de un patio (interior 102), espacio chico y tranquilo para conversar.'
   },
   'the-library': {
     id: 'the-library',
@@ -532,14 +676,14 @@ export const PLACES = {
     photo: './photos/pisco-bar.jpg',
     address: 'Portal de Comercio 121 (Plaza de Armas), Cusco',
     hours: 'Jue–Sáb 18:30 – 00:00 · Mar, Mié y Dom 18:30 – 22:00 (Lun cerrado)',
-    price: 'Se recomienda reservar · Piqueos de autor',
+    price: 'Cócteles ~S/ 30–45 · Reserva recomendada · Acepta tarjeta',
     phone: '+51976615122',
     whatsapp: '51976615122',
     phoneDisplay: '976 615 122',
     mapsQuery: 'The Library Speakeasy Portal de Comercio 121 Cusco',
     description:
-      'Speakeasy de inspiración años 20 al que se ingresa moviendo un estante de libros dentro de la casona de Micaela. Cócteles memorables, ambiente aterciopelado y calma absoluta.',
-    rainNote: 'El refugio nocturno más original de Cusco cuando cae la lluvia sobre la Plaza de Armas.'
+      'Speakeasy con acceso por Portal de Comercio 121 detrás de Micaela (moviendo un estante de libros). Coctelería clásica y de autor, piqueos y acceso para silla de ruedas.',
+    rainNote: 'Bar interior en la Plaza de Armas para tomar una copa bajo techo.'
   },
   'senzo-bar': {
     id: 'senzo-bar',
@@ -553,13 +697,14 @@ export const PLACES = {
     coords: [-13.5153, -71.9767],
     photo: './photos/patio-colonial.jpg',
     address: 'Plazoleta Nazarenas 223, Cusco',
-    hours: 'Lun–Dom 11:00 – 22:30',
-    price: 'A pasos del MAP · Ambiente muy sereno',
+    hours: 'Belmond indica 11:00–23:00 (Maps marca cierre 22:30)',
+    price: 'Precios Belmond 5 estrellas · Código de vestimenta informal elegante (smart casual)',
     phone: '+5184582222',
     phoneDisplay: '(084) 582-222',
     mapsQuery: 'Senzo Bar Belmond Palacio Nazarenas Cusco',
     description:
-      'Elegante bar de hotel con coctelería botánica, vinos de altura y silencio aristocrático. Ideal para tomar una última copa tranquila el sábado por la noche.'
+      'Bar del hotel Belmond Palacio Nazarenas con coctelería botánica y carta de vinos en ambiente tranquilo.',
+    alert: 'Cierre temprano (22:30–23:00); confirmar acceso para no huéspedes en (084) 582-222.'
   },
 
   // --- EXPLORE: VALLE SAGRADO ---
@@ -576,10 +721,13 @@ export const PLACES = {
     photo: './photos/alpacas.jpg',
     address: 'Km 23 Carretera Cusco–Pisac',
     hours: 'Lun–Dom 08:00 – 17:00',
-    price: 'Parada en ruta Día 1 · Ingreso libre / propina voluntaria',
+    price: 'Ingreso gratis (propina voluntaria) · Tienda de precios fijos altos (bufandas S/ 220–500+)',
+    phone: '+51994114094',
+    whatsapp: '51994114094',
+    phoneDisplay: '994 114 094',
     mapsQuery: 'Awana Kancha Cusco Valle Sagrado',
     description:
-      'Primera parada camino al Valle Sagrado para ver de cerca llamas, alpacas, vicuñas y guanacos, además de tejedoras demostrando tintes naturales con cochinilla y plantas andinas.'
+      'Parada en ruta hacia el Valle Sagrado para ver llamas, alpacas, vicuñas y guanacos junto a demostraciones de hilado y tintes naturales. Cuenta con baños limpios, café pequeño y acceso para silla de ruedas.'
   },
   'mirador-taray': {
     id: 'mirador-taray',
@@ -593,16 +741,16 @@ export const PLACES = {
     coords: [-13.4282, -71.8565],
     photo: './photos/cover-day1.jpg',
     address: 'Carretera Cusco–Pisac, Taray',
-    hours: 'Acceso libre todo el día',
-    price: 'Parada breve panorámica (15 min)',
+    hours: 'Acceso libre 24 h',
+    price: 'Gratis · Parada de 10–15 min desde el auto (omitir si hay neblina o lluvia fuerte)',
     mapsQuery: 'Mirador de Taray Valle Sagrado Cusco',
     description:
-      'Vista despejada de las chacras de maíz, el río serpenteando por el valle y las cumbres andinas. Parada fotográfica perfecta antes de bajar al pueblo de Pisac.'
+      'Mirador en carretera con vista despejada de las chacras de maíz, el río Vilcanota y los cerros del valle. Parada breve antes de bajar al pueblo de Pisac.'
   },
   'mercado-pisac': {
     id: 'mercado-pisac',
     name: 'Mercado Artesanal de Pisac',
-    subtitle: '¡Martes es día principal! Platería en Calle Espinar',
+    subtitle: 'Mercado artesanal de textiles y cerámica en el pueblo',
     zone: 'Valle Sagrado',
     section: 'explore',
     category: 'Cultura & Talleres',
@@ -611,29 +759,31 @@ export const PLACES = {
     coords: [-13.4227, -71.8467],
     photo: './photos/market.jpg',
     address: 'Plaza Constitución y Calle Espinar, Pisac',
-    hours: 'Lun–Dom 09:00 – 17:00 (Martes es día mayor)',
-    price: 'Solo el mercado artesanal · Llevar soles en efectivo',
+    hours: 'Lun–Dom 09:00 – 17:00 (se llena desde 11:00 a.m.)',
+    price: 'Ingreso gratis · Baños públicos de pago (llevar monedas y efectivo)',
     mapsQuery: 'Mercado Artesanal de Pisac Calle Espinar Cusco',
     description:
-      'Feria vibrante de textiles, cerámica y joyería en el pueblo de Pisac (solo mercado artesanal, sin subir al sitio arqueológico). Recorrer con calma Calle Espinar para buscar talleres auténticos de platería fina.'
+      'Mercado artesanal de textiles, cerámica y joyería en la Plaza Constitución y Calle Espinar del pueblo de Pisac.',
+    alert:
+      'Alto riesgo de acrílico vendido como alpaca y sobreprecios iniciales (regatear 20–30%). Para alpaca certificada usar CTTC, KUNA o Sol Alpaca.'
   },
-  'planetario-reiche': {
-    id: 'planetario-reiche',
-    name: 'Planetario María Reiche',
-    subtitle: 'Cosmovisión andina y cielo nocturno a 200 m',
+  'jardin-pisac': {
+    id: 'jardin-pisac',
+    name: 'Jardín Botánico Felipe Marín Moreno',
+    subtitle: 'Jardín histórico de flora andina y orquídeas en el centro de Pisac',
     zone: 'Valle Sagrado',
     section: 'explore',
     category: 'Cultura & Talleres',
-    rainSafe: true,
-    requiresReservation: true,
-    coords: [-13.2912, -72.1772],
-    photo: './photos/cielo-nocturno.jpg',
-    address: 'Yanahuara, a 200 m de Casa Andina Valle Sagrado',
-    hours: 'Funciones nocturnas (consultar horario en recepción)',
-    price: 'Opcional si el cielo de la noche despeja',
-    mapsQuery: 'Planetario Maria Reiche Valle Sagrado Yanahuara',
+    rainSafe: false,
+    requiresReservation: false,
+    coords: [-13.4227, -71.8473],
+    photo: './photos/cover-day4.jpg',
+    address: 'Calle Pardo s/n (a 2 cuadras de la Plaza de Pisac)',
+    hours: 'Lun–Dom 09:00 – 17:00',
+    price: 'S/ 6–10 efectivo en puerta',
+    mapsQuery: 'Jardin Botanico Felipe Marin Moreno Pisac',
     description:
-      'Experiencia íntima dedicada a las constelaciones incas y el cielo austral. Al estar a pasos del hotel, pueden decidir esa misma tarde según cómo esté la nubosidad.'
+      'Jardín fundado en 1917 con cactáceas, orquídeas y plantas nativas. Remanso tranquilo a pasos del mercado para descansar de las multitudes sin subir a las ruinas.'
   },
   'yucay-ruta': {
     id: 'yucay-ruta',
@@ -647,11 +797,13 @@ export const PLACES = {
     coords: [-13.3189, -72.0864],
     photo: './photos/arquitectura-inca.jpg',
     address: 'Plaza Manco II, Yucay, Urubamba',
-    hours: 'Mañana ideal 09:30 – 11:00',
-    price: 'Caminata plana/suave · Muy tranquila y auténtica',
+    hours: 'Caminata libre · Museo de Cultura Viva Lun–Dom 09:00–18:00',
+    price: 'Caminata gratis · Confirmar si Museo de Cultura Viva cobra ingreso',
+    phone: '+51989675717',
+    phoneDisplay: '989 675 717',
     mapsQuery: 'Plaza Manco II Yucay Museo de Cultura Viva Urubamba',
     description:
-      'Pueblo jardín del valle, sereno y poco masificado. Caminata cultural uniendo los andenes incas de Pacaypata, los muros del Palacio de Sayri Túpac, el Templo Santiago Apóstol y el pequeño Museo de Cultura Viva.'
+      'Caminata plana por el pueblo de Yucay uniendo los andenes incas de Pacaypata, muros del Palacio de Sayri Túpac, Templo Santiago Apóstol y Museo de Cultura Viva. Mantener ventana máxima de 1 h 30 min antes de Wayocari (11:00).'
   },
   'ceramica-seminario': {
     id: 'ceramica-seminario',
@@ -664,21 +816,65 @@ export const PLACES = {
     rainCategory: 'Museos & Arte',
     requiresReservation: false,
     coords: [-13.3082, -72.1195],
-    photo: './photos/ceramics.jpg',
-    address: 'Av. Berriozábal 405, Urubamba',
+    photo: './photos/cover-day3.jpg',
+    address: 'Av. Berriozábal 405 (Google Maps marca 184), Urubamba',
     hours: 'Lun–Dom 09:00 – 18:00',
-    price: 'Visita guiada al taller y galería · Acepta tarjeta',
-    phone: '+5184201086',
-    phoneDisplay: '(084) 201-086',
+    price: 'Confirmar costo de visita guiada por WA · Acepta tarjeta',
+    phone: '+51931701673',
+    whatsapp: '51931701673',
+    phoneDisplay: '931 701 673',
     mapsQuery: 'Ceramica Seminario Av Berriozabal 405 Urubamba',
     description:
-      'Uno de los talleres de cerámica contemporánea más reconocidos del Perú, inspirado en iconografía precolombina con arcilla roja del valle. Recorrido por patios floridos, hornos, salas de modelado y tienda galería.',
-    rainNote: 'Salas de exhibición, video de proceso y áreas de modelado cubiertas; ideal si llueve.'
+      'Taller y galería de cerámica contemporánea en arcilla roja del valle inspirada en iconografía precolombina. Recorrido por patios, hornos, salas de modelado y tienda. No tiene baño adaptado para silla de ruedas.',
+    rainNote: 'Salas de exhibición, video de proceso y áreas de modelado cubiertas.'
+  },
+  'chichubamba': {
+    id: 'chichubamba',
+    name: 'Talleres Artesanales en Chichubamba',
+    subtitle: 'Agroturismo local: taller de chocolate artesanal o cerámica',
+    zone: 'Valle Sagrado',
+    section: 'explore',
+    category: 'Cultura & Talleres',
+    rainSafe: true,
+    rainCategory: 'Museos & Arte',
+    requiresReservation: true,
+    coords: [-13.3145, -72.1268],
+    photo: './photos/ceramics.jpg',
+    address: 'Comunidad de Chichubamba, Urubamba (a 10 min del hotel)',
+    hours: 'Con cita previa (turnos de 1.5 a 2 h, mañana o tarde)',
+    price: 'Confirmar tarifa por persona vía WhatsApp (efectivo en soles)',
+    phone: '+51984625555',
+    whatsapp: '51984625555',
+    phoneDisplay: '984 625 555',
+    mapsQuery: 'Chichubamba Urubamba',
+    description:
+      'Comunidad rural pegada a Urubamba (Asociación Agroturismo Chichubamba) donde familias locales dictan talleres cortos bajo techo de chocolate del grano a la barra, cerámica o apicultura. Cero esfuerzo físico y a 10 min en taxi. Teléfono alterno: 973 861 786.',
+    alert: 'Reserva previa obligatoria por WhatsApp (984 625 555 / 973 861 786) para confirmar horario y tarifa.',
+    rainNote: 'Talleres cortos 100% bajo techo a 10 min en taxi de Casa Andina Valle.'
+  },
+  'mercado-urubamba': {
+    id: 'mercado-urubamba',
+    name: 'Mercado Modelo de Urubamba',
+    subtitle: 'Mercado local de 3 niveles: frutas, quesos y jugos',
+    zone: 'Valle Sagrado',
+    section: 'explore',
+    category: 'Cultura & Talleres',
+    rainSafe: true,
+    requiresReservation: false,
+    coords: [-13.3046, -72.1162],
+    photo: './photos/market.jpg',
+    address: 'Jr. Palacio 635, Urubamba',
+    hours: 'Lun–Sáb desde 05:00 (mejor de mañana; Maps marca Dom cerrado)',
+    price: 'Ingreso gratis · Efectivo chico (menú 2do piso ~S/ 10)',
+    mapsQuery: 'Mercado Modelo de Urubamba Cusco',
+    description:
+      'Mercado local de 3 niveles con frutas, quesos frescos, panes, comidas y jugos del valle. Infraestructura local básica; conviene recorrerlo por la mañana.',
+    rainNote: 'Nave techada para recorrido matutino breve.'
   },
   'museo-inkariy': {
     id: 'museo-inkariy',
     name: 'Museo Inkariy',
-    subtitle: '9 culturas del antiguo Perú en salas inmersivas',
+    subtitle: '9 culturas del antiguo Perú en dioramas a escala real',
     zone: 'Valle Sagrado',
     section: 'explore',
     category: 'Museos & Arte',
@@ -689,32 +885,16 @@ export const PLACES = {
     photo: './photos/museum.jpg',
     address: 'Km 53 Carretera Calca–Urubamba, Valle Sagrado',
     hours: 'Lun–Dom 09:00 – 17:00',
-    price: 'S/ 15 adultos mayores nacionales (60+) con DNI',
+    price:
+      'Nacional 18–64 años con DNI: S/ 27–37.50 (confirmar en boletería) · 65+: S/ 13–16 · Guiado opcional S/ 32',
     phone: '+51984666698',
     whatsapp: '51984666698',
     phoneDisplay: '984 666 698',
     mapsQuery: 'Museo Inkariy Km 53 Calca Urubamba',
     description:
-      'Museo privado sumamente didáctico y cuidado que recorre 9 civilizaciones prehispánicas (Caral, Chavín, Paracas, Mochica, Nazca, Wari, Lambayeque, Chimú e Inca) mediante dioramas a escala real.',
-    rainNote: 'Recorrido 100% bajo techo durante 1.5 a 2 horas, perfecto para una tarde lluviosa en el valle.'
-  },
-  'catarata-arin': {
-    id: 'catarata-arin',
-    name: 'Catarata de Arín / Sirena',
-    subtitle: 'Caminata suave entre flores, eucaliptos y cascada',
-    zone: 'Valle Sagrado',
-    section: 'explore',
-    category: 'Caminatas',
-    rainSafe: false,
-    requiresReservation: false,
-    coords: [-13.3112, -72.0128],
-    photo: './photos/cover-day3.jpg',
-    address: 'Comunidad de Arín, Huaran, Calca',
-    hours: 'Ideal salir 08:30 a.m. (mañana clara)',
-    price: 'Ingreso gratuito · 45–60 min ida (ritmo activo)',
-    mapsQuery: 'Catarata de Arin Huaran Calca Valle Sagrado',
-    description:
-      'Sendero encantador y poco concurrido rodeado de huertos, flores silvestres y arroyos hasta la caída de agua de Arín. Perfecto para sumar pasos de mañana con buen calzado con agarre.'
+      'Museo privado didáctico que recorre 9 civilizaciones prehispánicas (Caral, Chavín, Paracas, Mochica, Nazca, Wari, Lambayeque, Chimú e Inca) mediante dioramas a escala real. No tiene restaurante y es 100% accesible para silla de ruedas.',
+    rainNote:
+      'Recorrido 100% bajo techo durante 1.5 a 2 horas; llegando a las 15:00 hay 2 h completas antes del cierre.'
   },
   'naupa-iglesia': {
     id: 'naupa-iglesia',
@@ -728,18 +908,21 @@ export const PLACES = {
     coords: [-13.2815, -72.237],
     photo: './photos/cover-day1.jpg',
     address: 'Sector Pachar, a 15 min de Casa Andina Valle',
-    hours: 'Acceso libre · Caminata corta 25–35 min subida suave',
-    price: 'Gratis · Combina perfecto con Cervecería del Valle',
+    hours: 'Acceso libre diurno (07:00–17:00) · Salir 10:30–10:45 para empatar con apertura 12:00 en Pachar',
+    price: 'Gratis · Subida empinada de 15–20 min por escalones (sin placas ni baños)',
     mapsQuery: 'Naupa Iglesia Pachar Urubamba Cusco',
     description:
-      'Santuario ancestral enigmático enclavado en la ladera de la montaña, con un altar de roca tallada de precisión asombrosa y vistas abiertas del valle. Corto, místico y sin multitudes.'
+      'Recinto inca tallado en la ladera de Pachar con altar de roca y vista abierta del valle. Parada corta y sin multitudes; no cuenta con señalización interpretativa ni servicios.',
+    alert:
+      'Subida empinada: usar las escaleras del lado IZQUIERDO (las de la derecha están erosionadas y resbalosas). Descartar si llovió fuerte esa mañana.',
+    alertType: 'important'
   },
 
   // --- EXPLORE: CUSCO CIUDAD ---
   'qorikancha': {
     id: 'qorikancha',
     name: 'Qorikancha (Templo del Sol)',
-    subtitle: 'Arquitectura inca maestra a 2 min del hotel',
+    subtitle: 'Recinto inca y claustro de Santo Domingo a 2 min del hotel',
     zone: 'Cusco Ciudad',
     section: 'explore',
     category: 'Museos & Arte',
@@ -750,11 +933,15 @@ export const PLACES = {
     photo: './photos/arquitectura-inca.jpg',
     address: 'Plazoleta Santo Domingo / Av. El Sol, Cusco',
     hours: 'Lun–Sáb 08:30 – 17:30 · Dom 14:00 – 17:00',
-    price: '~S/ 15 (no incluido en BTC · llevar DNI y efectivo)',
+    price: 'S/ 15–20 adultos · SOLO EFECTIVO en soles con DNI (no entra en BTC)',
+    phone: '+5184249176',
+    phoneDisplay: '(084) 249-176',
     mapsQuery: 'Qorikancha Templo del Sol Cusco',
     description:
-      'El templo más sagrado del Tahuantinsuyo, cuyos muros curvos de andesita pulida dialogan con el claustro colonial de Santo Domingo. Sus galerías y salas permiten recorrerlo cómodamente incluso bajo lluvia.',
-    rainNote: 'Claustro techado, recintos incas interiores y pinacoteca colonial a solo 2 minutos del hotel.'
+      'Principal recinto ceremonial del Tahuantinsuyo integrado al claustro colonial de Santo Domingo, con muros curvos de andesita pulida, galerías cubiertas y pinacoteca. Se recorre sin problemas bajo lluvia.',
+    alert:
+      'Ingreso por Plazoleta Santo Domingo (no confundir con el Museo de Sitio subterráneo). Boletería solo efectivo.',
+    rainNote: 'Claustro techado, recintos incas interiores y pinacoteca a 2 min del hotel.'
   },
   'ruta-san-blas': {
     id: 'ruta-san-blas',
@@ -766,83 +953,40 @@ export const PLACES = {
     rainSafe: false,
     requiresReservation: false,
     coords: [-13.5137, -71.9755],
-    photo: './photos/cover-day4.jpg',
-    address: 'Inicio desde Qorikancha → Hatun Rumiyoc → San Blas',
-    hours: 'Tarde del Viernes 22 (2 a 2.5 h a ritmo activo)',
-    price: 'Gratis · Usar zapatillas con suela antideslizante',
+    photo: './photos/cover-day5.jpg',
+    address: 'Inicio desde Casa Andina Limacpampa → Hatun Rumiyoc → San Blas',
+    hours: 'Sábado 23 · Paseo 14:30 (si llueve temprano, pasar directo a CTTC y Qorikancha)',
+    price: 'Gratis (S/ 0 en los 4 hitos) · Zapatillas con suela antideslizante',
     mapsQuery: 'Acueducto de Sapantiana Calle Siete Borreguitos San Blas Cusco',
     description:
-      'Caminata urbana inolvidable: desde Qorikancha hacia la Piedra de los 12 Ángulos, subiendo por las callecitas de artistas de San Blas hasta su Mirador, bajando por la fotogénica Calle 7 Borreguitos y el Acueducto colonial de Sapantiana.'
+      'Caminata urbana por 4 hitos gratuitos: Piedra de los 12 Ángulos, calles y Mirador de San Blas, Calle 7 Borreguitos y Acueducto de Sapantiana. Cuestas empinadas con escalones resbalosos bajo lluvia y sin baños públicos en la ruta.'
   },
-  'casa-concha': {
-    id: 'casa-concha',
-    name: 'Casa Concha (Museo Arqueológico)',
-    subtitle: 'Casona inca-colonial · colección repatriada de Yale',
+  'cttc': {
+    id: 'cttc',
+    name: 'Centro de Textiles Tradicionales (CTTC)',
+    subtitle: 'Museo vivo gratuito y textiles auténticos a 3 min del hotel',
     zone: 'Cusco Ciudad',
     section: 'explore',
-    category: 'Museos & Arte',
+    category: 'Cultura & Talleres',
     rainSafe: true,
     rainCategory: 'Museos & Arte',
     requiresReservation: false,
-    coords: [-13.5172, -71.9769],
-    photo: './photos/patio-colonial.jpg',
-    address: 'Calle Santa Catalina Ancha 320, Cusco',
-    hours: 'Lun–Sáb 09:00 – 17:00 (Dom cerrado)',
-    price: 'Tarifa nacional con DNI · Cierra puntual a las 17:00',
-    mapsQuery: 'Museo Casa Concha Santa Catalina Ancha 320 Cusco',
+    coords: [-13.5201, -71.9765],
+    photo: './photos/alpacas.jpg',
+    address: 'Av. El Sol 603, Cusco',
+    hours: 'Lun–Vie 08:00 – 19:00 · Sáb 08:00 – 17:00 (Dom cerrado)',
+    price: 'Ingreso libre al museo · Textiles certificados · Llevar efectivo de respaldo (tarjeta por confirmar)',
+    phone: '+5184236880',
+    phoneDisplay: '(084) 236-880',
+    mapsQuery: 'Centro de Textiles Tradicionales del Cusco Av El Sol 603',
     description:
-      'Antiguo palacio del Inca Túpac Yupanqui que exhibe cientos de piezas originales de cerámica, metalurgia, piedra y textiles incas devueltos por la Universidad de Yale, con museografía clara y elegante.',
-    rainNote: 'Salas íntimas alrededor de patios coloniales techados, perfecto entre 15:00 y 17:00.'
-  },
-  'map-cusco': {
-    id: 'map-cusco',
-    name: 'MAP – Museo de Arte Precolombino',
-    subtitle: '¡Abierto hasta 22:00! Joyas de la colección Larco',
-    zone: 'Cusco Ciudad',
-    section: 'explore',
-    category: 'Museos & Arte',
-    rainSafe: true,
-    rainCategory: 'Museos & Arte',
-    requiresReservation: false,
-    coords: [-13.5148, -71.9771],
-    photo: './photos/museum.jpg',
-    address: 'Plazoleta Nazarenas 231 (Casa Cabrera), Cusco',
-    hours: 'Lun–Dom 08:00 – 22:00 (último ingreso 21:30)',
-    price: 'S/ 10 peruanos con DNI',
-    phone: '+5184595092',
-    phoneDisplay: '(084) 595-092',
-    mapsQuery: 'Museo de Arte Precolombino MAP Plazoleta Nazarenas 231 Cusco',
-    description:
-      'El museo más elegante de Cusco: 400 piezas maestras en oro, plata, madera, concha y cerámica de 3,000 años de arte peruano, con iluminación dramática y un horario nocturno único hasta las 10 p.m.',
-    rainNote: 'El mejor plan cultural nocturno bajo techo en Cusco: tranquilo, cálido y abierto hasta las 22:00.'
-  },
-  'museo-inka': {
-    id: 'museo-inka',
-    name: 'Museo Inka (UNSAAC)',
-    subtitle: 'Historia andina en la Casa del Almirante',
-    zone: 'Cusco Ciudad',
-    section: 'explore',
-    category: 'Museos & Arte',
-    rainSafe: true,
-    rainCategory: 'Museos & Arte',
-    requiresReservation: false,
-    coords: [-13.5156, -71.9779],
-    photo: './photos/ceramics.jpg',
-    address: 'Cuesta del Almirante 103, Cusco',
-    hours: 'Lun–Vie 09:15 – 16:00 · Sáb 08:45 – 13:45 (Dom cerrado)',
-    price: 'S/ 10 peruanos con DNI · SOLO EFECTIVO',
-    phone: '+5184237380',
-    phoneDisplay: '(084) 237-380',
-    mapsQuery: 'Museo Inka Cuesta del Almirante 103 Cusco',
-    description:
-      'Ubicado en la espléndida Casa del Almirante, ofrece el panorama más completo de la cultura inca: keros de madera pintada, orfebrería, arquitectura y textilería.',
-    alert: 'Solo acepta pago en efectivo (S/ 10 con DNI).',
-    rainNote: 'Excelente refugio cultural a dos cuadras de la Plaza de Armas.'
+      'Museo vivo gratuito y centro textil a 3 min a pie del hotel: tejedoras de comunidades cusqueñas muestran hilado, tintes naturales y telar de cintura, con tienda de piezas auténticas. Para prendas certificadas de baby alpaca, complementar con KUNA (Portal de Panes 127, 08:00–22:00) y Sol Alpaca (Calle Triunfo 352, 08:00–22:00; también tiene tiendas dentro de ambos Casa Andina).',
+    rainNote: 'Exhibición textil y tienda 100% bajo techo a una cuadra de Qorikancha.'
   },
   'mercado-san-pedro': {
     id: 'mercado-san-pedro',
     name: 'Mercado Central de San Pedro',
-    subtitle: 'Caminata matutina de despedida a 13 min del hotel',
+    subtitle: 'Mercado de abastos a 13 min a pie del hotel',
     zone: 'Cusco Ciudad',
     section: 'explore',
     category: 'Cultura & Talleres',
@@ -850,68 +994,13 @@ export const PLACES = {
     requiresReservation: false,
     coords: [-13.5214, -71.9838],
     photo: './photos/market.jpg',
-    address: 'Calle Thupaq Amaru / Cascaparo, Cusco',
-    hours: 'Lun–Dom 06:30 – 18:00',
-    price: 'Gratis · Llevar soles en billetes chicos',
+    address: 'Calle Thupaq Amaru 477, Cusco',
+    hours: 'Lun–Vie y Dom 06:30 – 16:00 · Sáb 06:30 – 18:00',
+    price: 'Gratis · Menús S/ 7–15 · Llevar efectivo en billetes chicos',
     mapsQuery: 'Mercado Central de San Pedro Cusco',
     description:
-      'Mercado vibrante bajo estructura metálica diseñada por Gustave Eiffel. Ideal el domingo temprano para comprar chocolate cusqueño, quesos, panes locales, granos andinos y tomar un jugo recién exprimido.'
-  },
-
-  // --- EXPLORE: VALLE SUR ---
-  'tipon': {
-    id: 'tipon',
-    name: 'Tipón (Valle Sur)',
-    subtitle: 'Obra cumbre de la ingeniería hidráulica inca',
-    zone: 'Valle Sur',
-    section: 'explore',
-    category: 'Caminatas',
-    rainSafe: false,
-    requiresReservation: false,
-    coords: [-13.5706, -71.7834],
-    photo: './photos/cover-day5.jpg',
-    address: 'Distrito de Oropesa, Valle Sur (a 45 min de Cusco)',
-    hours: 'Lun–Dom 07:00 – 17:30 · Ir antes de las 10:00 a.m.',
-    price: 'Incluido en BTC Circuito II (S/ 40 nacionales con DNI)',
-    mapsQuery: 'Parque Arqueologico de Tipon Cusco',
-    description:
-      'Terrazas monumentales y fuentes ceremoniales donde el agua de manantial sigue corriendo con precisión milimétrica desde tiempos incas. Llegar temprano garantiza luz clara y silencio absoluto.'
-  },
-  'pikillacta': {
-    id: 'pikillacta',
-    name: 'Pikillacta (Ciudad Wari)',
-    subtitle: 'Metrópoli preinca de arquitectura monumental',
-    zone: 'Valle Sur',
-    section: 'explore',
-    category: 'Caminatas',
-    rainSafe: false,
-    requiresReservation: false,
-    coords: [-13.6147, -71.7176],
-    photo: './photos/arquitectura-inca.jpg',
-    address: 'Distrito de Lucre, Valle Sur (Km 32)',
-    hours: 'Lun–Dom 07:00 – 17:30',
-    price: 'Incluido en BTC Circuito II (S/ 40 nacionales con DNI)',
-    mapsQuery: 'Parque Arqueologico de Pikillacta Cusco',
-    description:
-      'Impresionante ciudad amurallada de la civilización Wari (siglos VI–X), anterior a los incas, con calles rectas de piedra volcánica y vistas hacia la laguna de Huacarpay.'
-  },
-  'andahuaylillas': {
-    id: 'andahuaylillas',
-    name: 'Iglesia de San Pedro de Andahuaylillas',
-    subtitle: 'La "Capilla Sixtina de América" · Barroco Andino',
-    zone: 'Valle Sur',
-    section: 'explore',
-    category: 'Museos & Arte',
-    rainSafe: true,
-    requiresReservation: false,
-    coords: [-13.6736, -71.6769],
-    photo: './photos/iglesia-barroca.jpg',
-    address: 'Plaza de Armas de Andahuaylillas, Valle Sur',
-    hours: 'Lun–Dom 08:30 – 17:00',
-    price: 'S/ 10 Ruta del Barroco Andino (tarifa nacional con DNI)',
-    mapsQuery: 'Iglesia San Pedro Apostol de Andahuaylillas Cusco',
-    description:
-      'Joya del siglo XVII que sorprende por su contraste: fachada sobria de adobe por fuera y un interior deslumbrante de pan de oro, artesonado mudéjar, órganos históricos y lienzos de la Escuela Cusqueña.'
+      'Mercado cubierto con estructura metálica diseñada por Gustave Eiffel. Práctico el domingo temprano para comprar chocolate cusqueño, quesos, panes locales, granos andinos y tomar jugo recién exprimido.',
+    alert: 'Mejor entre 07:00 y 10:00. Evitar los baños del mercado y cuidar cartera/celular en pasillos angostos.'
   }
 };
 
@@ -925,36 +1014,52 @@ export const ITINERARY = [
     coverPhoto: './photos/cover-day1.jpg',
     title: 'Llegada y Aclimatación en el Valle',
     summary:
-      'Descenso directo al Valle Sagrado (2,870 m) para aclimatar suavemente entre camélidos, miradores, platería tradicional y fogata.',
-    stepsGoal: 'Ritmo suave · Aclimatación + jardines',
+      'Noche 1/4 en el Valle Sagrado (2,870 m): ruta con chofer privado por Awana Kancha, Taray, Pisac y Jardín Botánico, almuerzo en Las Manos y descanso en Yanahuara.',
+    stepsGoal: 'Valle Sagrado · Noche 1/4 · Chofer privado',
     moments: [
       {
         id: 'd1-m1',
-        time: '08:00',
-        label: 'Ruta Privada Aeropuerto → Valle',
-        note: 'Martes es día principal del Mercado Artesanal de Pisac. Buscar platería en Calle Espinar.',
-        places: ['awana-kancha', 'mirador-taray', 'mercado-pisac']
+        time: '08:00 – 09:30',
+        label: 'Arribo LA 2292 & Salida al Valle',
+        note: 'Encuentro con el chofer privado en el aeropuerto y bajada hacia el Valle Sagrado.',
+        isMilestone: true,
+        icon: 'plane'
       },
       {
         id: 'd1-m2',
-        time: '12:45',
-        label: 'Almuerzo en Urubamba',
-        options: [
-          { key: 'A', label: 'El Huacatay', placeId: 'el-huacatay' },
-          { key: 'B', label: 'Las Manos', placeId: 'las-manos' }
-        ]
+        time: '09:30 – 12:30',
+        label: 'Ruta de Bajada: Awana Kancha, Taray y Pisac',
+        note: '09:30 Awana Kancha · 10:30 Mirador Taray (omitir si hay neblina) · 11:15 Mercado de Pisac + pausa tranquila en el Jardín Botánico a 2 cuadras (S/ 6–10 efectivo).',
+        places: ['awana-kancha', 'mirador-taray', 'mercado-pisac', 'jardin-pisac']
       },
       {
         id: 'd1-m3',
-        time: '14:30',
-        label: 'Check-in, Jardines y Fogata',
-        places: ['hotel-valle', 'alma-valle']
+        time: '12:30 – 13:15',
+        label: 'Traslado Pisac → Urubamba',
+        note: '45 min en el auto privado rumbo a Urubamba.',
+        isMilestone: true,
+        icon: 'car'
       },
       {
         id: 'd1-m4',
-        time: '19:30',
-        label: 'Opcional si despeja el cielo',
-        places: ['planetario-reiche']
+        time: '13:15 – 15:00',
+        label: 'Almuerzo en Urubamba',
+        note: 'Cocina a las brasas y kankacho 12 h. Servicio pausado.',
+        places: ['las-manos']
+      },
+      {
+        id: 'd1-m5',
+        time: '15:15 – 19:00',
+        label: 'Check-in y Tarde de Aclimatación',
+        note: 'Check-in disponible desde 12:00. Siesta, caminata suave por los jardines, alpacas y fogata de las 18:00.',
+        places: ['hotel-valle']
+      },
+      {
+        id: 'd1-m6',
+        time: '19:30 – 21:00',
+        label: 'Cena Ligera sin Salir del Hotel',
+        note: 'Primer día de altura: cenar ligero en Alma (05:00–22:00) y descansar temprano.',
+        places: ['alma-valle']
       }
     ]
   },
@@ -965,49 +1070,71 @@ export const ITINERARY = [
     month: 'Ene',
     zone: 'Valle Sagrado',
     coverPhoto: './photos/cover-day2.jpg',
-    title: 'Vino de Altura, Arte y Cultura Viva',
+    title: 'Vino de Altura, Cocina a la Carta y Cultura',
     summary:
-      'Pueblo jardín de Yucay, cata del Tannat de altura en Wayocari, almuerzo de hacienda entre arte y tarde adaptable a lluvia.',
-    stepsGoal: 'Día enológico y artístico · 100% adaptable',
+      'Noche 2/4 en el Valle: mañana en Yucay o cerámica, cata en Wayocari, almuerzo a la carta en Urubamba, tarde cultural o descanso y cena bistró en Esencia.',
+    stepsGoal: 'Valle Sagrado · Noche 2/4 · Taxis en recepción',
     moments: [
       {
         id: 'd2-m1',
-        time: '09:30',
-        label: 'Mañana Activa o Artesanal',
+        time: '08:00 – 09:00',
+        label: 'Desayuno en el Hotel',
+        note: 'Desayuno buffet en Casa Andina Valle y pedir taxi seguro en recepción para las 09:00 (sin chofer privado en días 2–4).',
+        isMilestone: true,
+        icon: 'coffee'
+      },
+      {
+        id: 'd2-m2',
+        time: '09:15 – 10:45',
+        label: 'Mañana Cultural',
+        note: 'En Yucay calcular ventana máxima de 1 h 30 min para llegar puntual a Wayocari (11:00).',
         options: [
           { key: 'A', label: 'Yucay Cultural', placeId: 'yucay-ruta' },
           { key: 'B', label: 'Cerámica Seminario', placeId: 'ceramica-seminario' }
         ]
       },
       {
-        id: 'd2-m2',
-        time: '11:00',
-        label: 'Tour y Cata de Vino de Altura',
+        id: 'd2-m3',
+        time: '11:00 – 12:15',
+        label: 'Tour y Cata de Vino',
+        note: 'A 10 min en taxi desde Yucay. Reserva obligatoria (sin walk-ins).',
         places: ['wayocari']
       },
       {
-        id: 'd2-m3',
-        time: '13:30',
-        label: 'Almuerzo + Colección de Arte',
-        places: ['hacienda-huayoccari']
-      },
-      {
         id: 'd2-m4',
-        time: '16:00',
-        label: 'Tarde Bajo Techo',
+        time: '12:45 – 14:45',
+        label: 'Almuerzo a la Carta en Urubamba',
+        note: 'El Huacatay: peruana en jardín (S/ 40–140 p/p). Kampu: abre 13:00, fusión asiática y mediterránea.',
         options: [
-          { key: 'A', label: 'Museo Inkariy', placeId: 'museo-inkariy' },
-          { key: 'B', label: 'Spa Casa Andina', placeId: 'hotel-valle' }
+          { key: 'A', label: 'El Huacatay', placeId: 'el-huacatay' },
+          { key: 'B', label: 'Kampu', placeId: 'kampu' }
         ]
       },
       {
         id: 'd2-m5',
-        time: '19:30',
-        label: 'Cena en el Valle',
+        time: '15:00 – 17:00',
+        label: 'Tarde Bajo Techo',
+        note: 'Museo Inkariy cierra a las 17:00 (taxi hacia Calca). Opción B: descanso y lectura en el hotel.',
         options: [
-          { key: 'A', label: 'Las Manos (Brasas)', placeId: 'las-manos' },
-          { key: 'B', label: 'Muju (Belmond)', placeId: 'muju-belmond' }
+          { key: 'A', label: 'Museo Inkariy', placeId: 'museo-inkariy' },
+          { key: 'B', label: 'Tarde Libre en el Hotel', placeId: 'hotel-valle' }
         ]
+      },
+      {
+        id: 'd2-m6',
+        time: '17:00 – 19:00',
+        label: 'Ducha, Abrigo y Pausa Pre-Cena',
+        note: 'Regreso a Yanahuara: ducha, abrigo y descanso antes de salir a cenar.',
+        isMilestone: true,
+        icon: 'clock',
+        places: ['hotel-valle']
+      },
+      {
+        id: 'd2-m7',
+        time: '19:30 – 21:00',
+        label: 'Cena Bistró en Urubamba',
+        note: 'Bistró boutique en Jr. Grau 654 (~S/ 80 p/p, cierra 21:00). Reservar por WA 945 946 596.',
+        places: ['esencia-bistro']
       }
     ]
   },
@@ -1018,34 +1145,61 @@ export const ITINERARY = [
     month: 'Ene',
     zone: 'Valle Sagrado',
     coverPhoto: './photos/cover-day3.jpg',
-    title: 'Naturaleza Activa, Cerámica y Cerveza',
+    title: 'Mercado Modelo, Pachar y Descanso',
     summary:
-      'Caminata matutina con aire puro, almuerzo con tradición ecuestre o cocina creativa y tarde serena de cerámica en Urubamba.',
-    stepsGoal: 'Mañana caminadora · Cielos claros temprano',
+      'Noche 3/4 en el Valle: mañana en el Mercado Modelo de Urubamba, almuerzo y cata en Cervecería del Valle en Pachar, tarde de descanso en el hotel y cena.',
+    stepsGoal: 'Valle Sagrado · Noche 3/4 · Taxis en recepción',
     moments: [
       {
         id: 'd3-m1',
-        time: '08:30',
-        label: 'Caminata de Mañana',
-        options: [
-          { key: 'A', label: 'Catarata de Arín', placeId: 'catarata-arin' },
-          { key: 'B', label: 'Ñaupa Iglesia + Taproom', placeIds: ['naupa-iglesia', 'cerveceria-valle'] }
-        ]
+        time: '08:00 – 09:15',
+        label: 'Desayuno y Salida',
+        note: 'Desayuno sin apuro y taxi coordinado en recepción a las 09:15 hacia el centro de Urubamba.',
+        isMilestone: true,
+        icon: 'coffee'
       },
       {
         id: 'd3-m2',
-        time: '13:00',
-        label: 'Almuerzo Especial',
-        options: [
-          { key: 'A', label: 'Wayra (Sol y Luna)', placeId: 'wayra-sol-luna' },
-          { key: 'B', label: 'El Huacatay', placeId: 'el-huacatay' }
-        ]
+        time: '09:30 – 10:30',
+        label: 'Mercado Modelo de Urubamba',
+        note: 'Mejor hora para frutas, quesos, panes y jugos en el 3er piso. Llevar efectivo chico.',
+        places: ['mercado-urubamba']
       },
       {
         id: 'd3-m3',
-        time: '16:00',
-        label: 'Tarde de Arte y Paseo',
-        places: ['ceramica-seminario']
+        time: '10:45 – 11:40',
+        label: 'Opcional Activo o Café en Urubamba',
+        note: 'Salir en taxi a las 11:40 rumbo a Pachar (20 min) para llegar puntual al mediodía. En Ñaupa Iglesia subir por escaleras de la IZQUIERDA (omitir si llovió).',
+        options: [
+          { key: 'A', label: 'Ñaupa Iglesia', placeId: 'naupa-iglesia' },
+          { key: 'B', label: 'Café en Boulevard', placeId: 'cafe-mayu' }
+        ]
+      },
+      {
+        id: 'd3-m4',
+        time: '12:00 – 14:30',
+        label: 'Almuerzo y Cata en Pachar',
+        note: 'Abre puntual a las 12:00 junto al río. Almorzar y probar el vuelo de cervezas sin apuro.',
+        places: ['cerveceria-valle']
+      },
+      {
+        id: 'd3-m5',
+        time: '15:00 – 18:45',
+        label: 'Pausa y Descanso en el Hotel',
+        note: 'Regreso en taxi desde Pachar a Casa Andina Valle: siesta, ducha y tarde libre sin traslados extra.',
+        isMilestone: true,
+        icon: 'clock',
+        places: ['hotel-valle']
+      },
+      {
+        id: 'd3-m6',
+        time: '19:00 – 21:00',
+        label: 'Cena en el Valle',
+        note: 'El Huacatay si no fueron el miércoles, o Alma sin traslados en el hotel.',
+        options: [
+          { key: 'A', label: 'El Huacatay', placeId: 'el-huacatay' },
+          { key: 'B', label: 'Alma (En el hotel)', placeId: 'alma-valle' }
+        ]
       }
     ]
   },
@@ -1054,59 +1208,68 @@ export const ITINERARY = [
     weekday: 'Vie',
     dayNum: '22',
     month: 'Ene',
-    zone: 'Cusco Ciudad',
+    zone: 'Valle Sagrado',
     coverPhoto: './photos/cover-day4.jpg',
-    title: 'Cusco Peatonal: Centro & San Blas',
+    title: 'Chichubamba, Hawa y Destilería Andina',
     summary:
-      'Traslado a la casona en Limacpampa y tarde caminadora por el Cusco más fotogénico, café de talla mundial y cena de autor.',
-    stepsGoal: 'Caminata urbana activa · 10,000+ pasos',
+      'Noche 4/4 en el Valle: mañana en Chichubamba o Boulevard, almuerzo en Hawa o Destilería Andina, tarde relajada, maletas y última cena en el hotel.',
+    stepsGoal: 'Valle Sagrado · Noche 4/4 · Taxis en recepción',
     moments: [
       {
         id: 'd4-m1',
-        time: '10:00',
-        label: 'Check-out Valle & Llegada a Cusco',
-        places: ['hotel-cusco']
+        time: '08:30 – 10:00',
+        label: 'Desayuno y Mañana Libre en el Hotel',
+        note: 'Mañana tranquila en jardines de Yanahuara. Coordinar taxi en recepción si eligen salir a las 10:00.',
+        isMilestone: true,
+        icon: 'coffee'
       },
       {
         id: 'd4-m2',
-        time: '13:00',
-        label: 'Almuerzo de Bienvenida',
+        time: '10:15 – 12:00',
+        label: 'Actividad de Mañana (Opcional)',
+        note: 'Opción A: chocolate artesanal o cerámica bajo techo en Chichubamba (10 min en taxi). Opción B: Boulevard abre 10:00 (Café Mayu y AMA).',
         options: [
-          { key: 'A', label: 'Pachapapa (San Blas)', placeId: 'pachapapa' },
-          { key: 'B', label: 'Cicciolina', placeId: 'cicciolina' }
+          { key: 'A', label: 'Taller Chichubamba', placeId: 'chichubamba' },
+          { key: 'B', label: 'Boulevard Tambo', placeId: 'cafe-mayu' }
         ]
       },
       {
         id: 'd4-m3',
-        time: '15:00',
-        label: 'Circuito Peatonal Centro & San Blas',
-        places: ['qorikancha', 'ruta-san-blas']
+        time: '12:30 – 14:45',
+        label: 'Almuerzo en el Valle',
+        note: 'Opción A: Hawa en Tambo del Inka (ext. 6550). Opción B: Destilería Andina en Pachar (almuerzo + cata en horario diurno; confirmar horario por WA).',
+        options: [
+          { key: 'A', label: 'Hawa (Tambo del Inka)', placeId: 'hawa-tambo' },
+          { key: 'B', label: 'Destilería Andina', placeId: 'destileria-andina' }
+        ]
       },
       {
         id: 'd4-m4',
-        time: '17:30',
-        label: 'Café de Especialidad',
+        time: '15:00 – 16:45',
+        label: 'Tarde Bajo Techo',
+        note: 'Opción A: Destilería Andina si almorzaron en Hawa. Opción B: sobremesa en Boulevard Tambo del Inka sin traslados saliendo de Hawa.',
         options: [
-          { key: 'A', label: 'Three Monkeys', placeId: 'three-monkeys' },
-          { key: 'B', label: 'Cercanía Pan y Café', placeId: 'cercania' }
+          { key: 'A', label: 'Destilería Andina', placeId: 'destileria-andina' },
+          { key: 'B', label: 'Sobremesa Boulevard', placeId: 'cafe-mayu' }
         ]
       },
       {
         id: 'd4-m5',
-        time: '19:45',
-        label: 'Cena de Autor',
-        options: [
-          { key: 'A', label: 'Oculto', placeId: 'oculto' },
-          { key: 'B', label: 'Mauka (Pía León)', placeId: 'mauka' }
-        ]
+        time: '17:00 – 18:45',
+        label: 'Pausa y Maletas en el Hotel',
+        note: 'Descanso, ducha, preparar maletas para el check-out del sábado y fogata.',
+        isMilestone: true,
+        icon: 'luggage',
+        places: ['hotel-valle']
       },
       {
         id: 'd4-m6',
-        time: '21:45',
-        label: 'Copa Nocturna',
+        time: '19:00 – 21:00',
+        label: 'Última Cena en el Valle',
+        note: 'Alma en el hotel (opción cómoda sin traslados) o El Huacatay si prefieren salir a cenar.',
         options: [
-          { key: 'A', label: 'Museo del Pisco', placeId: 'museo-del-pisco' },
-          { key: 'B', label: 'Garibaldi Bar', placeId: 'garibaldi' }
+          { key: 'A', label: 'Alma (En el hotel)', placeId: 'alma-valle' },
+          { key: 'B', label: 'El Huacatay', placeId: 'el-huacatay' }
         ]
       }
     ]
@@ -1116,53 +1279,81 @@ export const ITINERARY = [
     weekday: 'Sáb',
     dayNum: '23',
     month: 'Ene',
-    zone: 'Valle Sur',
+    zone: 'Cusco Ciudad',
     coverPhoto: './photos/cover-day5.jpg',
-    title: 'Valle Sur Cultural & Noche de Museos',
+    title: 'Cusco Peatonal: Chicha, San Blas y Morena',
     summary:
-      'Ingeniería hidráulica inca, arquitectura Wari y barroco andino por la mañana; grandes museos bajo techo y cena de despedida.',
-    stepsGoal: 'Excursión 5–6 h + museos nocturnos',
+      'Noche 1/1 en Cusco: traslado privado al mediodía, almuerzo en Chicha, paseo por San Blas y Xapiri Ground, CTTC y Qorikancha, pausa en hotel y cierre en Morena.',
+    stepsGoal: 'Cusco Ciudad · Noche 1/1 · Chofer privado + peatonal',
     moments: [
       {
         id: 'd5-m1',
-        time: '08:00',
-        label: 'Excursión Valle Sur (5–6 h)',
-        note: 'Visitar Tipón antes de las 10:00 a.m. Llevar DNI físico original (BTC II S/ 40 + Barroco S/ 10).',
-        places: ['tipon', 'pikillacta', 'andahuaylillas']
+        time: '08:30 – 10:15',
+        label: 'Desayuno y Check-out',
+        note: 'Check-out 10:00 en Casa Andina Valle; encuentro con el chofer privado a las 10:30.',
+        isMilestone: true,
+        icon: 'luggage'
       },
       {
         id: 'd5-m2',
-        time: '13:30',
-        label: 'Almuerzo Tradicional',
-        options: [
-          { key: 'A', label: 'Oropesa & Saylla', placeId: 'oropesa-saylla' },
-          { key: 'B', label: 'La Cusqueñita', placeId: 'la-cusquenita' }
-        ]
+        time: '10:30 – 12:15',
+        label: 'Traslado Valle → Cusco',
+        note: 'Llegada ~12:15 a Plazoleta Limacpampa Chico 473 (check-in disponible desde las 12:00).',
+        places: ['hotel-cusco']
       },
       {
         id: 'd5-m3',
-        time: '15:45',
-        label: 'Tarde y Noche de Museos',
-        note: 'Casa Concha cierra 17:00; el MAP sigue abierto hasta las 22:00.',
-        places: ['casa-concha', 'map-cusco']
+        time: '12:45 – 14:20',
+        label: 'Almuerzo en Cusco',
+        note: 'Plaza Regocijo 261, 2do piso por escaleras · ~S/ 100–180 p/p.',
+        places: ['chicha']
       },
       {
         id: 'd5-m4',
-        time: '19:45',
-        label: 'Cena de Despedida',
-        options: [
-          { key: 'A', label: 'Cicciolina', placeId: 'cicciolina' },
-          { key: 'B', label: 'Chicha (Gastón)', placeId: 'chicha' },
-          { key: 'C', label: 'Yaku (Música)', placeId: 'yaku' }
-        ]
+        time: '14:30 – 15:45',
+        label: 'Paseo Peatonal Centro & San Blas',
+        note: 'Bajar al centro antes de las 15:45. Si llueve temprano, pasar directo a CTTC y Qorikancha.',
+        places: ['ruta-san-blas', 'xapiri-ground']
       },
       {
         id: 'd5-m5',
-        time: '21:45',
-        label: 'Brindis Final',
+        time: '16:00 – 17:30',
+        label: 'Bajo Techo: Textiles, Templo del Sol o Café',
+        note: 'Entrar primero a CTTC (cierra 17:00) y luego a Qorikancha (cierra 17:30 · S/ 15–20 solo efectivo).',
         options: [
-          { key: 'A', label: 'The Library', placeId: 'the-library' },
-          { key: 'B', label: 'Senzo Bar', placeId: 'senzo-bar' }
+          { key: 'A', label: 'CTTC + Qorikancha', placeIds: ['cttc', 'qorikancha'] },
+          { key: 'B', label: 'Three Monkeys', placeId: 'three-monkeys' },
+          { key: 'C', label: 'Cercanía', placeId: 'cercania' }
+        ]
+      },
+      {
+        id: 'd5-m6',
+        time: '17:30 – 19:15',
+        label: 'Pausa en Casa Andina Cusco',
+        note: 'A 2 minutos a pie de Qorikancha: descanso de piernas, ducha, abrigo y cambio de ropa sin apuro.',
+        isMilestone: true,
+        icon: 'clock'
+      },
+      {
+        id: 'd5-m7',
+        time: '19:30 – 21:30',
+        label: 'Cena de Cierre en Cusco',
+        note: 'Morena cierra 23:00 (pedir ventanal). Si eligen Cicciolina, reservar 19:00 porque cierra puntual a las 21:15.',
+        options: [
+          { key: 'A', label: 'Morena', placeId: 'morena' },
+          { key: 'B', label: 'Oculto', placeId: 'oculto' },
+          { key: 'C', label: 'Cicciolina', placeId: 'cicciolina' }
+        ]
+      },
+      {
+        id: 'd5-m8',
+        time: '21:45 – 23:00',
+        label: 'Copa Final',
+        note: 'Garibaldi queda a 3 min del hotel y exige reserva previa por WhatsApp.',
+        options: [
+          { key: 'A', label: 'Garibaldi', placeId: 'garibaldi' },
+          { key: 'B', label: 'The Library', placeId: 'the-library' },
+          { key: 'C', label: 'Museo del Pisco', placeId: 'museo-del-pisco' }
         ]
       }
     ]
@@ -1174,31 +1365,43 @@ export const ITINERARY = [
     month: 'Ene',
     zone: 'Cusco Ciudad',
     coverPhoto: './photos/cover-day6.jpg',
-    title: 'Mañana de Café, Mercado y Regreso',
+    title: 'San Pedro, Café y Vuelo de Regreso',
     summary:
-      'Última caminata cusqueña al Mercado de San Pedro, café de especialidad recién tostado y regreso sin apuros al aeropuerto.',
-    stepsGoal: 'Mañana ligera a pie · Check-out 10:00',
+      'Caminata matutina al Mercado San Pedro, check-out a las 10:00, café con compras de baby alpaca y traslado privado al vuelo LA 2357.',
+    stepsGoal: 'Cusco Ciudad · Regreso · Chofer privado (LA 2357)',
     moments: [
       {
         id: 'd6-m1',
-        time: '08:00',
+        time: '08:00 – 09:30',
         label: 'Caminata Matutina',
+        note: 'Domingos 06:30–16:00; mejor antes de las 10:00.',
         places: ['mercado-san-pedro']
       },
       {
         id: 'd6-m2',
-        time: '09:15',
-        label: 'Café de Despedida',
+        time: '09:30 – 10:00',
+        label: 'Check-out y Maletas en Custodia',
+        note: 'Dejar maletas antes de las 10:00. Desayuno en domingo: 05:00–11:00.',
+        isMilestone: true,
+        icon: 'luggage'
+      },
+      {
+        id: 'd6-m3',
+        time: '10:00 – 11:30',
+        label: 'Café y Últimas Compras',
+        note: 'Baby alpaca en domingo: KUNA (Portal de Panes 127) y Sol Alpaca (Calle Triunfo 352 + tiendas dentro de ambos Casa Andina).',
         options: [
           { key: 'A', label: 'Florencia y Fortunata', placeId: 'florencia-fortunata' },
           { key: 'B', label: 'Cicciolina Café', placeId: 'cicciolina-cafe' }
         ]
       },
       {
-        id: 'd6-m3',
-        time: '10:00',
-        label: 'Check-out & Traslado al Aeropuerto',
-        places: ['hotel-cusco']
+        id: 'd6-m4',
+        time: '11:50 – 14:20',
+        label: 'Traslado al Aeropuerto & Vuelo LA 2357',
+        note: 'Estar en recepción 11:40 en Plazoleta Limacpampa Chico 473 para encuentro con el chofer privado. Vuelo sale 14:20.',
+        isMilestone: true,
+        icon: 'plane'
       }
     ]
   }
@@ -1209,110 +1412,146 @@ export const TRANSFERS = [
     id: 'tr-1',
     code: 'DÍA 1',
     date: 'Mar 19 Ene · 08:00',
-    from: 'Aeropuerto Cusco',
+    from: 'Aeropuerto Cusco (Vuelo LA 2292)',
     to: 'Casa Andina Valle (Yanahuara)',
-    stops: 'Awana Kancha · Mirador de Taray · Mercado Artesanal de Pisac · Almuerzo Urubamba',
-    tip: 'Martes es día principal de mercado en Pisac (platería en Calle Espinar). Check-in 14:00+.'
+    stops: '09:30 Awana Kancha · 10:30 Mirador Taray · 11:15 Mercado y Jardín Botánico de Pisac · 13:15 Almuerzo Las Manos',
+    tip: 'Chofer privado confirmado (opera solo Días 1, 5 y 6). Reservar mesa en Las Manos para las 13:15.'
   },
   {
     id: 'tr-2',
-    code: 'DÍA 4',
-    date: 'Vie 22 Ene · Mañana',
+    code: 'DÍA 5',
+    date: 'Sáb 23 Ene · 10:30',
     from: 'Casa Andina Valle',
     to: 'Casa Andina Premium Cusco',
-    stops: 'Traslado privado directo puerta a puerta',
-    tip: 'Check-out estándar 10:00 a.m. en Yanahuara.'
+    stops: 'Traslado privado puerta a puerta en auto (~1 h 45 min)',
+    tip: 'Check-out 10:00 en Yanahuara; llegada ~12:15 a Plazoleta Limacpampa Chico 473 (check-in disponible desde las 12:00).'
   },
   {
     id: 'tr-3',
     code: 'DÍA 6',
-    date: 'Dom 24 Ene · Según vuelo',
-    from: 'Casa Andina Cusco',
+    date: 'Dom 24 Ene · 11:50',
+    from: 'Casa Andina Premium Cusco',
     to: 'Aeropuerto Cusco (CUZ)',
-    stops: '20–30 min desde Limacpampa',
-    tip: 'Salir con al menos 2 h de anticipación al vuelo. Pueden dejar maletas en custodia tras check-out 10:00.'
+    stops: 'Vuelo LA 2357 · Salida 14:20 rumbo a Lima',
+    tip: 'Check-out 10:00 (maletas en custodia para café y compras). Estar en recepción 11:40 para encuentro con el chofer privado.'
   }
 ];
 
 export const TICKET_GUIDE = [
   {
-    name: 'BTC Circuito II (Parcial Nacional)',
-    note: 'Incluye Tipón y Pikillacta (solo si realizan Valle Sur el Sáb 23) + museos municipales.',
-    price: 'S/ 40'
-  },
-  {
-    name: 'Ruta del Barroco Andino',
-    note: 'Iglesia de San Pedro de Andahuaylillas ("Capilla Sixtina de América"). Tarifa nacional.',
-    price: 'S/ 10'
-  },
-  {
     name: 'Qorikancha (Templo del Sol)',
-    note: 'No está incluido en el BTC. Se paga directo en boletería.',
-    price: '~S/ 15'
+    note: 'No entra en BTC. Entrada por Plazoleta Santo Domingo. SOLO EFECTIVO en soles con DNI.',
+    price: 'S/ 15–20'
   },
   {
-    name: 'MAP – Museo de Arte Precolombino',
-    note: 'Tarifa peruanos con DNI. ¡Abierto todos los días hasta las 22:00!',
-    price: 'S/ 10'
-  },
-  {
-    name: 'Museo Inka (UNSAAC)',
-    note: 'Tarifa nacional con DNI. Importante: SOLO EFECTIVO.',
-    price: 'S/ 10'
+    name: 'Jardín Botánico de Pisac',
+    note: 'A 2 cuadras de la Plaza de Pisac · 09:00–17:00 · Solo efectivo.',
+    price: 'S/ 6–10'
   },
   {
     name: 'Museo Inkariy (Valle Sagrado)',
-    note: 'Tarifa adultos mayores nacionales (60+) presentando DNI original.',
-    price: 'S/ 15'
+    note: 'Tarifa nacional 18–64 años con DNI (confirmar monto vigente al 984 666 698). 65+: S/ 13–16; guiado opcional S/ 32.',
+    price: 'S/ 27–37.50'
   }
 ];
 
 export const PRE_BOOKING_CHECKLIST = [
   {
+    id: 'res-las-manos',
+    linkedPlace: 'las-manos',
+    title: 'Las Manos (Mar 19 · 13:15)',
+    sub: 'Reservar almuerzo del Día 1 según horario del traslado privado',
+    phone: '+51932929474',
+    whatsapp: '51932929474'
+  },
+  {
     id: 'res-wayocari',
     linkedPlace: 'wayocari',
     title: 'Wayocari – Viñedos del Inca (Mié 20 · 11:00)',
-    sub: 'Reservar mínimo 2 días antes · S/ 80 tour+cata | S/ 200 con botella 750 ml',
-    phone: '+51981444879',
-    whatsapp: '51981444879'
+    sub: 'Reserva obligatoria (sin walk-ins) · Consultar tarifa Tour + Botella',
+    phone: '+51973171143',
+    whatsapp: '51973171143'
   },
   {
-    id: 'res-huayoccari',
-    linkedPlace: 'hacienda-huayoccari',
-    title: 'Hacienda Huayoccari (Mié 20 · 13:30)',
-    sub: 'Almuerzo + colección de arte · Solo con reserva previa',
-    phone: '+51984690703',
-    whatsapp: '51984690703'
-  },
-  {
-    id: 'res-valle-rest',
-    title: 'Restaurantes Valle: El Huacatay y Las Manos',
-    sub: 'Mar 19 almuerzo y Mié 20 cena (chimenea en Las Manos)',
+    id: 'res-huacatay',
+    linkedPlace: 'el-huacatay',
+    title: 'El Huacatay (Mié 20 · 12:45)',
+    sub: 'Almuerzo a la carta en Urubamba (llevar Mastercard/Amex o efectivo)',
     phone: '+5184201790'
   },
   {
-    id: 'res-wayra',
-    linkedPlace: 'wayra-sol-luna',
-    title: 'Wayra – Hotel Sol y Luna (Jue 21 almuerzo)',
-    sub: 'Confirmar días y horario de exhibición de caballos de paso peruanos',
-    phone: '+5184608930'
+    id: 'res-kampu',
+    linkedPlace: 'kampu',
+    title: 'Kampu (opcional almuerzo fusión · 13:00)',
+    sub: 'Solo si eligen opción B el miércoles',
+    phone: '+51974955977',
+    whatsapp: '51974955977'
   },
   {
-    id: 'res-cusco-rest',
-    title: 'Cenas Cusco: Mauka, Cicciolina y/o Oculto',
-    sub: 'Vie 22 y Sáb 23 · Reservar con anticipación para conseguir buen horario',
-    whatsapp: '51994059709',
-    phone: '+51920827998'
+    id: 'res-esencia',
+    linkedPlace: 'esencia-bistro',
+    title: 'Esencia - Café Bistró (Mié 20 · 19:30)',
+    sub: 'Cena bistró en Jr. Grau 654 (~S/ 80 p/p, cierra 21:00)',
+    phone: '+51945946596',
+    whatsapp: '51945946596'
   },
   {
-    id: 'res-valle-sur',
-    title: 'Transporte privado Valle Sur (Sáb 23 · 08:00)',
-    sub: 'Excursión 5–6 h: Tipón (antes de 10 a.m.), Pikillacta, Andahuaylillas + retorno'
+    id: 'res-chichubamba',
+    linkedPlace: 'chichubamba',
+    title: 'Talleres Chichubamba (Vie 22 · 10:15, si eligen A)',
+    sub: 'Confirmar taller privado de chocolate o cerámica y tarifa',
+    phone: '+51984625555',
+    whatsapp: '51984625555'
+  },
+  {
+    id: 'res-hawa',
+    linkedPlace: 'hawa-tambo',
+    title: 'Hawa – Tambo del Inka (Vie 22 · 12:30)',
+    sub: 'Confirmar mesa para no huéspedes en el anexo 6550',
+    phone: '+5184581777'
+  },
+  {
+    id: 'res-destileria',
+    linkedPlace: 'destileria-andina',
+    title: 'Destilería Andina (Vie 22 · 12:30 / 15:00)',
+    sub: 'Confirmar horario diurno/tarde en enero y tarifa de catas en Pachar',
+    phone: '+51922711557',
+    whatsapp: '51922711557'
+  },
+  {
+    id: 'res-chicha',
+    linkedPlace: 'chicha',
+    title: 'Chicha por Gastón Acurio (Sáb 23 · 12:45)',
+    sub: 'Almuerzo en Plaza Regocijo 261 (2do piso por escaleras)',
+    phone: '+5184240520'
+  },
+  {
+    id: 'res-morena',
+    linkedPlace: 'morena',
+    title: 'Morena Peruvian Kitchen (Sáb 23 · 19:30)',
+    sub: 'Reservar con ~2 semanas de anticipación y pedir mesa junto al ventanal',
+    phone: '+51993652202',
+    whatsapp: '51993652202'
+  },
+  {
+    id: 'res-garibaldi',
+    linkedPlace: 'garibaldi',
+    title: 'Garibaldi Cocktail Bar (Sáb 23 · 21:45)',
+    sub: 'Reserva obligatoria · Calle Maruri 320, interior 102 (a 3 min del hotel)',
+    phone: '+51932449225',
+    whatsapp: '51932449225'
+  },
+  {
+    id: 'res-hotel-cusco',
+    linkedPlace: 'hotel-cusco',
+    title: 'Casa Andina Premium Cusco (Sáb 23)',
+    sub: 'Pedir habitación en 1er piso (sin ascensor) · Confirmar sede Plazoleta Limacpampa Chico 473',
+    phone: '+5184232610'
   },
   {
     id: 'res-validar-traslados',
-    title: 'Validar cotización de traslados con proveedor',
-    sub: 'Confirmar si S/ 250 p/p auto / S/ 340 p/p van es tarifa total privada puerta a puerta'
+    title: 'Reconfirmar horarios de recojo con el chofer privado',
+    sub: 'Solo opera Días 1 (08:00 · LA 2292), 5 (10:30 Valle → Limacpampa 473) y 6 (11:50 → LA 2357). Días 2–4: taxis en recepción.'
   }
 ];
 
@@ -1320,7 +1559,7 @@ export const PACKING_DEFAULTS = [
   {
     id: 'pack-shoes',
     title: 'Zapatillas con buena suela antideslizante',
-    sub: 'Esencial para adoquines mojados en Cusco y senderos de Arín o Yucay'
+    sub: 'Esencial para adoquines mojados en Cusco, calles de Yucay y escalones de Ñaupa Iglesia'
   },
   {
     id: 'pack-rain',
@@ -1340,35 +1579,35 @@ export const PACKING_DEFAULTS = [
   {
     id: 'pack-dni',
     title: 'DNI físico original siempre encima',
-    sub: 'Indispensable para tarifas nacionales y tarifa 60+ (Inkariy, MAP, BTC)'
+    sub: 'Indispensable para tarifas nacionales en museos (Qorikancha e Inkariy)'
   },
   {
     id: 'pack-cash',
     title: 'Efectivo en soles en billetes chicos (S/ 10, S/ 20)',
-    sub: 'Para Mercado de Pisac, San Pedro, Museo Inka (solo efectivo), Oropesa y Saylla'
+    sub: 'Para Qorikancha y Jardín Botánico de Pisac (solo efectivo), Mercado de Pisac, Urubamba y San Pedro'
   }
 ];
 
 export const DEFAULT_DAY_CHOICES = {
-  'd1-m2': 'A',
-  'd2-m1': 'A',
+  'd2-m2': 'A',
   'd2-m4': 'A',
   'd2-m5': 'A',
-  'd3-m1': 'A',
-  'd3-m2': 'A',
+  'd3-m3': 'A',
+  'd3-m6': 'A',
   'd4-m2': 'A',
+  'd4-m3': 'A',
   'd4-m4': 'A',
-  'd4-m5': 'A',
   'd4-m6': 'A',
-  'd5-m2': 'A',
-  'd5-m4': 'A',
   'd5-m5': 'A',
-  'd6-m2': 'A'
+  'd5-m7': 'A',
+  'd5-m8': 'A',
+  'd6-m3': 'A'
 };
 
 export function getDayPlaceIds(day, dayChoices) {
   const ids = [];
   day.moments.forEach((m) => {
+    if (m.isMilestone) return;
     if (m.options) {
       const key = dayChoices[m.id] || m.options[0].key;
       const opt = m.options.find((o) => o.key === key) || m.options[0];

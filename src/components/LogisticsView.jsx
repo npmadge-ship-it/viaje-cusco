@@ -149,15 +149,15 @@ export default function LogisticsView({
                   >
                     Vuelos (código / hora)
                   </label>
-                  <input
+                  <textarea
                     id="code-flights"
                     name="flights"
-                    type="text"
+                    rows={2}
                     autoComplete="off"
                     value={tripCodes?.flights || ''}
                     onChange={(e) => onChangeTripCode('flights', e.target.value)}
-                    placeholder="Ej. LA 2015 · PNR ABC123 · 06:15"
-                    className="w-full min-h-[46px] rounded-xl border border-[#E4DDD2] bg-white px-3.5 text-[0.92rem] text-[#171A18] placeholder:text-[#595F5B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
+                    placeholder="Ida: LA 2292 (19 Ene · 08:00) · Vuelta: LA 2357 (24 Ene · 14:20)"
+                    className="w-full rounded-xl border border-[#E4DDD2] bg-white px-3.5 py-2.5 text-[0.92rem] leading-snug text-[#171A18] placeholder:text-[#595F5B] resize-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
                   />
                 </div>
 
@@ -294,9 +294,11 @@ export default function LogisticsView({
             <div className="flex items-start gap-2.5 rounded-2xl bg-[#FCECE7] border border-[#EFC7B8] px-4 py-3 text-[0.85rem] font-medium text-[#7D2E14]">
               <AlertCircle className="h-4.5 w-4.5 shrink-0 mt-0.5" aria-hidden="true" />
               <span>
-                <strong>Casa Andina Cusco:</strong> Casona colonial sin ascensor,{' '}
-                <strong>solo tarjeta (no acepta efectivo)</strong> y check-out 10:00 a.m. En el
-                Valle, consultar late check-out.
+                <strong>Casa Andina Cusco:</strong> sin ascensor (pedir 1er piso),{' '}
+                <strong>solo tarjeta (no acepta efectivo)</strong>, check-out 10:00 a.m. y dar
+                siempre la dirección &ldquo;Plazoleta Limacpampa Chico 473&rdquo; (no confundir con
+                el nuevo Casa Andina El Mercado en Siete Cuartones). En el Valle, consultar late
+                check-out.
               </span>
             </div>
           </div>
@@ -339,9 +341,9 @@ export default function LogisticsView({
             <div className="flex items-start gap-2.5 rounded-2xl bg-[#FBF3DC] border border-[#EBD69A] px-4 py-3 text-[0.85rem] font-medium text-[#5C4307]">
               <AlertCircle className="h-4.5 w-4.5 shrink-0 mt-0.5" aria-hidden="true" />
               <span>
-                <strong>Validar con proveedor:</strong> Confirmar si la cotización (
-                <strong>S/ 250 p/p auto</strong> / <strong>S/ 340 p/p van</strong>) es tarifa
-                total privada puerta a puerta.
+                <strong>Transporte por día:</strong> El <strong>chofer privado solo opera los Días 1 (Mar 19), 5 (Sáb 23) y 6 (Dom 24)</strong> — confirmar horarios exactos un día antes. Los{' '}
+                <strong>Días 2, 3 y 4 en el Valle Sagrado</strong> no hay chofer privado: coordinar{' '}
+                <strong>taxis seguros en recepción de Casa Andina Valle</strong>.
               </span>
             </div>
           </div>
@@ -354,10 +356,11 @@ export default function LogisticsView({
 
             <div className="rounded-2xl bg-[#E9F1EC] border border-[#C6DEC9] px-4 py-3.5 text-[0.85rem] text-[#21422C]">
               <strong className="block font-serif-editorial text-[1.12rem] mb-0.5">
-                No necesitan Boleto Turístico (BTC) del Valle Sagrado
+                No necesitan Boleto Turístico (BTC) en todo el viaje
               </strong>
-              Ninguna visita del Valle requiere BTC. Solo compren el BTC Circuito II (S/ 40) el
-              sábado si realizan el Valle Sur. Lleven siempre el DNI físico original.
+              Ninguna parada requiere BTC. Llevar siempre el DNI físico original y efectivo en soles
+              para Qorikancha (S/ 15–20, solo efectivo), Jardín Botánico de Pisac (S/ 6–10, solo
+              efectivo) y Museo Inkariy (tarifa nacional 18–64 años: S/ 27–37.50 · 65+: S/ 13–16).
             </div>
 
             <div className="rounded-[20px] bg-white border border-[#E8E1D5] divide-y divide-[#F1ECE3] overflow-hidden">

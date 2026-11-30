@@ -9,7 +9,7 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
   const [zone, setZone] = useState('Todas');
   const [category, setCategory] = useState('Todos');
 
-  const zones = ['Todas', 'Valle Sagrado', 'Cusco Ciudad', 'Valle Sur'];
+  const zones = ['Todas', 'Valle Sagrado', 'Cusco Ciudad'];
   const categories =
     subTab === 'eat'
       ? ['Todos', 'Restaurantes', 'Cafés', 'Bares & Vino', 'Requiere reserva', 'Bajo techo']
@@ -48,7 +48,7 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
     <div className="space-y-4">
       <div>
         <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-[#2E4F3A]">
-          Selección Curada
+          Lugares Seleccionados
         </p>
         <h2 className="font-serif-editorial text-[1.6rem] font-bold leading-tight text-[#171A18]">
           {subTab === 'eat' ? 'Comer & Beber' : 'Explorar'}

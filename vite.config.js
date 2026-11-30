@@ -13,10 +13,10 @@ export default defineConfig({
       includeManifestIcons: false,
       includeAssets: [],
       manifest: {
-        name: 'Valle Sagrado & Cusco — Cuaderno de Viaje',
+        name: 'Valle Sagrado & Cusco · Cuaderno de Viaje',
         short_name: 'Cusco & Valle',
         description:
-          'Guía de viaje moderna y offline para Valle Sagrado y Cusco (19–24 Ene): itinerario visual, mapa interactivo, gastronomía, Plan B Lluvia y billetera.',
+          'Guía offline para Valle Sagrado y Cusco (19–24 Ene): itinerario, mapa sin conexión, gastronomía y logística.',
         lang: 'es-PE',
         theme_color: '#FAF7F2',
         background_color: '#FAF7F2',

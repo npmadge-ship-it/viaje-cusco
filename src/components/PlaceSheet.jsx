@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { m, useDragControls, useReducedMotion } from 'motion/react';
 import {
   X,
   MapPin,
@@ -25,6 +26,9 @@ export default function PlaceSheet({
   onToggleReserved,
   onLocateOnMap
 }) {
+  const dragControls = useDragControls();
+  const prefersReducedMotion = useReducedMotion();
+
   useEffect(() => {
     if (!place) return;
     const prevOverflow = document.body.style.overflow;
@@ -47,23 +51,54 @@ export default function PlaceSheet({
   const hasSecondaryActions = Boolean(place.whatsapp || place.phone);
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[#171A18]/50 backdrop-blur-[4px] animate-fade-in"
+    <m.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: prefersReducedMotion ? 0.01 : 0.18 }}
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#171A18]/50 backdrop-blur-[4px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="sheet-title"
       onClick={onClose}
     >
-      <div
+      <m.div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[600px] max-h-[91vh] flex flex-col rounded-t-[32px] bg-[#FAF7F2] shadow-[0_-16px_48px_rgba(23,26,24,0.28)] animate-sheet-up overflow-hidden"
+        initial={prefersReducedMotion ? { opacity: 0 } : { y: '100%' }}
+        animate={prefersReducedMotion ? { opacity: 1 } : { y: 0 }}
+        exit={prefersReducedMotion ? { opacity: 0 } : { y: '100%' }}
+        transition={
+          prefersReducedMotion
+            ? { duration: 0.01 }
+            : { type: 'spring', damping: 32, stiffness: 360, mass: 0.9 }
+        }
+        drag={prefersReducedMotion ? false : 'y'}
+        dragControls={dragControls}
+        dragListener={false}
+        dragConstraints={{ top: 0 }}
+        dragSnapToOrigin
+        dragElastic={{ top: 0.05, bottom: 0.25 }}
+        onDragEnd={(_, info) => {
+          if (info.offset.y > 90 || info.velocity.y > 400) {
+            onClose();
+          }
+        }}
+        className="w-full max-w-[600px] max-h-[91vh] flex flex-col rounded-t-[32px] bg-[#FAF7F2] shadow-[0_-16px_48px_rgba(23,26,24,0.28)] overflow-hidden"
       >
-        {/* Generous Top Bar with Unobstructed 44x44 Close Button */}
-        <div className="relative z-20 flex items-center justify-center min-h-[56px] px-5 shrink-0 bg-[#FAF7F2] border-b border-[#EFE8DC]/70">
-          <div className="h-1 w-11 rounded-full bg-[#CFC6B8]" aria-hidden="true" />
+        {/* Top Swipe Handle Bar (drag only here so inner iOS scroll stays untouched) */}
+        <div
+          onPointerDown={(e) => {
+            if (!prefersReducedMotion && !e.target.closest('button')) {
+              dragControls.start(e);
+            }
+          }}
+          className="relative z-20 flex items-center justify-center min-h-[56px] px-5 shrink-0 bg-[#FAF7F2] border-b border-[#EFE8DC]/70 touch-none select-none cursor-grab active:cursor-grabbing"
+        >
+          <div className="h-1.5 w-12 rounded-full bg-[#CFC6B8]" aria-hidden="true" />
           <button
             type="button"
             onClick={onClose}
+            onPointerDown={(e) => e.stopPropagation()}
             aria-label="Cerrar panel"
             className="absolute right-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-[#EFE9DF] text-[#171A18] hover:bg-[#E5DDD0] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
           >
@@ -131,7 +166,7 @@ export default function PlaceSheet({
             {place.description}
           </p>
 
-          {/* Rain Sanctuary Note (preserved from rainNote) */}
+          {/* Rain Sanctuary Note */}
           {place.rainNote && (
             <div
               className={`mt-4 flex items-start gap-2.5 rounded-2xl px-4 py-3 text-sm font-medium ${
@@ -281,7 +316,7 @@ export default function PlaceSheet({
             )}
           </div>
         </div>
-      </div>
-    </div>
+      </m.div>
+    </m.div>
   );
 }
