@@ -18,14 +18,14 @@ export const PLACES = {
     coords: [-13.2923, -72.1788],
     photo: './photos/hotel-valle.jpg',
     address: '5to Paradero Yanahuara, Urubamba, Cusco',
-    hours: 'Check-in 12:00 · Check-out 10:00 a.m.',
+    hours: 'Check-in 12:00 · Check-out 10:00',
     price: 'Confirmado · Consultar late check-out',
     phone: '+51984765501',
     phoneDisplay: '984 765 501',
     mapsQuery: 'Casa Andina Premium Valle Sagrado Hotel & Villas Yanahuara Urubamba',
     description:
       'Hotel en Yanahuara con jardines amplios, alpacas residentes, fogatas de tarde, spa y restaurante Alma. No tiene piscina; las villas alejadas del lobby requieren caminar al aire libre con frío o lluvia.',
-    alert: 'Check-out estándar a las 10:00 a.m. Consultar disponibilidad de late check-out al llegar el martes.',
+    alert: 'Check-out estándar a las 10:00. Consultar disponibilidad de late check-out al llegar el martes.',
     rainNote:
       'Spa en el recinto, sala con chimenea y cena en Alma Bar Restaurante sin salir del hotel.'
   },
@@ -41,7 +41,7 @@ export const PLACES = {
     coords: [-13.5204, -71.9746],
     photo: './photos/hotel-cusco.jpg',
     address: 'Plazoleta Limacpampa Chico 473, Cusco',
-    hours: 'Check-in 12:00 · Check-out 10:00 a.m. · Desayuno Sáb–Dom 05:00–11:00 · Custodia de maletas',
+    hours: 'Check-in 12:00 · Check-out 10:00 · Desayuno Sáb–Dom 05:00–11:00 · Custodia de maletas',
     price: 'Confirmado · Solo tarjeta (no acepta efectivo)',
     phone: '+5184232610',
     phoneDisplay: '(084) 232-610',
@@ -566,6 +566,7 @@ export const PLACES = {
     address: 'Sector Huincho Km 70.70 (altura Vivero Huincho), Urubamba',
     hours: 'Mar–Sáb 12:30 – 20:30 · Dom 12:30 – 17:30 · Lun cerrado',
     price: 'Ticket promedio ~S/ 80 p/p (Mesa 24/7) · Acepta tarjeta · Reservar vía Mesa 24/7 o sukhaurubamba.com',
+    website: 'https://sukhaurubamba.com/',
     mapsQuery: 'Sukha Urubamba Restaurante Sector Huincho Km 70.70 Urubamba',
     description:
       'Restaurante de cocina fusión peruano-japonesa, makis y ceviches de trucha fresca en ambiente sereno a ~8 min en taxi desde Yanahuara. Calificado 5.0 en Mesa 24/7.',
@@ -1199,7 +1200,7 @@ export const PLACES = {
     requiresReservation: false,
     coords: [-13.4579, -71.8834],
     photo: './photos/alpacas.jpg',
-    address: 'Km 23 Carretera Cusco–Pisac',
+    address: 'Km 23 Carretera Cusco–Písac',
     hours: 'Lun–Dom 08:00 – 17:00',
     price: 'Ingreso gratis (propina voluntaria) · Tienda de precios fijos altos (bufandas S/ 220–500+)',
     phone: '+51994114094',
@@ -1220,16 +1221,16 @@ export const PLACES = {
     requiresReservation: false,
     coords: [-13.4282, -71.8565],
     photo: './photos/cover-day1.jpg',
-    address: 'Carretera Cusco–Pisac, Taray',
+    address: 'Carretera Cusco–Písac, Taray',
     hours: 'Acceso libre 24 h',
     price: 'Gratis · Parada de 10–15 min desde el auto (omitir si hay neblina o lluvia fuerte)',
     mapsQuery: 'Mirador de Taray Valle Sagrado Cusco',
     description:
-      'Mirador en carretera con vista despejada de las chacras de maíz, el río Vilcanota y los cerros del valle. Parada breve antes de bajar al pueblo de Pisac.'
+      'Mirador en carretera con vista despejada de las chacras de maíz, el río Vilcanota y los cerros del valle. Parada breve antes de bajar al pueblo de Písac.'
   },
   'mercado-pisac': {
     id: 'mercado-pisac',
-    name: 'Mercado Artesanal de Pisac',
+    name: 'Mercado Artesanal de Písac',
     subtitle: 'Mercado artesanal de textiles y cerámica en el pueblo',
     zone: 'Valle Sagrado',
     section: 'explore',
@@ -1238,19 +1239,19 @@ export const PLACES = {
     requiresReservation: false,
     coords: [-13.4227, -71.8467],
     photo: './photos/market.jpg',
-    address: 'Plaza Constitución y Calle Espinar, Pisac',
-    hours: 'Lun–Dom 09:00 – 17:00 (se llena desde 11:00 a.m.)',
+    address: 'Plaza Constitución y Calle Espinar, Písac',
+    hours: 'Lun–Dom 09:00 – 17:00 (se llena desde 11:00)',
     price: 'Ingreso gratis · Baños públicos de pago (llevar monedas y efectivo)',
     mapsQuery: 'Mercado Artesanal de Pisac Calle Espinar Cusco',
     description:
-      'Mercado artesanal de textiles, cerámica y joyería en la Plaza Constitución y Calle Espinar del pueblo de Pisac.',
+      'Mercado artesanal de textiles, cerámica y joyería en la Plaza Constitución y Calle Espinar del pueblo de Písac.',
     alert:
       'Alto riesgo de acrílico vendido como alpaca y sobreprecios iniciales (regatear 20–30%). Para alpaca certificada usar CTTC, KUNA o Sol Alpaca.'
   },
   'jardin-pisac': {
     id: 'jardin-pisac',
     name: 'Jardín Botánico Felipe Marín Moreno',
-    subtitle: 'Jardín histórico de flora andina y orquídeas en el centro de Pisac',
+    subtitle: 'Jardín histórico de flora andina y orquídeas en el centro de Písac',
     zone: 'Valle Sagrado',
     section: 'explore',
     category: 'Cultura & Talleres',
@@ -1258,7 +1259,7 @@ export const PLACES = {
     requiresReservation: false,
     coords: [-13.4227, -71.8473],
     photo: './photos/cover-day4.jpg',
-    address: 'Calle Pardo s/n (a 2 cuadras de la Plaza de Pisac)',
+    address: 'Calle Pardo s/n (a 2 cuadras de la Plaza de Písac)',
     hours: 'Lun–Dom 09:00 – 17:00',
     price: 'S/ 6–10 efectivo en puerta',
     mapsQuery: 'Jardin Botanico Felipe Marin Moreno Pisac',
@@ -1494,7 +1495,7 @@ export const ITINERARY = [
     coverPhoto: './photos/cover-day1.jpg',
     title: 'Llegada y Aclimatación en el Valle',
     summary:
-      'Noche 1/4 en el Valle Sagrado (2,870 m): ruta con chofer privado por Awana Kancha, Taray, Pisac y Jardín Botánico, almuerzo en Las Manos y descanso en Yanahuara.',
+      'Noche 1/4 en el Valle Sagrado (2,870 m): ruta con chofer privado por Awana Kancha, Taray, Písac y Jardín Botánico, almuerzo en Las Manos y descanso en Yanahuara.',
     stepsGoal: 'Valle Sagrado · Noche 1/4 · Chofer privado',
     moments: [
       {
@@ -1508,14 +1509,14 @@ export const ITINERARY = [
       {
         id: 'd1-m2',
         time: '09:30 – 12:30',
-        label: 'Ruta de Bajada: Awana Kancha, Taray y Pisac',
-        note: '09:30 Awana Kancha · 10:30 Mirador Taray (omitir si hay neblina) · 11:15 Mercado de Pisac + pausa tranquila en el Jardín Botánico a 2 cuadras (S/ 6–10 efectivo).',
+        label: 'Ruta de Bajada: Awana Kancha, Taray y Písac',
+        note: '09:30 Awana Kancha · 10:30 Mirador Taray (omitir si hay neblina) · 11:15 Mercado de Písac + pausa tranquila en el Jardín Botánico a 2 cuadras (S/ 6–10 efectivo).',
         places: ['awana-kancha', 'mirador-taray', 'mercado-pisac', 'jardin-pisac']
       },
       {
         id: 'd1-m3',
         time: '12:30 – 13:15',
-        label: 'Traslado Pisac → Urubamba',
+        label: 'Traslado Písac → Urubamba',
         note: '45 min en el auto privado rumbo a Urubamba.',
         isMilestone: true,
         icon: 'car'
@@ -1894,7 +1895,7 @@ export const TRANSFERS = [
     date: 'Mar 19 Ene · 08:00',
     from: 'Aeropuerto Cusco (Vuelo LA 2292)',
     to: 'Casa Andina Valle (Yanahuara)',
-    stops: '09:30 Awana Kancha · 10:30 Mirador Taray · 11:15 Mercado y Jardín Botánico de Pisac · 13:15 Almuerzo Las Manos',
+    stops: '09:30 Awana Kancha · 10:30 Mirador Taray · 11:15 Mercado y Jardín Botánico de Písac · 13:15 Almuerzo Las Manos',
     tip: 'Chofer privado confirmado (opera solo Días 1, 5 y 6). Reservar mesa en Las Manos para las 13:15.'
   },
   {
@@ -1924,8 +1925,8 @@ export const TICKET_GUIDE = [
     price: 'S/ 15–20'
   },
   {
-    name: 'Jardín Botánico de Pisac',
-    note: 'A 2 cuadras de la Plaza de Pisac · 09:00–17:00 · Solo efectivo.',
+    name: 'Jardín Botánico de Písac',
+    note: 'A 2 cuadras de la Plaza de Písac · 09:00–17:00 · Solo efectivo.',
     price: 'S/ 6–10'
   },
   {
@@ -2103,7 +2104,7 @@ export const PACKING_DEFAULTS = [
   {
     id: 'pack-cash',
     title: 'Efectivo en soles en billetes chicos (S/ 10, S/ 20)',
-    sub: 'Para Qorikancha y Jardín Botánico de Pisac (solo efectivo), Mercado de Pisac, Urubamba y San Pedro'
+    sub: 'Para Qorikancha y Jardín Botánico de Písac (solo efectivo), Mercado de Písac, Urubamba y San Pedro'
   }
 ];
 

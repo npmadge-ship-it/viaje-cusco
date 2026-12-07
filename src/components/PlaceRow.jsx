@@ -53,7 +53,7 @@ export default function PlaceRow({
           )}
         </div>
 
-        {/* Copy: Metadata + Up to 2-line Name + 1-line Subtitle */}
+        {/* Copy: Metadata + Up to 2-line Name + Subtitle */}
         <div className="min-w-0 flex-1">
           {(time ||
             showZone ||
@@ -62,7 +62,7 @@ export default function PlaceRow({
             place.requiresReservation) && (
             <div className="mb-1 flex items-center gap-1.5 flex-wrap">
               {time && (
-                <span className="text-[0.6875rem] font-bold tracking-[0.06em] text-[#9E472A] tabular-nums">
+                <span className="text-[0.875rem] font-bold tracking-[0.04em] text-[#9E472A] tabular-nums">
                   {time}
                 </span>
               )}
@@ -71,13 +71,13 @@ export default function PlaceRow({
                   place.rating !== undefined ||
                   place.distanceTag ||
                   place.requiresReservation) && (
-                  <span className="text-[0.625rem] text-[#595F5B]" aria-hidden="true">
+                  <span className="text-[0.75rem] text-[#595F5B]" aria-hidden="true">
                     ·
                   </span>
                 )}
               {showZone && (
                 <span
-                  className={`rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold tracking-wide ${zonePillStyle(
+                  className={`rounded-full px-2 py-0.5 text-[0.75rem] font-semibold tracking-wide ${zonePillStyle(
                     place.zone
                   )}`}
                 >
@@ -86,7 +86,7 @@ export default function PlaceRow({
               )}
               {place.rating != null && (
                 <span
-                  className="inline-flex items-center gap-0.5 rounded-full bg-[#FBF3DC] border border-[#E7D294] px-2 py-0.5 text-[0.6875rem] font-bold text-[#5C4307] tabular-nums"
+                  className="inline-flex items-center gap-0.5 rounded-full bg-[#FBF3DC] border border-[#B5892E] px-2 py-0.5 text-[0.875rem] font-bold text-[#5C4307] tabular-nums leading-tight"
                   aria-label={`Puntaje ${place.rating.toFixed(1)} estrellas${
                     place.reviewCount ? `, ${place.reviewCount} reseñas` : ''
                   }`}
@@ -96,16 +96,16 @@ export default function PlaceRow({
                 </span>
               )}
               {place.rating === null && (
-                <span className="rounded-full bg-[#F3EDE3] border border-[#DFD7CA] px-2 py-0.5 text-[0.6875rem] font-semibold text-[#454B47]">
+                <span className="rounded-full bg-[#F3EDE3] border border-[#8A8377] px-2 py-0.5 text-[0.8125rem] font-semibold text-[#454B47] leading-tight">
                   Sin puntaje propio
                 </span>
               )}
               {place.distanceTag && (
                 <span
-                  className={`rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold leading-tight ${
+                  className={`rounded-full px-2 py-0.5 text-[0.8125rem] font-semibold leading-tight ${
                     place.distanceTag.startsWith('Solo ruta')
-                      ? 'bg-[#FCECE7] text-[#7D2E14] border border-[#EFC7B8]'
-                      : 'bg-[#E9F1EC] text-[#21422C] border border-[#C6DEC9]'
+                      ? 'bg-[#FCECE7] text-[#7D2E14] border border-[#B05B3E]'
+                      : 'bg-[#E9F1EC] text-[#21422C] border border-[#5D856B]'
                   }`}
                 >
                   {place.distanceTag}
@@ -113,7 +113,7 @@ export default function PlaceRow({
               )}
               {place.requiresReservation && (
                 <span
-                  className={`inline-flex items-center gap-1 text-[0.7rem] font-semibold ${
+                  className={`inline-flex items-center gap-1 text-[0.875rem] font-semibold leading-tight ${
                     isReserved ? 'text-[#2E4F3A]' : 'text-[#73510A]'
                   }`}
                 >
@@ -137,7 +137,9 @@ export default function PlaceRow({
             {place.name}
           </HeadingTag>
 
-          <p className="truncate text-[0.85rem] text-[#525854] leading-snug mt-0.5">{oneLine}</p>
+          <p className="line-clamp-2 text-[0.875rem] text-[#525854] leading-snug mt-0.5">
+            {oneLine}
+          </p>
         </div>
       </button>
 
@@ -151,10 +153,10 @@ export default function PlaceRow({
           className="flex h-11 w-11 items-center justify-center rounded-full transition-transform active:scale-90 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E4F3A]"
         >
           <span
-            className={`flex h-7 w-7 items-center justify-center rounded-full border-[1.75px] transition-colors ${
+            className={`flex h-7 w-7 items-center justify-center rounded-full border-2 transition-colors ${
               isVisited
                 ? 'border-[#2E4F3A] bg-[#2E4F3A] text-white shadow-sm'
-                : 'border-[#C9C0B2] bg-[#FAF7F2] text-transparent hover:border-[#9E472A]'
+                : 'border-[#8A8377] bg-[#FAF7F2] text-transparent hover:border-[#9E472A]'
             }`}
           >
             <Check className="h-3.5 w-3.5 stroke-[3]" aria-hidden="true" />

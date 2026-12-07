@@ -20,6 +20,7 @@ export default function ItineraryView({
   visited,
   reserved,
   dayNotes,
+  storageError = false,
   onChangeDayNote,
   onOpenPlace,
   onToggleVisited,
@@ -56,11 +57,11 @@ export default function ItineraryView({
               className={`flex-none min-w-[68px] min-h-[76px] rounded-[18px] px-3 py-2.5 text-center transition-colors duration-200 cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A] ${
                 active
                   ? 'bg-[#171A18] border-[#171A18] text-[#FAF7F2] shadow-[0_8px_20px_rgba(23,26,24,0.2)]'
-                  : 'bg-white border-[#EAE3D7] text-[#171A18] hover:border-[#CFC5B6]'
+                  : 'bg-white border-[#8A8377] text-[#171A18] hover:border-[#9E472A]'
               }`}
             >
               <span
-                className={`block text-[0.6875rem] font-bold uppercase tracking-[0.14em] ${
+                className={`block text-[0.75rem] font-bold uppercase tracking-[0.12em] ${
                   active ? 'text-[#E8CB80]' : 'text-[#525854]'
                 }`}
               >
@@ -70,8 +71,8 @@ export default function ItineraryView({
                 {d.dayNum}
               </span>
               <span
-                className={`block text-[0.6875rem] font-semibold mt-1 ${
-                  active ? 'text-[#FAF7F2]/85' : 'text-[#2E4F3A]'
+                className={`block text-[0.75rem] font-semibold mt-1 ${
+                  active ? 'text-[#FAF7F2]/90' : 'text-[#2E4F3A]'
                 }`}
               >
                 {d.zone === 'Valle Sagrado' ? 'Valle' : 'Cusco'}
@@ -105,7 +106,7 @@ export default function ItineraryView({
 
             {/* Top Editorial Masthead Row */}
             <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FAF7F2]/94 backdrop-blur-md px-3 py-1.5 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-[#171A18] shadow-sm">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FAF7F2]/94 backdrop-blur-md px-3 py-1.5 text-[0.75rem] font-bold uppercase tracking-[0.1em] text-[#171A18] shadow-sm">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#9E472A]" aria-hidden="true" />
                 {day.zone}
               </span>
@@ -113,7 +114,7 @@ export default function ItineraryView({
               <button
                 type="button"
                 onClick={() => onOpenDayMap(day.id)}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#FAF7F2]/95 hover:bg-white backdrop-blur-md px-3.5 text-xs font-bold text-[#171A18] shadow-sm active:scale-95 transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#FAF7F2]/95 hover:bg-white backdrop-blur-md px-3.5 text-[0.875rem] font-bold text-[#171A18] shadow-sm active:scale-95 transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
               >
                 <Map className="h-4 w-4 text-[#2E4F3A]" aria-hidden="true" />
                 Mapa del día
@@ -122,7 +123,7 @@ export default function ItineraryView({
 
             {/* Bottom Editorial Display Typography */}
             <div className="absolute bottom-4 left-4 right-4 text-[#FAF7F2]">
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-[#F0D68A] mb-1.5">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[0.75rem] font-bold uppercase tracking-[0.12em] text-[#F0D68A] mb-1.5">
                 <span className="whitespace-nowrap">
                   Día {dayIndex} · {day.weekday} {day.dayNum} {day.month}
                 </span>
@@ -136,7 +137,7 @@ export default function ItineraryView({
               <h2 className="font-serif-editorial text-[1.85rem] sm:text-[2.1rem] font-semibold leading-[1.08] tracking-[-0.015em] text-white">
                 {day.title}
               </h2>
-              <p className="mt-1.5 text-[0.85rem] text-white/90 line-clamp-2 leading-snug max-w-[46ch]">
+              <p className="mt-1.5 text-[0.875rem] text-white/95 line-clamp-2 leading-snug max-w-[46ch]">
                 {day.summary}
               </p>
             </div>
@@ -144,7 +145,7 @@ export default function ItineraryView({
 
           {/* Subtle Rhythm Row + "+ Notas" Pill */}
           <div className="flex items-center justify-between gap-3 pb-2 border-b border-[#E8E1D5]">
-            <div className="flex items-center gap-2 text-[0.8125rem] font-medium text-[#525854] min-w-0">
+            <div className="flex items-center gap-2 text-[0.875rem] font-medium text-[#525854] min-w-0">
               <Compass className="h-4 w-4 shrink-0 text-[#9E472A]" aria-hidden="true" />
               <span className="leading-snug">{day.stepsGoal}</span>
             </div>
@@ -153,10 +154,10 @@ export default function ItineraryView({
               type="button"
               onClick={() => setNoteOpen((v) => !v)}
               aria-expanded={noteOpen}
-              className={`inline-flex shrink-0 min-h-[44px] items-center gap-1.5 rounded-full px-4 text-[0.8rem] font-semibold transition-colors cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A] ${
+              className={`inline-flex shrink-0 min-h-[44px] items-center gap-1.5 rounded-full px-4 text-[0.875rem] font-semibold transition-colors cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A] ${
                 currentNote || noteOpen
-                  ? 'bg-[#FBF3DC] border-[#E7D294] text-[#5C4307]'
-                  : 'bg-white border-[#E4DDD2] text-[#171A18] hover:bg-[#F3EDE3]'
+                  ? 'bg-[#FBF3DC] border-[#8C6610] text-[#5C4307]'
+                  : 'bg-white border-[#8A8377] text-[#171A18] hover:bg-[#F3EDE3]'
               }`}
             >
               {currentNote ? (
@@ -184,11 +185,17 @@ export default function ItineraryView({
                 onChange={(e) => onChangeDayNote(day.id, e.target.value)}
                 placeholder="Hora de vuelo, mesa confirmada, nombre del conductor…"
                 rows={3}
-                className="w-full rounded-xl border border-[#E4DDD2] bg-[#FAF7F2] px-3.5 py-2.5 text-[0.92rem] text-[#171A18] placeholder:text-[#595F5B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
+                className="w-full rounded-xl border border-[#8A8377] bg-[#FAF7F2] px-3.5 py-2.5 text-[0.95rem] text-[#171A18] placeholder:text-[#595F5B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
               />
-              <p className="mt-1.5 text-xs font-semibold text-[#2E4F3A]">
-                ✓ Guardado automáticamente en el celular
-              </p>
+              {storageError ? (
+                <p role="alert" className="mt-1.5 text-[0.875rem] font-semibold text-[#7D2E14]">
+                  No se pudo guardar en este navegador (modo privado o sin espacio).
+                </p>
+              ) : (
+                <p className="mt-1.5 text-[0.875rem] font-semibold text-[#2E4F3A]">
+                  ✓ Guardado automáticamente en el celular
+                </p>
+              )}
             </div>
           )}
 
@@ -209,14 +216,14 @@ export default function ItineraryView({
                       <MilestoneIcon className="h-5 w-5" />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <span className="inline-block whitespace-nowrap rounded-full bg-[#F3EDE3] px-2.5 py-0.5 text-[0.7rem] font-bold tracking-[0.06em] text-[#9E472A] tabular-nums">
+                      <span className="inline-block whitespace-nowrap rounded-full bg-[#F3EDE3] px-2.5 py-0.5 text-[0.875rem] font-bold tracking-[0.04em] text-[#9E472A] tabular-nums">
                         {moment.time}
                       </span>
-                      <h3 className="mt-1.5 font-serif-editorial text-[1.12rem] font-semibold leading-snug text-[#171A18]">
+                      <h3 className="mt-1.5 font-serif-editorial text-[1.15rem] font-semibold leading-snug text-[#171A18]">
                         {moment.label}
                       </h3>
                       {moment.note && (
-                        <p className="mt-1 text-[0.85rem] text-[#525854] leading-snug">
+                        <p className="mt-1 text-[0.875rem] text-[#525854] leading-snug">
                           {moment.note}
                         </p>
                       )}
@@ -238,16 +245,16 @@ export default function ItineraryView({
               return (
                 <div key={moment.id} className="space-y-2.5">
                   <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 px-0.5">
-                    <span className="shrink-0 whitespace-nowrap rounded-full bg-[#F3EDE3] px-2.5 py-0.5 text-[0.7rem] font-bold tracking-[0.06em] text-[#9E472A] tabular-nums">
+                    <span className="shrink-0 whitespace-nowrap rounded-full bg-[#F3EDE3] px-2.5 py-0.5 text-[0.875rem] font-bold tracking-[0.04em] text-[#9E472A] tabular-nums">
                       {moment.time}
                     </span>
-                    <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-[#525854]">
+                    <h3 className="text-[0.875rem] font-bold uppercase tracking-[0.08em] text-[#525854]">
                       {moment.label}
                     </h3>
                   </div>
 
                   {moment.note && (
-                    <p className="px-0.5 text-[0.85rem] text-[#525854] leading-snug">
+                    <p className="px-0.5 text-[0.875rem] text-[#525854] leading-snug">
                       {moment.note}
                     </p>
                   )}
@@ -267,14 +274,14 @@ export default function ItineraryView({
                             type="button"
                             aria-pressed={selected}
                             onClick={() => onChooseOption(moment.id, opt.key)}
-                            className={`flex-1 min-w-0 min-h-[44px] rounded-[12px] px-2 py-1.5 text-[0.8125rem] font-semibold transition-colors cursor-pointer flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A] ${
+                            className={`flex-1 min-w-0 min-h-[44px] rounded-[12px] px-2 py-1.5 text-[0.875rem] font-semibold transition-colors cursor-pointer flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A] ${
                               selected
                                 ? 'bg-white text-[#171A18] shadow-sm'
                                 : 'text-[#525854] hover:text-[#171A18]'
                             }`}
                           >
                             <span
-                              className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[0.7rem] font-bold ${
+                              className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[0.75rem] font-bold ${
                                 selected
                                   ? 'bg-[#9E472A] text-white'
                                   : 'bg-[#DFD7CA] text-[#171A18]'

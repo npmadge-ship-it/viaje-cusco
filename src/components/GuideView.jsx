@@ -142,7 +142,11 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
       </div>
 
       {/* Clean Underlined Sub-Tabs */}
-      <div className="flex gap-6 border-b border-[#E8E2D9]">
+      <div
+        className="flex gap-6 border-b border-[#E8E2D9]"
+        role="tablist"
+        aria-label="Secciones de la guía"
+      >
         {[
           { key: 'eat', label: 'Comer & Beber' },
           { key: 'explore', label: 'Explorar' }
@@ -152,6 +156,8 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
             <button
               key={t.key}
               type="button"
+              role="tab"
+              aria-selected={active}
               onClick={() => {
                 setSubTab(t.key);
                 setCategory('Todos');
@@ -192,7 +198,7 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
               ? 'Buscar restaurante, café, bar o plato…'
               : 'Buscar caminata, museo, taller…'
           }
-          className="w-full min-h-[48px] rounded-2xl border border-[#E5DFD5] bg-white pl-10 pr-4 text-[0.92rem] text-[#171A18] placeholder:text-[#595F5B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
+          className="w-full min-h-[48px] rounded-2xl border border-[#8A8377] bg-white pl-10 pr-4 text-[0.95rem] text-[#171A18] placeholder:text-[#595F5B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
         />
       </div>
 
@@ -210,10 +216,10 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
                   setCategory('Todos');
                 }
               }}
-              className={`flex-none min-h-[44px] rounded-full px-4 text-[0.8125rem] font-semibold transition-colors cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A] ${
+              className={`flex-none min-h-[44px] rounded-full px-4 text-[0.875rem] font-semibold transition-colors cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A] ${
                 zone === z
                   ? 'bg-[#171A18] border-[#171A18] text-white'
-                  : 'bg-white border-[#E5DFD5] text-[#525854] hover:text-[#171A18]'
+                  : 'bg-white border-[#8A8377] text-[#525854] hover:text-[#171A18]'
               }`}
             >
               {z}
@@ -229,10 +235,10 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
               type="button"
               aria-pressed={category === c}
               onClick={() => setCategory(c)}
-              className={`flex-none min-h-[44px] rounded-full px-4 text-[0.8rem] font-semibold transition-colors cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A] ${
+              className={`flex-none min-h-[44px] rounded-full px-4 text-[0.875rem] font-semibold transition-colors cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A] ${
                 category === c
                   ? 'bg-[#2E4F3A] border-[#2E4F3A] text-white'
-                  : 'bg-[#F3EDE3] border-transparent text-[#525854] hover:text-[#171A18]'
+                  : 'bg-[#F3EDE3] border-[#8A8377]/70 text-[#525854] hover:text-[#171A18]'
               }`}
             >
               {c}
@@ -241,7 +247,7 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
         </div>
       </div>
 
-      <p className="text-[0.8rem] font-semibold text-[#525854] px-0.5">
+      <p className="text-[0.875rem] font-semibold text-[#525854] px-0.5">
         {mainItems.length} {mainItems.length === 1 ? 'lugar' : 'lugares'}
         {pisacItems.length > 0 ? ` (+${pisacItems.length} en ruta Písac)` : ''} · Toca cualquiera
         para abrir detalles
@@ -264,7 +270,7 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
             />
           ))
         ) : totalCount === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#D6CEC2] bg-white px-6 py-10 text-center text-[0.92rem] text-[#525854]">
+          <div className="rounded-2xl border border-dashed border-[#8A8377] bg-white px-6 py-10 text-center text-[0.95rem] text-[#525854]">
             No hay resultados con ese filtro. Prueba seleccionar otra zona o categoría.
           </div>
         ) : null}
@@ -272,7 +278,7 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
 
       {/* Collapsible Secondary Section: Solo ruta Písac · Día 1 mañana */}
       {pisacItems.length > 0 && (
-        <section className="rounded-2xl border border-[#E5DDD0] bg-[#F6F1E8] overflow-hidden">
+        <section className="rounded-2xl border border-[#8A8377] bg-[#F6F1E8] overflow-hidden">
           <button
             type="button"
             aria-expanded={showPisacBody}
@@ -280,10 +286,10 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
             className="w-full min-h-[54px] flex items-center justify-between gap-3 px-4 py-3 text-left cursor-pointer hover:bg-[#EFE8DC]/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#9E472A]"
           >
             <div className="min-w-0">
-              <p className="text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-[#7D2E14]">
+              <p className="text-[0.8125rem] font-bold uppercase tracking-[0.08em] text-[#7D2E14]">
                 Solo ruta Písac · Día 1 mañana (45–80 min)
               </p>
-              <p className="text-[0.83rem] font-medium text-[#525854] mt-0.5">
+              <p className="text-[0.875rem] font-medium text-[#525854] mt-0.5">
                 {pisacItems.length} {pisacItems.length === 1 ? 'opción' : 'opciones'} si paran en
                 Písac al llegar · Lejos de Yanahuara para cenar
               </p>

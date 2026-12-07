@@ -13,14 +13,19 @@ import {
   Navigation,
   CalendarCheck2,
   ChevronRight,
-  Utensils
+  Utensils,
+  Globe
 } from 'lucide-react';
 import { PLACES, mapsUrl } from '../data/tripData';
 import { zonePillStyle } from '../utils/zoneStyle';
 
+const FOCUSABLE_SELECTOR =
+  'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export default function PlaceSheet({
   place,
   rainMode = false,
+  isOnline = true,
   isVisited = false,
   isReserved = false,
   onClose,
@@ -32,30 +37,84 @@ export default function PlaceSheet({
   const dragControls = useDragControls();
   const prefersReducedMotion = useReducedMotion();
   const bodyRef = useRef(null);
+  const dialogRef = useRef(null);
+  const closeBtnRef = useRef(null);
+  const previousFocusRef = useRef(null);
 
+  // Capture trigger focus once when sheet opens & restore when it closes
+  useEffect(() => {
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const focusTimer = requestAnimationFrame(() => {
+      closeBtnRef.current?.focus();
+    });
+
+    return () => {
+      cancelAnimationFrame(focusTimer);
+      document.body.style.overflow = prevOverflow;
+      const prev = previousFocusRef.current;
+      if (prev && prev.isConnected) {
+        prev.focus();
+      }
+    };
+  }, []);
+
+  // Scroll to top and keep focus inside dialog when switching between nearby alternatives
   useEffect(() => {
     if (!place) return;
     if (bodyRef.current) {
       bodyRef.current.scrollTop = 0;
     }
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const focusTimer = requestAnimationFrame(() => {
+      if (dialogRef.current && !dialogRef.current.contains(document.activeElement)) {
+        closeBtnRef.current?.focus();
+      }
+    });
+    return () => cancelAnimationFrame(focusTimer);
+  }, [place]);
+
+  // Escape & Tab / Shift+Tab focus trap inside dialog
+  useEffect(() => {
     const onKey = (e) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusables = Array.from(
+          dialogRef.current.querySelectorAll(FOCUSABLE_SELECTOR)
+        ).filter((el) => el.offsetParent !== null);
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !dialogRef.current.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (
+          document.activeElement === last ||
+          !dialogRef.current.contains(document.activeElement)
+        ) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKey);
-    };
-  }, [place, onClose]);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
 
   if (!place) return null;
 
   const waMessage = encodeURIComponent(
     `Hola, quisiera consultar por una reserva para 2 personas en ${place.name}.`
   );
-  const hasSecondaryActions = Boolean(place.whatsapp || place.phone);
+  const secondaryCount = [place.whatsapp, place.phone, place.website].filter(Boolean).length;
   const resolvedAlternatives = (place.nearbyAlternatives || [])
     .map((alt) => {
       const target = PLACES[alt.id];
@@ -76,6 +135,7 @@ export default function PlaceSheet({
       onClick={onClose}
     >
       <m.div
+        ref={dialogRef}
         onClick={(e) => e.stopPropagation()}
         initial={prefersReducedMotion ? { opacity: 0 } : { y: '100%' }}
         animate={prefersReducedMotion ? { opacity: 1 } : { y: 0 }}
@@ -109,11 +169,12 @@ export default function PlaceSheet({
         >
           <div className="h-1.5 w-12 rounded-full bg-[#CFC6B8]" aria-hidden="true" />
           <button
+            ref={closeBtnRef}
             type="button"
             onClick={onClose}
             onPointerDown={(e) => e.stopPropagation()}
             aria-label="Cerrar panel"
-            className="absolute right-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-[#EFE9DF] text-[#171A18] hover:bg-[#E5DDD0] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
+            className="absolute right-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-[#EFE9DF] border border-[#8A8377] text-[#171A18] hover:bg-[#E5DDD0] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -177,22 +238,22 @@ export default function PlaceSheet({
           {(place.rating !== undefined || place.distanceTag) && (
             <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
               {place.rating != null && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#FBF3DC] border border-[#E7D294] px-2.5 py-1 text-xs font-bold text-[#5C4307] tabular-nums">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#FBF3DC] border border-[#B5892E] px-2.5 py-1 text-[0.875rem] font-bold text-[#5C4307] tabular-nums">
                   <span aria-hidden="true">★</span> {place.rating.toFixed(1)}
                   {place.reviewCount ? ` (${place.reviewCount} reseñas)` : ''}
                 </span>
               )}
               {place.rating === null && (
-                <span className="rounded-full bg-[#F3EDE3] border border-[#DFD7CA] px-2.5 py-1 text-xs font-semibold text-[#454B47]">
+                <span className="rounded-full bg-[#F3EDE3] border border-[#8A8377] px-2.5 py-1 text-[0.875rem] font-semibold text-[#454B47]">
                   Puntaje propio no verificado
                 </span>
               )}
               {place.distanceTag && (
                 <span
-                  className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
+                  className={`rounded-full px-2.5 py-1 text-[0.875rem] font-semibold ${
                     place.distanceTag.startsWith('Solo ruta')
-                      ? 'bg-[#FCECE7] text-[#7D2E14] border border-[#EFC7B8]'
-                      : 'bg-[#E9F1EC] text-[#21422C] border border-[#C6DEC9]'
+                      ? 'bg-[#FCECE7] text-[#7D2E14] border border-[#B05B3E]'
+                      : 'bg-[#E9F1EC] text-[#21422C] border border-[#5D856B]'
                   }`}
                 >
                   {place.distanceTag}
@@ -259,7 +320,7 @@ export default function PlaceSheet({
             <div className="mt-5 rounded-2xl border border-[#E5DDD0] bg-[#F5EFE5] p-3.5">
               <div className="flex items-center gap-2 mb-2.5 px-0.5">
                 <Utensils className="h-4 w-4 shrink-0 text-[#9E472A]" aria-hidden="true" />
-                <h3 className="text-[0.8rem] font-bold uppercase tracking-[0.08em] text-[#7D2E14]">
+                <h3 className="text-[0.875rem] font-bold uppercase tracking-[0.06em] text-[#7D2E14]">
                   Si no quisieran comer acá, tienen esto cerca
                 </h3>
               </div>
@@ -269,20 +330,22 @@ export default function PlaceSheet({
                     key={alt.id}
                     type="button"
                     onClick={() => onOpenPlace && onOpenPlace(alt.id, { rainMode })}
-                    className="w-full min-h-[54px] flex items-center justify-between gap-3 rounded-xl border border-[#E7DFD2] bg-white px-3.5 py-2.5 text-left hover:border-[#CBBFA9] active:scale-[0.99] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
+                    className="w-full min-h-[54px] flex items-center justify-between gap-3 rounded-xl border border-[#8A8377] bg-white px-3.5 py-2.5 text-left hover:border-[#9E472A] active:scale-[0.99] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-[0.9rem] font-semibold text-[#171A18] leading-snug">
+                        <span className="text-[0.95rem] font-semibold text-[#171A18] leading-snug">
                           {alt.place.name}
                         </span>
                         {alt.place.rating != null && (
-                          <span className="inline-flex items-center gap-0.5 rounded-full bg-[#FBF3DC] border border-[#E7D294] px-1.5 py-0.5 text-[0.6875rem] font-bold text-[#5C4307] tabular-nums">
+                          <span className="inline-flex items-center gap-0.5 rounded-full bg-[#FBF3DC] border border-[#B5892E] px-2 py-0.5 text-[0.8125rem] font-bold text-[#5C4307] tabular-nums">
                             <span aria-hidden="true">★</span> {alt.place.rating.toFixed(1)}
                           </span>
                         )}
                       </div>
-                      <p className="text-[0.8rem] text-[#525854] leading-snug mt-0.5">{alt.note}</p>
+                      <p className="text-[0.875rem] text-[#525854] leading-snug mt-0.5">
+                        {alt.note}
+                      </p>
                     </div>
                     <ChevronRight className="h-4 w-4 shrink-0 text-[#595F5B]" aria-hidden="true" />
                   </button>
@@ -300,8 +363,8 @@ export default function PlaceSheet({
                 aria-pressed={isReserved}
                 className={`flex min-h-[52px] items-center justify-between rounded-2xl border px-4 py-2.5 text-[0.92rem] font-semibold transition-colors active:scale-[0.985] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A] ${
                   isReserved
-                    ? 'border-[#B5892E] bg-[#FBF3DC] text-[#5C4307]'
-                    : 'border-[#DFD7CA] bg-white text-[#171A18]'
+                    ? 'border-[#8C6610] bg-[#FBF3DC] text-[#5C4307]'
+                    : 'border-[#8A8377] bg-white text-[#171A18]'
                 }`}
               >
                 <span className="inline-flex items-center gap-2">
@@ -311,8 +374,8 @@ export default function PlaceSheet({
                 <span
                   className={`flex h-6 w-6 items-center justify-center rounded-full border-2 ${
                     isReserved
-                      ? 'border-[#B5892E] bg-[#B5892E] text-white'
-                      : 'border-[#CFC7BA] bg-white text-transparent'
+                      ? 'border-[#8C6610] bg-[#8C6610] text-white'
+                      : 'border-[#8A8377] bg-white text-transparent'
                   }`}
                 >
                   <Check className="h-3.5 w-3.5 stroke-[3]" aria-hidden="true" />
@@ -329,7 +392,7 @@ export default function PlaceSheet({
               } ${
                 isVisited
                   ? 'border-[#2E4F3A] bg-[#E9F1EC] text-[#1F3C2A]'
-                  : 'border-[#DFD7CA] bg-white text-[#171A18]'
+                  : 'border-[#8A8377] bg-white text-[#171A18]'
               }`}
             >
               <span className="inline-flex items-center gap-2">
@@ -340,7 +403,7 @@ export default function PlaceSheet({
                 className={`flex h-6 w-6 items-center justify-center rounded-full border-2 ${
                   isVisited
                     ? 'border-[#2E4F3A] bg-[#2E4F3A] text-white'
-                    : 'border-[#CFC7BA] bg-white text-transparent'
+                    : 'border-[#8A8377] bg-white text-transparent'
                 }`}
               >
                 <Check className="h-3.5 w-3.5 stroke-[3]" aria-hidden="true" />
@@ -350,8 +413,15 @@ export default function PlaceSheet({
         </div>
 
         {/* Sticky Balanced Bottom Action Bar */}
-        <div className="shrink-0 border-t border-[#E8E1D5] bg-white/95 backdrop-blur-md px-5 py-3.5 pb-[calc(14px+env(safe-area-inset-bottom,0px))]">
+        <div className="shrink-0 border-t border-[#E8E1D5] bg-white/95 backdrop-blur-md px-5 py-3 pb-[calc(12px+env(safe-area-inset-bottom,0px))]">
           <div className="space-y-2">
+            {!isOnline && (
+              <p className="rounded-xl bg-[#FBF3DC] border border-[#B5892E] px-3 py-2 text-[0.875rem] font-medium text-[#5C4307] leading-snug">
+                Sin señal: WhatsApp requiere datos; Google Maps funciona solo si descargaste el mapa
+                de Cusco; las llamadas telefónicas sí funcionan.
+              </p>
+            )}
+
             <a
               href={mapsUrl(place.mapsQuery)}
               target="_blank"
@@ -362,18 +432,14 @@ export default function PlaceSheet({
               Abrir en Google Maps
             </a>
 
-            {hasSecondaryActions && (
-              <div
-                className={`grid gap-2 ${
-                  place.whatsapp && place.phone ? 'grid-cols-2' : 'grid-cols-1'
-                }`}
-              >
+            {secondaryCount > 0 && (
+              <div className={`grid gap-2 ${secondaryCount >= 2 ? 'grid-cols-2' : 'grid-cols-1'}`}>
                 {place.whatsapp && (
                   <a
                     href={`https://wa.me/${place.whatsapp}?text=${waMessage}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-2xl bg-[#E9F3EC] hover:bg-[#DCECE1] border border-[#C6DEC9] px-3.5 text-sm font-semibold text-[#1E4F31] active:scale-[0.985] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E4F3A]"
+                    className="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-2xl bg-[#E9F3EC] hover:bg-[#DCECE1] border border-[#2E4F3A] px-3.5 text-sm font-semibold text-[#1E4F31] active:scale-[0.985] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E4F3A]"
                   >
                     <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                     WhatsApp
@@ -383,14 +449,36 @@ export default function PlaceSheet({
                 {place.phone && (
                   <a
                     href={`tel:${place.phone}`}
-                    className="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-2xl bg-[#FAF7F2] hover:bg-[#EFE9DF] border border-[#D9D0C3] px-3.5 text-sm font-semibold text-[#171A18] active:scale-[0.985] transition-colors whitespace-nowrap truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
+                    className="min-h-[46px] inline-flex items-center justify-center gap-2 rounded-2xl bg-[#FAF7F2] hover:bg-[#EFE9DF] border border-[#8A8377] px-3.5 text-sm font-semibold text-[#171A18] active:scale-[0.985] transition-colors whitespace-nowrap truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
                   >
                     <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span className="truncate">{place.phoneDisplay || 'Llamar'}</span>
                   </a>
                 )}
+
+                {place.website && (
+                  <a
+                    href={place.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`min-h-[46px] inline-flex items-center justify-center gap-2 rounded-2xl bg-[#FAF7F2] hover:bg-[#EFE9DF] border border-[#8A8377] px-3.5 text-sm font-semibold text-[#171A18] active:scale-[0.985] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A] ${
+                      secondaryCount === 3 ? 'col-span-2' : ''
+                    }`}
+                  >
+                    <Globe className="h-4 w-4 shrink-0 text-[#2E4F3A]" aria-hidden="true" />
+                    Sitio web / Reservas
+                  </a>
+                )}
               </div>
             )}
+
+            <button
+              type="button"
+              onClick={onClose}
+              className="w-full min-h-[44px] inline-flex items-center justify-center rounded-xl text-[0.875rem] font-semibold text-[#525854] hover:bg-[#F3EDE3] hover:text-[#171A18] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
+            >
+              Cerrar ficha
+            </button>
           </div>
         </div>
       </m.div>

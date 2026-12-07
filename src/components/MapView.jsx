@@ -3,17 +3,18 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import {
   tileLayerOffline,
-  downloadTile,
   saveTile,
   hasTile,
   getStorageLength,
   truncate
 } from 'leaflet.offline';
-import { Navigation, X, LocateFixed, Check, Download, Trash2 } from 'lucide-react';
+import { Navigation, X, LocateFixed, Check, Download, Trash2, AlertCircle } from 'lucide-react';
 import { ITINERARY, PLACES, getDayPlaceIds, mapsUrl } from '../data/tripData';
 import { zonePillStyle } from '../utils/zoneStyle';
 
 const OSM_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+const TILE_TIMEOUT_MS = 5000;
+const MAX_CONSECUTIVE_FAILURES = 8;
 
 const ZONE_CENTERS = {
   all: { center: [-13.4, -72.08], zoom: 11 },
@@ -74,12 +75,29 @@ function getPinSymbol(place, isVisited) {
   return PIN_SVGS.dot;
 }
 
+async function fetchTileWithTimeout(tileUrl, activeControllers) {
+  const controller = new AbortController();
+  activeControllers.add(controller);
+  const timer = setTimeout(() => controller.abort(), TILE_TIMEOUT_MS);
+  try {
+    const response = await fetch(tileUrl, { signal: controller.signal });
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    return await response.blob();
+  } finally {
+    clearTimeout(timer);
+    activeControllers.delete(controller);
+  }
+}
+
 export default function MapView({
   activeDayId,
   dayChoices,
   visited,
   focusPlaceId,
   initialFilter = 'Todos',
+  isOnline = true,
   onClearFocus,
   onOpenPlace
 }) {
@@ -88,15 +106,17 @@ export default function MapView({
   const tileLayerRef = useRef(null);
   const markersLayerRef = useRef(null);
   const cancelledRef = useRef(false);
+  const activeControllersRef = useRef(new Set());
 
   const [filter, setFilter] = useState(initialFilter);
   const [selectedId, setSelectedId] = useState(focusPlaceId || null);
   const [offlineState, setOfflineState] = useState({
-    status: 'idle', // 'idle' | 'downloading' | 'done'
+    status: 'idle', // 'idle' | 'downloading' | 'done' | 'error'
     done: 0,
     total: 0,
     failed: 0,
-    savedCount: 0
+    savedCount: 0,
+    error: ''
   });
 
   const activeDay = ITINERARY.find((d) => d.id === activeDayId) || ITINERARY[0];
@@ -118,9 +138,10 @@ export default function MapView({
     });
   }, [filter, dayIds]);
 
-  // Read existing IndexedDB tile count on mount
+  // Read existing IndexedDB tile count on mount & abort pending fetches on unmount
   useEffect(() => {
     cancelledRef.current = false;
+    const controllers = activeControllersRef.current;
     getStorageLength()
       .then((count) => {
         if (cancelledRef.current) return;
@@ -136,6 +157,8 @@ export default function MapView({
 
     return () => {
       cancelledRef.current = true;
+      controllers.forEach((c) => c.abort());
+      controllers.clear();
     };
   }, []);
 
@@ -199,14 +222,23 @@ export default function MapView({
 
       const icon = L.divIcon({
         className: 'custom-map-pin',
-        html: `<div class="pin-bubble ${isSelected ? 'is-selected' : ''}" style="background:${bg}">${symbol}</div>`,
-        iconSize: [34, 34],
-        iconAnchor: [17, 17]
+        html: `<span class="pin-bubble ${isSelected ? 'is-selected' : ''}" style="background:${bg}">${symbol}</span>`,
+        iconSize: [44, 44],
+        iconAnchor: [22, 22]
       });
 
       const marker = L.marker(p.coords, {
         icon,
-        zIndexOffset: isSelected ? 1000 : isVis ? 100 : 0
+        title: p.name,
+        alt: p.name,
+        zIndexOffset: isSelected ? 2000 : isVis ? 100 : 0
+      });
+
+      marker.on('add', () => {
+        const el = marker.getElement();
+        if (el) {
+          el.setAttribute('aria-label', p.name);
+        }
       });
 
       marker.on('click', () => {
@@ -273,6 +305,16 @@ export default function MapView({
     const layer = tileLayerRef.current;
     if (!map || !layer || offlineState.status === 'downloading') return;
 
+    if (!isOnline || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
+      setOfflineState((prev) => ({
+        ...prev,
+        status: 'error',
+        error:
+          'Sin conexión a internet. Conéctate a Wi-Fi antes de salir para descargar el mapa offline.'
+      }));
+      return;
+    }
+
     const tileMap = new Map();
     OFFLINE_AREAS.forEach((area) => {
       area.zooms.forEach((z) => {
@@ -293,31 +335,46 @@ export default function MapView({
 
     let completed = 0;
     let failed = 0;
+    let consecutiveFailures = 0;
+    let abortedByNetwork = false;
     let cursor = 0;
+    const controllers = activeControllersRef.current;
 
     setOfflineState((prev) => ({
       ...prev,
       status: 'downloading',
       done: 0,
       total,
-      failed: 0
+      failed: 0,
+      error: ''
     }));
 
-    // Polite concurrency (4 parallel fetches) so OSM isn't overloaded and failures never stall
+    // Polite concurrency (4 parallel fetches), 5s timeout per tile, early abort on unstable network
     const concurrency = 4;
     const worker = async () => {
-      while (cursor < total && !cancelledRef.current) {
+      while (cursor < total && !cancelledRef.current && !abortedByNetwork) {
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          abortedByNetwork = true;
+          controllers.forEach((c) => c.abort());
+          break;
+        }
         const idx = cursor;
         cursor += 1;
         const tile = tiles[idx];
         try {
           const alreadyStored = await hasTile(tile.key);
           if (!alreadyStored) {
-            const blob = await downloadTile(tile.url);
+            const blob = await fetchTileWithTimeout(tile.url, controllers);
             await saveTile(tile, blob);
+            consecutiveFailures = 0;
           }
         } catch {
           failed += 1;
+          consecutiveFailures += 1;
+          if (consecutiveFailures >= MAX_CONSECUTIVE_FAILURES) {
+            abortedByNetwork = true;
+            controllers.forEach((c) => c.abort());
+          }
         } finally {
           completed += 1;
           if (!cancelledRef.current) {
@@ -335,11 +392,27 @@ export default function MapView({
 
     if (cancelledRef.current) return;
 
-    let savedCount = completed - failed;
+    let savedCount = 0;
     try {
       savedCount = await getStorageLength();
     } catch {
-      // keep estimate
+      savedCount = Math.max(0, completed - failed);
+    }
+
+    if (abortedByNetwork || (savedCount === 0 && failed > 0)) {
+      const errorMsg =
+        savedCount > 0
+          ? `Descarga detenida por señal inestable o sin conexión. Se conservaron ${savedCount} cuadrantes; vuelve a intentar con Wi-Fi.`
+          : 'No se pudo descargar el mapa (sin conexión o señal muy débil). Intenta nuevamente con Wi-Fi.';
+      setOfflineState({
+        status: 'error',
+        done: completed,
+        total,
+        failed,
+        savedCount,
+        error: errorMsg
+      });
+      return;
     }
 
     setOfflineState({
@@ -347,9 +420,10 @@ export default function MapView({
       done: total,
       total,
       failed,
-      savedCount
+      savedCount,
+      error: ''
     });
-  }, [offlineState.status]);
+  }, [offlineState.status, isOnline]);
 
   const handleClearOfflineMap = useCallback(async () => {
     if (offlineState.status === 'downloading') return;
@@ -363,7 +437,8 @@ export default function MapView({
       done: 0,
       total: 0,
       failed: 0,
-      savedCount: 0
+      savedCount: 0,
+      error: ''
     });
   }, [offlineState.status]);
 
@@ -393,7 +468,7 @@ export default function MapView({
       {/* Header */}
       <div className="space-y-2.5 px-0.5">
         <div>
-          <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-[#2E4F3A] whitespace-nowrap">
+          <p className="text-[0.75rem] font-bold uppercase tracking-[0.14em] text-[#2E4F3A] whitespace-nowrap">
             Mapa Interactivo · {visiblePlaces.length} pines
           </p>
           <h2 className="font-serif-editorial text-[1.55rem] font-bold leading-tight text-[#171A18]">
@@ -410,7 +485,7 @@ export default function MapView({
               key={z.key}
               type="button"
               onClick={() => flyToZone(z.key)}
-              className="min-h-[44px] rounded-full bg-white border border-[#E5DFD6] px-3 text-xs font-bold text-[#171A18] hover:border-[#9E472A] active:scale-95 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
+              className="min-h-[44px] rounded-full bg-white border border-[#8A8377] px-3 text-[0.875rem] font-bold text-[#171A18] hover:border-[#9E472A] active:scale-95 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
             >
               Centrar {z.label}
             </button>
@@ -431,10 +506,10 @@ export default function MapView({
                 setFilter(f);
                 setSelectedId(null);
               }}
-              className={`flex-none min-h-[44px] rounded-full px-4 text-[0.8125rem] font-semibold transition-colors cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A] ${
+              className={`flex-none min-h-[44px] rounded-full px-4 text-[0.875rem] font-semibold transition-colors cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A] ${
                 active
                   ? 'bg-[#171A18] border-[#171A18] text-white'
-                  : 'bg-white border-[#E5DFD5] text-[#525854] hover:text-[#171A18]'
+                  : 'bg-white border-[#8A8377] text-[#525854] hover:text-[#171A18]'
               }`}
             >
               {f === 'Día actual' ? `Día ${activeDay.dayNum}` : f}
@@ -448,7 +523,7 @@ export default function MapView({
         <div ref={mapElRef} className="h-full w-full z-0" />
 
         {/* Legend Pill Top-Left */}
-        <div className="pointer-events-none absolute top-3 left-3 z-[400] flex flex-wrap gap-2 rounded-full bg-white/94 backdrop-blur-md px-3 py-1.5 text-[0.7rem] font-semibold text-[#171A18] shadow-sm">
+        <div className="pointer-events-none absolute top-3 left-3 z-[400] flex flex-wrap gap-2 rounded-full bg-white/94 backdrop-blur-md px-3 py-1.5 text-[0.75rem] font-semibold text-[#171A18] shadow-sm">
           <span className="inline-flex items-center gap-1">
             <span className="h-2.5 w-2.5 rounded-full bg-[#2E4F3A]" aria-hidden="true" /> Valle
           </span>
@@ -463,7 +538,7 @@ export default function MapView({
           onClick={() => flyToZone('all')}
           aria-label="Ver toda la ruta en el mapa"
           title="Ver toda la ruta"
-          className="absolute top-3 right-3 z-[400] flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#171A18] shadow-md backdrop-blur-sm active:scale-95 transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
+          className="absolute top-3 right-3 z-[400] flex h-11 w-11 items-center justify-center rounded-full bg-white/95 border border-[#8A8377] text-[#171A18] shadow-md backdrop-blur-sm active:scale-95 transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
         >
           <LocateFixed className="h-4.5 w-4.5 text-[#9E472A]" aria-hidden="true" />
         </button>
@@ -475,7 +550,7 @@ export default function MapView({
               type="button"
               onClick={() => setSelectedId(null)}
               aria-label="Cerrar tarjeta"
-              className="absolute top-2.5 right-2.5 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#F3EDE3] text-[#171A18] hover:bg-[#E7DFD2] active:scale-95 transition-colors transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
+              className="absolute top-2.5 right-2.5 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#F3EDE3] border border-[#8A8377] text-[#171A18] hover:bg-[#E7DFD2] active:scale-95 transition-colors transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
             >
               <X className="h-4.5 w-4.5" aria-hidden="true" />
             </button>
@@ -495,32 +570,39 @@ export default function MapView({
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-1.5 mb-0.5">
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[0.6875rem] font-bold ${zonePillStyle(
+                    className={`rounded-full px-2 py-0.5 text-[0.75rem] font-bold ${zonePillStyle(
                       selectedPlace.zone
                     )}`}
                   >
                     {selectedPlace.zone}
                   </span>
                   {visited[selectedPlace.id] && (
-                    <span className="inline-flex items-center gap-0.5 text-[0.6875rem] font-bold text-[#2E4F3A]">
+                    <span className="inline-flex items-center gap-0.5 text-[0.75rem] font-bold text-[#2E4F3A]">
                       <Check className="h-3 w-3 stroke-[3]" aria-hidden="true" /> Visitado
                     </span>
                   )}
                 </div>
-                <h3 className="line-clamp-2 text-[0.97rem] font-bold text-[#171A18] leading-snug">
+                <h3 className="line-clamp-2 text-[1rem] font-bold text-[#171A18] leading-snug">
                   {selectedPlace.name}
                 </h3>
-                <p className="truncate text-[0.8125rem] text-[#525854]">
+                <p className="line-clamp-2 text-[0.875rem] text-[#525854] leading-snug">
                   {selectedPlace.subtitle}
                 </p>
               </div>
             </button>
 
+            {!isOnline && (
+              <p className="mt-2 rounded-xl bg-[#FBF3DC] border border-[#B5892E] px-3 py-1.5 text-[0.875rem] font-medium text-[#5C4307] leading-snug">
+                Sin señal: WhatsApp requiere datos; Google Maps funciona solo si descargaste el mapa
+                de Cusco; las llamadas telefónicas sí funcionan.
+              </p>
+            )}
+
             <div className="mt-2.5 flex gap-2 pt-2.5 border-t border-[#F0ECE4]">
               <button
                 type="button"
                 onClick={() => onOpenPlace(selectedPlace.id)}
-                className="flex-1 min-h-[44px] rounded-xl bg-[#171A18] text-white text-[0.8125rem] font-semibold cursor-pointer active:scale-[0.98] transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
+                className="flex-1 min-h-[44px] rounded-xl bg-[#171A18] text-white text-[0.875rem] font-semibold cursor-pointer active:scale-[0.98] transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
               >
                 Ver detalles y checks
               </button>
@@ -528,7 +610,7 @@ export default function MapView({
                 href={mapsUrl(selectedPlace.mapsQuery)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[44px] inline-flex items-center gap-1.5 rounded-xl bg-[#E9F1EC] px-4 text-[0.8125rem] font-semibold text-[#2E4F3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E4F3A]"
+                className="min-h-[44px] inline-flex items-center gap-1.5 rounded-xl bg-[#E9F1EC] px-4 text-[0.875rem] font-semibold text-[#2E4F3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E4F3A]"
               >
                 <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
                 Maps
@@ -545,9 +627,9 @@ export default function MapView({
             type="button"
             onClick={handleSaveOfflineMap}
             disabled={offlineState.status === 'downloading'}
-            className={`flex-1 min-w-[210px] min-h-[46px] inline-flex items-center justify-center gap-2 rounded-2xl px-4 text-sm font-semibold transition-colors cursor-pointer disabled:opacity-80 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A] ${
+            className={`flex-1 min-w-[210px] min-h-[46px] inline-flex items-center justify-center gap-2 rounded-2xl px-4 text-[0.9rem] font-semibold transition-colors cursor-pointer disabled:opacity-80 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A] ${
               offlineState.status === 'done'
-                ? 'bg-[#E9F1EC] border border-[#C6DEC9] text-[#1F3C2A] hover:bg-[#DCECE1]'
+                ? 'bg-[#E9F1EC] border border-[#2E4F3A] text-[#1F3C2A] hover:bg-[#DCECE1]'
                 : 'bg-[#2E4F3A] text-white hover:bg-[#223C2B]'
             }`}
           >
@@ -573,7 +655,7 @@ export default function MapView({
             <button
               type="button"
               onClick={handleClearOfflineMap}
-              className="min-h-[46px] inline-flex items-center justify-center gap-1.5 rounded-2xl border border-[#DFC4B8] bg-[#FAF7F2] hover:bg-[#FCECE7] px-3.5 text-xs font-semibold text-[#9E472A] cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
+              className="min-h-[46px] inline-flex items-center justify-center gap-1.5 rounded-2xl border border-[#9E472A] bg-[#FAF7F2] hover:bg-[#FCECE7] px-3.5 text-[0.875rem] font-semibold text-[#9E472A] cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
             >
               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
               Limpiar caché
@@ -596,15 +678,25 @@ export default function MapView({
                 style={{ width: `${progressPct}%` }}
               />
             </div>
-            <p className="text-xs text-[#525854] tabular-nums">
+            <p className="text-[0.875rem] text-[#525854] tabular-nums">
               {offlineState.done}/{offlineState.total} cuadrantes · Valle Sagrado (z11–14) y Cusco
               Centro (z13–16)
             </p>
           </div>
         )}
 
-        {offlineState.status !== 'downloading' && (
-          <p className="text-xs text-[#525854] leading-relaxed">
+        {offlineState.error && offlineState.status !== 'downloading' && (
+          <div
+            role="alert"
+            className="flex items-start gap-2 rounded-2xl bg-[#FCECE7] border border-[#B05B3E] px-3.5 py-2.5 text-[0.875rem] font-semibold text-[#7D2E14]"
+          >
+            <AlertCircle className="h-4.5 w-4.5 shrink-0 mt-0.5" aria-hidden="true" />
+            <span>{offlineState.error}</span>
+          </div>
+        )}
+
+        {offlineState.status !== 'downloading' && !offlineState.error && (
+          <p className="text-[0.875rem] text-[#525854] leading-relaxed">
             {offlineState.status === 'done'
               ? `${offlineState.savedCount} cuadrantes guardados en el celular (Valle Sagrado y Cusco Centro)${
                   offlineState.failed > 0 ? ` · ${offlineState.failed} omitidos por red` : ''
@@ -616,3 +708,4 @@ export default function MapView({
     </div>
   );
 }
+
