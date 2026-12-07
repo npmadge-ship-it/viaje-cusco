@@ -411,6 +411,7 @@ export default function App() {
                   onToggleVisited={handleToggleVisited}
                   onToggleReserved={handleToggleReserved}
                   onLocateOnMap={handleLocateOnMap}
+                  onOpenPlace={handleOpenPlace}
                 />
               )}
             </AnimatePresence>

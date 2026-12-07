@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Search } from 'lucide-react';
+import { Search, ChevronDown } from 'lucide-react';
 import { PLACES } from '../data/tripData';
 import PlaceRow from './PlaceRow';
 
@@ -12,11 +12,37 @@ function parseReviewCount(count) {
   return parseInt(normalized.replace(/\D/g, ''), 10) || 0;
 }
 
+function sortEatItems(list) {
+  return [...list].sort((a, b) => {
+    const aValle = a.zone === 'Valle Sagrado';
+    const bValle = b.zone === 'Valle Sagrado';
+    if (aValle !== bValle) return aValle ? -1 : 1;
+    if (!aValle && !bValle) return 0;
+
+    const aHasRating = typeof a.rating === 'number';
+    const bHasRating = typeof b.rating === 'number';
+    if (aHasRating !== bHasRating) return aHasRating ? -1 : 1;
+
+    if (aHasRating && bHasRating) {
+      if (b.rating !== a.rating) return b.rating - a.rating;
+      const revDiff = parseReviewCount(b.reviewCount) - parseReviewCount(a.reviewCount);
+      if (revDiff !== 0) return revDiff;
+    }
+
+    const aIsNull = a.rating === null;
+    const bIsNull = b.rating === null;
+    if (aIsNull !== bIsNull) return aIsNull ? -1 : 1;
+
+    return 0;
+  });
+}
+
 export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisited }) {
   const [subTab, setSubTab] = useState('eat'); // 'eat' | 'explore'
   const [query, setQuery] = useState('');
   const [zone, setZone] = useState('Todas');
   const [category, setCategory] = useState('Todos');
+  const [pisacOpen, setPisacOpen] = useState(false);
 
   const zones = ['Todas', 'Valle Sagrado', 'Cusco Ciudad'];
   const categories =
@@ -25,16 +51,17 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
         ? ['Todos', 'Restaurantes', 'Cafés', 'Bares & Vino', 'Requiere reserva', 'Bajo techo']
         : [
             'Todos',
+            'Para Cenar',
+            'Almuerzo',
             'Restaurantes',
             'Cafés',
-            'Cerca (5–20 min)',
             'Bares & Vino',
             'Requiere reserva',
             'Bajo techo'
           ]
       : ['Todos', 'Caminatas', 'Museos & Arte', 'Cultura & Talleres', 'Bajo techo'];
 
-  const items = useMemo(() => {
+  const { mainItems, pisacItems } = useMemo(() => {
     const q = query.trim().toLowerCase();
     const filtered = Object.values(PLACES).filter((p) => {
       if (subTab === 'eat') {
@@ -46,52 +73,62 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
 
       if (zone !== 'Todas' && p.zone !== zone) return false;
 
-      if (category === 'Cerca (5–20 min)') {
-        if (p.distanceTag !== 'Cerca (5–20 min)') return false;
+      if (category === 'Para Cenar') {
+        if (p.zone === 'Valle Sagrado') {
+          if (!p.mealTime?.includes('dinner')) return false;
+        } else if (p.category !== 'Restaurantes') {
+          return false;
+        }
+      } else if (category === 'Almuerzo') {
+        if (p.zone === 'Valle Sagrado') {
+          const isDining = p.category === 'Restaurantes' || p.alsoInRestaurants;
+          if (!isDining || !p.mealTime?.includes('lunch')) return false;
+        } else if (p.category !== 'Restaurantes') {
+          return false;
+        }
       } else if (category === 'Requiere reserva') {
         if (!p.requiresReservation) return false;
       } else if (category === 'Bajo techo') {
         if (!p.rainSafe) return false;
       } else if (category !== 'Todos') {
-        const cat = subTab === 'eat' ? p.category : p.exploreCategory || p.category;
-        if (cat !== category) return false;
+        if (subTab === 'eat' && category === 'Restaurantes') {
+          if (p.category !== 'Restaurantes' && !p.alsoInRestaurants) return false;
+        } else {
+          const cat = subTab === 'eat' ? p.category : p.exploreCategory || p.category;
+          if (cat !== category) return false;
+        }
       }
 
       if (q) {
         const hay =
-          `${p.name} ${p.subtitle} ${p.description} ${p.address} ${p.zone} ${p.distanceTag || ''}`.toLowerCase();
+          `${p.name} ${p.subtitle} ${p.description} ${p.address} ${p.zone} ${p.distanceTag || ''} ${p.price || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
 
-    if (subTab !== 'eat') return filtered;
+    if (subTab !== 'eat') {
+      return { mainItems: filtered, pisacItems: [] };
+    }
 
-    return [...filtered].sort((a, b) => {
-      const aValle = a.zone === 'Valle Sagrado';
-      const bValle = b.zone === 'Valle Sagrado';
-      if (aValle !== bValle) return aValle ? -1 : 1;
-      if (!aValle && !bValle) return 0;
-
-      const aHasRating = typeof a.rating === 'number';
-      const bHasRating = typeof b.rating === 'number';
-      if (aHasRating !== bHasRating) return aHasRating ? -1 : 1;
-
-      if (aHasRating && bHasRating) {
-        if (b.rating !== a.rating) return b.rating - a.rating;
-        const revDiff = parseReviewCount(b.reviewCount) - parseReviewCount(a.reviewCount);
-        if (revDiff !== 0) return revDiff;
+    const primary = [];
+    const pisac = [];
+    filtered.forEach((p) => {
+      if (p.zone === 'Valle Sagrado' && p.distanceTag?.startsWith('Solo ruta')) {
+        pisac.push(p);
+      } else {
+        primary.push(p);
       }
-
-      const aIsNull = a.rating === null;
-      const bIsNull = b.rating === null;
-      if (aIsNull !== bIsNull) return aIsNull ? -1 : 1;
-
-      const aNear = a.distanceTag === 'Cerca (5–20 min)' ? 0 : 1;
-      const bNear = b.distanceTag === 'Cerca (5–20 min)' ? 0 : 1;
-      return aNear - bNear;
     });
+
+    return {
+      mainItems: sortEatItems(primary),
+      pisacItems: sortEatItems(pisac)
+    };
   }, [subTab, zone, category, query]);
+
+  const showPisacBody = pisacOpen || (query.trim().length > 0 && pisacItems.length > 0);
+  const totalCount = mainItems.length + pisacItems.length;
 
   return (
     <div className="space-y-4">
@@ -169,7 +206,7 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
               aria-pressed={zone === z}
               onClick={() => {
                 setZone(z);
-                if (z === 'Cusco Ciudad' && category === 'Cerca (5–20 min)') {
+                if (z === 'Cusco Ciudad' && (category === 'Para Cenar' || category === 'Almuerzo')) {
                   setCategory('Todos');
                 }
               }}
@@ -205,13 +242,15 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
       </div>
 
       <p className="text-[0.8rem] font-semibold text-[#525854] px-0.5">
-        {items.length} {items.length === 1 ? 'lugar' : 'lugares'} · Toca cualquiera para abrir detalles
+        {mainItems.length} {mainItems.length === 1 ? 'lugar' : 'lugares'}
+        {pisacItems.length > 0 ? ` (+${pisacItems.length} en ruta Písac)` : ''} · Toca cualquiera
+        para abrir detalles
       </p>
 
-      {/* Compact Rows */}
+      {/* Primary Rows */}
       <div className="space-y-2.5">
-        {items.length > 0 ? (
-          items.map((place) => (
+        {mainItems.length > 0 ? (
+          mainItems.map((place) => (
             <PlaceRow
               key={place.id}
               place={place}
@@ -224,12 +263,59 @@ export default function GuideView({ visited, reserved, onOpenPlace, onToggleVisi
               onToggleVisited={onToggleVisited}
             />
           ))
-        ) : (
+        ) : totalCount === 0 ? (
           <div className="rounded-2xl border border-dashed border-[#D6CEC2] bg-white px-6 py-10 text-center text-[0.92rem] text-[#525854]">
             No hay resultados con ese filtro. Prueba seleccionar otra zona o categoría.
           </div>
-        )}
+        ) : null}
       </div>
+
+      {/* Collapsible Secondary Section: Solo ruta Písac · Día 1 mañana */}
+      {pisacItems.length > 0 && (
+        <section className="rounded-2xl border border-[#E5DDD0] bg-[#F6F1E8] overflow-hidden">
+          <button
+            type="button"
+            aria-expanded={showPisacBody}
+            onClick={() => setPisacOpen((v) => !v)}
+            className="w-full min-h-[54px] flex items-center justify-between gap-3 px-4 py-3 text-left cursor-pointer hover:bg-[#EFE8DC]/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#9E472A]"
+          >
+            <div className="min-w-0">
+              <p className="text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-[#7D2E14]">
+                Solo ruta Písac · Día 1 mañana (45–80 min)
+              </p>
+              <p className="text-[0.83rem] font-medium text-[#525854] mt-0.5">
+                {pisacItems.length} {pisacItems.length === 1 ? 'opción' : 'opciones'} si paran en
+                Písac al llegar · Lejos de Yanahuara para cenar
+              </p>
+            </div>
+            <ChevronDown
+              className={`h-5 w-5 shrink-0 text-[#525854] transition-transform duration-200 ${
+                showPisacBody ? 'rotate-180' : ''
+              }`}
+              aria-hidden="true"
+            />
+          </button>
+
+          {showPisacBody && (
+            <div className="px-3 pb-3 pt-1 space-y-2.5 border-t border-[#E5DDD0]/80">
+              {pisacItems.map((place) => (
+                <PlaceRow
+                  key={place.id}
+                  place={place}
+                  rainMode={category === 'Bajo techo'}
+                  showZone={false}
+                  headingLevel="h3"
+                  isVisited={!!visited[place.id]}
+                  isReserved={!!reserved[place.id]}
+                  onOpen={onOpenPlace}
+                  onToggleVisited={onToggleVisited}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
     </div>
   );
 }
+

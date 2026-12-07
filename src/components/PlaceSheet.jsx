@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { m, useDragControls, useReducedMotion } from 'motion/react';
 import {
   X,
@@ -11,9 +11,11 @@ import {
   AlertCircle,
   Umbrella,
   Navigation,
-  CalendarCheck2
+  CalendarCheck2,
+  ChevronRight,
+  Utensils
 } from 'lucide-react';
-import { mapsUrl } from '../data/tripData';
+import { PLACES, mapsUrl } from '../data/tripData';
 import { zonePillStyle } from '../utils/zoneStyle';
 
 export default function PlaceSheet({
@@ -24,13 +26,18 @@ export default function PlaceSheet({
   onClose,
   onToggleVisited,
   onToggleReserved,
-  onLocateOnMap
+  onLocateOnMap,
+  onOpenPlace
 }) {
   const dragControls = useDragControls();
   const prefersReducedMotion = useReducedMotion();
+  const bodyRef = useRef(null);
 
   useEffect(() => {
     if (!place) return;
+    if (bodyRef.current) {
+      bodyRef.current.scrollTop = 0;
+    }
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKey = (e) => {
@@ -49,6 +56,12 @@ export default function PlaceSheet({
     `Hola, quisiera consultar por una reserva para 2 personas en ${place.name}.`
   );
   const hasSecondaryActions = Boolean(place.whatsapp || place.phone);
+  const resolvedAlternatives = (place.nearbyAlternatives || [])
+    .map((alt) => {
+      const target = PLACES[alt.id];
+      return target ? { ...alt, place: target } : null;
+    })
+    .filter(Boolean);
 
   return (
     <m.div
@@ -107,7 +120,7 @@ export default function PlaceSheet({
         </div>
 
         {/* Scrollable Editorial Body */}
-        <div className="overflow-y-auto overscroll-contain px-5 pt-4 pb-7 flex-1">
+        <div ref={bodyRef} className="overflow-y-auto overscroll-contain px-5 pt-4 pb-7 flex-1">
           {/* Framed Hero Photograph */}
           <div className="relative h-56 w-full overflow-hidden rounded-[22px] bg-[#E8E1D5] mb-5 ring-1 ring-black/5">
             <img
@@ -240,6 +253,43 @@ export default function PlaceSheet({
               </div>
             )}
           </div>
+
+          {/* Nearby Sit-Down Alternatives */}
+          {resolvedAlternatives.length > 0 && (
+            <div className="mt-5 rounded-2xl border border-[#E5DDD0] bg-[#F5EFE5] p-3.5">
+              <div className="flex items-center gap-2 mb-2.5 px-0.5">
+                <Utensils className="h-4 w-4 shrink-0 text-[#9E472A]" aria-hidden="true" />
+                <h3 className="text-[0.8rem] font-bold uppercase tracking-[0.08em] text-[#7D2E14]">
+                  Si no quisieran comer acá, tienen esto cerca
+                </h3>
+              </div>
+              <div className="space-y-2">
+                {resolvedAlternatives.map((alt) => (
+                  <button
+                    key={alt.id}
+                    type="button"
+                    onClick={() => onOpenPlace && onOpenPlace(alt.id, { rainMode })}
+                    className="w-full min-h-[54px] flex items-center justify-between gap-3 rounded-xl border border-[#E7DFD2] bg-white px-3.5 py-2.5 text-left hover:border-[#CBBFA9] active:scale-[0.99] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9E472A]"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-[0.9rem] font-semibold text-[#171A18] leading-snug">
+                          {alt.place.name}
+                        </span>
+                        {alt.place.rating != null && (
+                          <span className="inline-flex items-center gap-0.5 rounded-full bg-[#FBF3DC] border border-[#E7D294] px-1.5 py-0.5 text-[0.6875rem] font-bold text-[#5C4307] tabular-nums">
+                            <span aria-hidden="true">★</span> {alt.place.rating.toFixed(1)}
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-[0.8rem] text-[#525854] leading-snug mt-0.5">{alt.note}</p>
+                    </div>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-[#595F5B]" aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Quiet-Luxury Status Toggles */}
           <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
